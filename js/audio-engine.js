@@ -15,11 +15,6 @@
     }
 
     ensureContext() {
-      try {
-        if (navigator.audioSession) {
-          navigator.audioSession.type = 'playback';
-        }
-      } catch (_) { }
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         this.ctx = new AudioCtx();
@@ -163,25 +158,25 @@
         audio.onerror = () => finish(false);
         audio.onended = () => finish(true);
 
-          this.currentAudio = audio;
-          audio.volume = 0.95;
-          audio.src = url;
+        this.currentAudio = audio;
+        audio.volume = 0.95;
+        audio.src = url;
 
-          // Na iPhone (iOS Safari) sa musí audio.play() volať priamo synchrónne, nie až v oncanplaythrough!
-          const playPromise = audio.play();
-          if (playPromise !== undefined) {
-            playPromise
-              .then(() => {
-                clearTimeout(loadTimer);
-                playLimitTimer = setTimeout(() => {
-                  try {
-                    audio.pause();
-                    audio.currentTime = 0;
-                  } catch (_) { }
-                  finish(true);
-                }, maxDurationMs);
-              })
-              .catch(() => finish(false));
+        // Na iPhone (iOS Safari) sa musí audio.play() volať priamo synchrónne, nie až v oncanplaythrough!
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise
+            .then(() => {
+              clearTimeout(loadTimer);
+              playLimitTimer = setTimeout(() => {
+                try {
+                  audio.pause();
+                  audio.currentTime = 0;
+                } catch (_) { }
+                finish(true);
+              }, maxDurationMs);
+            })
+            .catch(() => finish(false));
         }
       });
     }

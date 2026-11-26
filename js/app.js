@@ -103,6 +103,16 @@
   }
 
   async function init() {
+    // Na iPhone/mobile mikrofón funguje iba cez HTTPS (okrem localhostu)
+    if (
+      window.location.protocol === 'http:' &&
+      window.location.hostname !== 'localhost' &&
+      window.location.hostname !== '127.0.0.1'
+    ) {
+      window.location.replace(`https://${window.location.host}${window.location.pathname}${window.location.search}`);
+      return;
+    }
+
     await loadCatalog();
     renderThemes();
     renderTeacherDictionary();
@@ -245,6 +255,7 @@
     state.started = true;
     el.welcomeOverlay.classList.add('hidden');
     audio.ensureContext();
+    audio.playClick();
 
     if (speakGreeting) {
       speech.unlocked = true;
@@ -482,6 +493,8 @@
 
   function startVoiceListening() {
     if (!speech.sttSupported) {
+      audio.playTryAgain();
+      el.micLabel.textContent = '⚠️ V tomto prehliadači mikrofón nejde (otvor v Safari/Chrome)';
       say('Tvoj prehliadač nepodporuje mikrofón. Vyber si zvuk ťuknutím na veľkú kartu.');
       return;
     }
@@ -495,7 +508,11 @@
 
     audio.stopAll();
     speech.stopSpeaking();
-    audio.playListenStart();
+    // Na iPhone (iOS) nesmieme spustiť Web Audio oscilátor v tej istej milisekunde ako mikrofón,
+    // inak iOS okamžite zruší nahrávanie hlasu.
+    if (!speech.isIOS) {
+      audio.playListenStart();
+    }
     setMicUI(true);
     setStatus('Počúvam ťa! Povedz nahlas, aký zvuk chceš počuť...');
     showHeard('');
@@ -513,21 +530,21 @@
       onError: (err) => {
         setMicUI(false);
         if (err === 'not-allowed' || err === 'service-not-allowed') {
-          setStatus('Prosím, povoľte mikrofón v prehliadači (ikona zámku pri adrese stránky).');
-          say('Prosím pani učiteľku, aby povolila mikrofón v prehliadači.');
+          el.micLabel.textContent = '⚠️ Povoľ mikrofón a Diktovanie (HTTPS)';
+          setStatus('Prosím, povoľte mikrofón v prehliadači (a na iPhone zapnite Diktovanie v Nastaveniach klávesnice).');
+          say('Prosím, povoľ mikrofón v prehliadači.');
         } else if (err === 'no-speech') {
           audio.playTryAgain();
-          say('Nič som nepočul. Stlač medzerník a skús povedať nahlas ešte raz.');
-        } else if (err !== 'aborted') {
+          el.micLabel.textContent = '🎤 Nič som nepočul — ťukni a skús znova';
+          say('Nič som nepočul. Skús povedať nahlas ešte raz.');
+        } else {
           audio.playTryAgain();
+          el.micLabel.textContent = `🎤 Skús ťuknúť ešte raz (${err})`;
           say('Prepáč, dobre som nerozumel. Skús to prosím ešte raz.');
         }
       },
       onEnd: (gotFinal) => {
         setMicUI(false);
-        if (!gotFinal) {
-          // Nič nerozpoznané bez chyby
-        }
       }
     });
   }
