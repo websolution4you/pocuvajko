@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Počúvajko — Zvukový kamarát pre detičky</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Úvodná obrazovka (odomkne zvuk a hlas v prehliadači jedným stlačením) -->
+  <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="welcome-card">
+      <div class="mascot-badge" aria-hidden="true">🦉</div>
+      <h1 id="welcome-title">Ahoj! Som Počúvajko</h1>
+      <p class="welcome-desc">
+        Zvuková pomôcka pre detičky v materskej škole. Počúva detský hlas, prehráva známe zvuky a rozpráva o nich krátke príbehy.
+      </p>
+      <button id="btn-start-app" class="btn-start-giant" type="button" autofocus>
+        <span class="btn-start-icon" aria-hidden="true">🔊</span>
+        <span>Spustiť Počúvajka</span>
+      </button>
+      <p id="file-protocol-warning" class="welcome-warning hidden">
+        ⚠️ <strong>Pozor pre učiteľku:</strong> Stránku ste otvorili priamo ako súbor (<code>file://</code>), preto si Edge nevie zapamätať povolenie mikrofónu. Spustite radšej <strong>spusti-pocuvajka.bat</strong> (<code>http://localhost:3456</code>), kde stačí mikrofón povoliť iba raz!
+      </p>
+      <p class="welcome-hint">Tip: Môžete stlačiť aj kláves <strong>Medzerník</strong> alebo <strong>Enter</strong>.</p>
+    </div>
+  </div>
+
+  <!-- Horná lišta pre učiteľku -->
+  <header class="top-bar">
+    <div class="brand" id="brand-home" role="button" tabindex="0" aria-label="Počúvajko — návrat na hlavnú obrazovku">
+      <span class="brand-emoji" aria-hidden="true">🦉</span>
+      <div>
+        <div class="brand-title">Počúvajko</div>
+        <div class="brand-sub">Zvukový svet pre MŠ</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div id="quiz-stars-pill" class="stars-pill hidden" aria-live="polite">
+        <span aria-hidden="true">⭐</span>
+        <span id="stars-count">0</span>
+      </div>
+
+      <button id="btn-contrast" class="top-btn" type="button" aria-pressed="false" title="Prepnúť vysoký kontrast (čierno-žltý režim)">
+        <span aria-hidden="true">👁️</span>
+        <span>Vysoký kontrast</span>
+      </button>
+
+      <button id="btn-teacher" class="top-btn top-btn-secondary" type="button" aria-expanded="false" aria-controls="teacher-drawer">
+        <span aria-hidden="true">👩‍🏫</span>
+        <span>Pre učiteľku</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hlavná plocha -->
+  <main class="main-container" id="main-stage">
+    <!-- Stavový pásik / čo Počúvajko práve hovorí -->
+    <section class="status-banner" aria-live="polite" aria-atomic="true">
+      <div class="status-mascot" id="status-mascot" aria-hidden="true">🦉</div>
+      <div class="status-text-wrap">
+        <p id="status-message" class="status-message">
+          Vyber si jednu zo štyroch tém alebo stlač veľké tlačidlo mikrofónu a povedz zvuk!
+        </p>
+        <p id="heard-transcript" class="heard-transcript hidden"></p>
+      </div>
+    </section>
+
+    <!-- POHĽAD 1: 4 veľké témy na stranu (2×2 mriežka + stránkovanie pre neobmedzený počet tém) -->
+    <section id="themes-wrapper" class="themes-wrapper" aria-label="Výber témy">
+      <div id="themes-view" class="themes-grid">
+        <!-- Generované dynamicky cez JS z data/katalog.json -->
+      </div>
+      <nav id="themes-pagination" class="themes-pagination hidden" aria-label="Stránkovanie tém">
+        <button id="btn-prev-themes" class="page-btn" type="button">
+          <span aria-hidden="true">⬅️</span> Predchádzajúce témy
+        </button>
+        <span id="themes-page-indicator" class="page-indicator" aria-live="polite">Strana 1 z 1</span>
+        <button id="btn-next-themes" class="page-btn" type="button">
+          Ďalšie témy <span aria-hidden="true">➡️</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- POHĽAD 2: Aktívna téma (Zvieratká / Okolo nás / Nástroje) -->
+    <section id="theme-detail-view" class="detail-view hidden" aria-label="Aktívna téma">
+      <div class="detail-header">
+        <button id="btn-back-themes" class="btn-back" type="button">
+          <span aria-hidden="true">⬅️</span>
+          <span>Späť na témy</span>
+        </button>
+        <h2 id="active-theme-title" class="detail-title">Zvieratká</h2>
+      </div>
+
+      <!-- Karta práve prehrávaného zvuku -->
+      <div id="active-sound-card" class="active-sound-card hidden" aria-live="polite">
+        <div class="active-sound-visual">
+          <div id="active-sound-emoji" class="active-sound-emoji" aria-hidden="true">🐶</div>
+          <div class="sound-waves" id="playing-waves" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="active-sound-info">
+          <div id="active-sound-ono" class="active-sound-ono">Hav-hav!</div>
+          <h3 id="active-sound-name" class="active-sound-name">Psík</h3>
+          <p id="active-sound-fact" class="active-sound-fact"></p>
+          <div class="active-sound-controls">
+            <button id="btn-repeat-sound" class="action-pill" type="button">
+              <span aria-hidden="true">🔁</span> Zopakovať zvuk
+            </button>
+            <button id="btn-ask-another" class="action-pill action-pill-accent" type="button">
+              <span aria-hidden="true">🎤</span> Povedať ďalší
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Veľké dotykové karty zvukov v téme (záloha a vizuálna pomôcka pre učiteľku) -->
+      <div id="theme-sounds-grid" class="sounds-grid" aria-label="Zvuky v tejto téme"></div>
+    </section>
+
+    <!-- POHĽAD 3: Zvuková hádanka (Kvíz) -->
+    <section id="quiz-view" class="quiz-view hidden" aria-label="Zvuková hádanka">
+      <div class="detail-header">
+        <button id="btn-back-from-quiz" class="btn-back" type="button">
+          <span aria-hidden="true">⬅️</span>
+          <span>Späť na témy</span>
+        </button>
+        <h2 class="detail-title">❓ Zvuková hádanka</h2>
+      </div>
+
+      <div class="quiz-card" id="quiz-card">
+        <div id="quiz-mystery-icon" class="quiz-mystery-icon" aria-hidden="true">❓</div>
+        <h3 id="quiz-prompt" class="quiz-prompt">Počúvaj pozorne... kto alebo čo robí takto?</h3>
+        <p id="quiz-feedback" class="quiz-feedback"></p>
+
+        <div class="quiz-actions">
+          <button id="btn-quiz-replay" class="action-pill" type="button">
+            <span aria-hidden="true">🔊</span> Zopakovať zvuk
+          </button>
+          <button id="btn-quiz-hint" class="action-pill" type="button">
+            <span aria-hidden="true">💡</span> Nápoveda
+          </button>
+          <button id="btn-quiz-reveal" class="action-pill" type="button">
+            <span aria-hidden="true">👀</span> Prezradiť
+          </button>
+          <button id="btn-quiz-next" class="action-pill action-pill-accent" type="button">
+            <span aria-hidden="true">➡️</span> Ďalšia hádanka
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Spodné obrovské hlasové tlačidlo (dostupné v celej aplikácii) -->
+  <footer class="mic-dock">
+    <button id="btn-mic" class="btn-mic" type="button" aria-label="Stlač a povedz, aký zvuk chceš počuť. Klávesová skratka Medzerník.">
+      <span class="mic-pulse" aria-hidden="true"></span>
+      <span class="mic-icon" id="mic-icon" aria-hidden="true">🎤</span>
+      <span class="mic-label" id="mic-label">Stlač a povedz zvuk (Medzerník)</span>
+      <span class="mic-bars" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </span>
+    </button>
+  </footer>
+
+  <!-- Panel pre učiteľku (bočný šuplík) -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="teacher-drawer" class="teacher-drawer" aria-label="Nastavenia pre pani učiteľku" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>👩‍🏫 Panel pre učiteľku</h2>
+      <button id="btn-close-drawer" class="btn-close-drawer" type="button" aria-label="Zavrieť panel">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="setting-group">
+        <h3>Hlas a tempo reči (TTS)</h3>
+        <label class="setting-label" for="select-voice">Hlas prehliadača:</label>
+        <select id="select-voice" class="setting-select"></select>
+
+        <label class="setting-label" for="range-rate">
+          Rýchlosť rozprávania: <strong id="rate-value">0.92×</strong>
+        </label>
+        <input id="range-rate" type="range" min="0.65" max="1.2" step="0.05" value="0.92" class="setting-range" />
+
+        <label class="setting-checkbox">
+          <input id="chk-autolisten" type="checkbox" checked />
+          <span>Automaticky zapnúť mikrofón po výbere témy a v hádanke</span>
+        </label>
+
+        <button id="btn-test-tts" class="drawer-btn" type="button">🔊 Otestovať hlas</button>
+      </div>
+
+      <div class="setting-group">
+        <h3>Stav mikrofónu (STT)</h3>
+        <p id="stt-status-text" class="setting-note"></p>
+      </div>
+
+      <div class="setting-group">
+        <h3>Klávesové skratky (pre prácu bez pozerania)</h3>
+        <ul class="shortcuts-list">
+          <li><kbd>Medzerník</kbd> — Zapnúť / zastaviť počúvanie hlasu</li>
+          <li><kbd>1</kbd> – <kbd>4</kbd> — Vybrať tému na aktuálnej strane</li>
+          <li><kbd>←</kbd> / <kbd>→</kbd> — Prepínať strany tém (ak je ich viac ako 4)</li>
+          <li><kbd>R</kbd> — Zopakovať posledný zvuk</li>
+          <li><kbd>H</kbd> — Nápoveda v hádanke</li>
+          <li><kbd>Esc</kbd> — Návrat na témy a zastavenie zvuku</li>
+        </ul>
+      </div>
+
+      <div class="setting-group">
+        <h3>Správa tém a zvukov</h3>
+        <p class="setting-note">
+          Chcete pridať nové témy, zvieratká alebo vlastné MP3 zvuky bez písania kódu? Otvorte jednoduchý Editor obsahu.
+        </p>
+        <a href="editor.html" target="_blank" class="drawer-btn drawer-link-btn">✏️ Otvoriť Editor obsahu</a>
+      </div>
+
+      <div class="setting-group">
+        <h3>Slovník rozpoznávaných slov (kliknutím otestujete)</h3>
+        <p class="setting-note">
+          Počúvajko rozumie aj detským zdrobneninám a citoslovciam (napr. <em>havo, hav-hav, mňau, hú-há, tik-tak</em>).
+          Ak chcete pridať vlastnú MP3 nahrávku, stačí ju vložiť do priečinka <code>sounds/</code> (napr. <code>sounds/pes.mp3</code>).
+        </p>
+        <div id="teacher-dictionary" class="dictionary-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <script defer src="data/sounds-data.js"></script>
+  <script defer src="js/audio-engine.js"></script>
+  <script defer src="js/speech-engine.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

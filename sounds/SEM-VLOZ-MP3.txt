@@ -1,0 +1,5 @@
+Sem môžete vložiť vlastné zvukové súbory (.mp3, .ogg alebo .wav),
+napríklad lev.mp3, slon.mp3 alebo pes.mp3.
+
+Alebo ich nahrajte priamo cez Editor obsahu (http://localhost:3456/editor.html)
+— editor ich uloží presne do tohto priečinka.

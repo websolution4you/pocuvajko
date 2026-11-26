@@ -1,0 +1,329 @@
+/**
+ * Počúvajko — Rečový modul (TTS + STT v slovenčine + inteligentné párovanie detskej reči)
+ */
+
+(() => {
+window.Pocuvajko = window.Pocuvajko || {};
+
+/** Odstráni diakritiku a interpunkciu pre spoľahlivé porovnávanie */
+function normalizeText(str = '') {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Levenshteinova vzdialenosť — toleruje drobné chyby v detskej výslovnosti alebo prepise */
+function levenshtein(a, b) {
+  const m = a.length;
+  const n = b.length;
+  if (m === 0) return n;
+  if (n === 0) return m;
+  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+  for (let i = 0; i <= m; i++) dp[i][0] = i;
+  for (let j = 0; j <= n; j++) dp[0][j] = j;
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+    }
+  }
+  return dp[m][n];
+}
+
+/**
+ * Skúsi napárovať rozpoznané alternatívy reči na niektorú položku zo zoznamu zvukov.
+ */
+function matchSoundFromTranscripts(alternatives, soundsList, preferredTheme = null) {
+  let bestMatch = null;
+  let bestScore = 0;
+
+  for (const rawText of alternatives) {
+    const clean = normalizeText(rawText);
+    if (!clean) continue;
+    const words = clean.split(' ');
+
+    for (const item of soundsList) {
+      const keywords = [item.name, ...(item.synonyms || [])].map(normalizeText);
+      let itemScore = 0;
+
+      for (const kw of keywords) {
+        if (!kw) continue;
+
+        // 1. Presná zhoda celej vety alebo samostatného slova
+        if (clean === kw || words.includes(kw)) {
+          itemScore = Math.max(itemScore, 100);
+        }
+        // 2. Kľúčové slovo je obsiahnuté v texte (napr. "chcem pocut psika")
+        else if (kw.length >= 3 && clean.includes(kw)) {
+          itemScore = Math.max(itemScore, 85);
+        }
+        // 3. Približná zhoda pre jednotlivé slová (tolerancia na detskú výslovnosť)
+        else {
+          for (const w of words) {
+            if (w.length < 3 || kw.length < 3) continue;
+            const dist = levenshtein(w, kw);
+            const maxAllowed = kw.length >= 6 ? 2 : 1;
+            if (dist <= maxAllowed) {
+              const fuzzyScore = 75 - dist * 12;
+              itemScore = Math.max(itemScore, fuzzyScore);
+            }
+          }
+        }
+      }
+
+      // Mierne zvýhodnenie položky z práve vybranej témy pri rovnosti bodov
+      if (itemScore > 0 && preferredTheme && item.theme === preferredTheme) {
+        itemScore += 5;
+      }
+
+      if (itemScore > bestScore) {
+        bestScore = itemScore;
+        bestMatch = item;
+      }
+    }
+  }
+
+  return bestScore >= 60 ? bestMatch : null;
+}
+
+/**
+ * Skúsi rozpoznať hlasový povel (napr. zopakuj, nápoveda, prepni tému).
+ */
+function matchVoiceCommand(alternatives, themes) {
+  for (const raw of alternatives) {
+    const clean = normalizeText(raw);
+    if (!clean) continue;
+
+    if (/\b(dalsie temy|dalsia strana|viac tem|ine temy)\b/.test(clean)) {
+      return { type: 'nextPage' };
+    }
+    if (/\b(predchadzajuce temy|predosle temy|predosla strana|spatne temy)\b/.test(clean)) {
+      return { type: 'prevPage' };
+    }
+    if (/\b(zopakuj|este raz|znova|opakuj|znovu)\b/.test(clean)) {
+      return { type: 'repeat' };
+    }
+    if (/\b(napoveda|pomoc|neviem|porad)\b/.test(clean)) {
+      return { type: 'hint' };
+    }
+    if (/\b(dalsi|dalsia|dalsie|iny|ina|ine|nova)\b/.test(clean)) {
+      return { type: 'next' };
+    }
+
+    for (const theme of themes) {
+      for (const kw of theme.voiceKeywords) {
+        if (clean.includes(kw)) {
+          return { type: 'theme', themeId: theme.id };
+        }
+      }
+    }
+  }
+  return null;
+}
+
+class SpeechEngine {
+  constructor() {
+    this.synth = window.speechSynthesis || null;
+    this.voices = [];
+    this.selectedVoiceURI = null;
+    this.currentUtterance = null;
+    this.rate = 0.92;  // Pokojné, zrozumiteľné tempo pre deti v MŠ
+    this.pitch = 1.06; // Príjemný, jemne teplejší hlas
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    this.sttSupported = Boolean(SpeechRec);
+    this.SpeechRec = SpeechRec;
+    this.recognition = null;
+    this.isListening = false;
+
+    this._loadVoices();
+    if (this.synth && typeof this.synth.onvoiceschanged !== 'undefined') {
+      this.synth.onvoiceschanged = () => this._loadVoices();
+    }
+  }
+
+  _loadVoices() {
+    if (!this.synth) return;
+    const all = this.synth.getVoices();
+    if (!all.length) return;
+    this.voices = all;
+
+    if (!this.selectedVoiceURI) {
+      // Priorita: slovenčina -> čeština -> predvolený hlas
+      const sk = all.find((v) => v.lang.toLowerCase().startsWith('sk'));
+      const cs = all.find((v) => v.lang.toLowerCase().startsWith('cs'));
+      const chosen = sk || cs || all[0];
+      if (chosen) this.selectedVoiceURI = chosen.voiceURI;
+    }
+
+    if (typeof this.onVoicesUpdated === 'function') {
+      this.onVoicesUpdated(this.voices, this.selectedVoiceURI);
+    }
+  }
+
+  setVoice(voiceURI) {
+    this.selectedVoiceURI = voiceURI;
+  }
+
+  setRate(rate) {
+    this.rate = Number(rate) || 0.92;
+  }
+
+  stopSpeaking() {
+    if (this.synth) {
+      this.synth.cancel();
+    }
+  }
+
+  /**
+   * Nahlas povie text a vráti Promise po dohovorení.
+   * Obsahuje opravy známych chýb SpeechSynthesis v Edge/Chrome (cancel-before-speak, GC, resume).
+   */
+  speak(text) {
+    return new Promise((resolve) => {
+      if (!this.synth || !text) {
+        resolve();
+        return;
+      }
+
+      if (!this.voices.length) {
+        this._loadVoices();
+      }
+
+      const wasBusy = this.synth.speaking || this.synth.pending;
+      if (wasBusy) {
+        this.synth.cancel();
+      }
+
+      const startSpeaking = () => {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'sk-SK';
+        utter.rate = this.rate;
+        utter.pitch = this.pitch;
+        utter.volume = 1.0;
+
+        const voice = this.voices.find((v) => v.voiceURI === this.selectedVoiceURI);
+        if (voice) {
+          utter.voice = voice;
+          utter.lang = voice.lang;
+        }
+
+        // Uložíme referenciu, aby prehliadač nezmazal utterance počas čítania
+        this.currentUtterance = utter;
+
+        let finished = false;
+        let fallbackTimer = null;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(fallbackTimer);
+          if (this.currentUtterance === utter) {
+            this.currentUtterance = null;
+          }
+          resolve();
+        };
+
+        utter.onend = done;
+        utter.onerror = done;
+
+        // Bezpečnostný timeout pre prípad, že prehliadač nepošle onend
+        const estMs = Math.max(3000, text.length * 120 + 2000);
+        fallbackTimer = setTimeout(done, estMs);
+
+        try {
+          if (this.synth.paused) this.synth.resume();
+          this.synth.speak(utter);
+        } catch (_) {
+          done();
+        }
+      };
+
+      // V Edge/Chrome je po cancel() potrebná krátka pauza, inak nový hlas stíchne
+      if (wasBusy) {
+        setTimeout(startSpeaking, 60);
+      } else {
+        startSpeaking();
+      }
+    });
+  }
+
+  /**
+   * Zapne počúvanie mikrofónu (sk-SK) a vracia rozpoznané alternatívy.
+   */
+  startListening({ onInterim, onResult, onError, onEnd }) {
+    if (!this.sttSupported) {
+      if (onError) onError('not-supported');
+      return;
+    }
+
+    this.stopListening();
+    this.stopSpeaking();
+
+    const rec = new this.SpeechRec();
+    rec.lang = 'sk-SK';
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 5;
+
+    this.recognition = rec;
+    this.isListening = true;
+    let gotFinal = false;
+
+    rec.onresult = (event) => {
+      const lastResult = event.results[event.results.length - 1];
+      const alternatives = [];
+      for (let i = 0; i < lastResult.length; i++) {
+        alternatives.push(lastResult[i].transcript.trim());
+      }
+
+      if (lastResult.isFinal) {
+        gotFinal = true;
+        if (onResult) onResult(alternatives);
+      } else if (onInterim && alternatives[0]) {
+        onInterim(alternatives[0]);
+      }
+    };
+
+    rec.onerror = (event) => {
+      this.isListening = false;
+      if (onError) onError(event.error || 'unknown');
+    };
+
+    rec.onend = () => {
+      this.isListening = false;
+      this.recognition = null;
+      if (onEnd) onEnd(gotFinal);
+    };
+
+    try {
+      rec.start();
+    } catch (err) {
+      this.isListening = false;
+      if (onError) onError('start-failed');
+    }
+  }
+
+  stopListening() {
+    if (this.recognition) {
+      try {
+        this.recognition.abort();
+      } catch (_) {}
+      this.recognition = null;
+    }
+    this.isListening = false;
+  }
+}
+
+window.Pocuvajko.normalizeText = normalizeText;
+window.Pocuvajko.matchSoundFromTranscripts = matchSoundFromTranscripts;
+window.Pocuvajko.matchVoiceCommand = matchVoiceCommand;
+window.Pocuvajko.SpeechEngine = SpeechEngine;
+})();

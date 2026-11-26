@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Počúvajko — Editor tém a zvukov</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body>
+  <header class="ed-header">
+    <div class="ed-brand">
+      <span class="ed-logo">🦉</span>
+      <div>
+        <h1>Počúvajko — Editor obsahu</h1>
+        <p id="server-status" class="ed-sub">Pripájam sa ku katalógu...</p>
+      </div>
+    </div>
+
+    <div class="ed-header-actions">
+      <button id="btn-save-server" class="btn btn-primary" type="button">💾 Uložiť do Počúvajka</button>
+      <button id="btn-download-json" class="btn btn-secondary" type="button">⬇️ Stiahnuť katalog.json</button>
+      <a href="index.html" target="_blank" class="btn btn-outline">👁️ Otvoriť Počúvajka</a>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <nav class="ed-tabs">
+    <button id="tab-sounds" class="tab-btn active" type="button">🔊 Zvuky (<span id="count-sounds">0</span>)</button>
+    <button id="tab-themes" class="tab-btn" type="button">📂 Témy (<span id="count-themes">0</span>)</button>
+  </nav>
+
+  <!-- ZÁLOŽKA 1: ZVUKY -->
+  <main id="panel-sounds" class="ed-layout">
+    <section class="ed-list-col">
+      <div class="col-toolbar">
+        <select id="filter-theme" class="input-field"></select>
+        <button id="btn-new-sound" class="btn btn-accent" type="button">+ Nový zvuk</button>
+      </div>
+      <div id="sounds-list" class="items-list"></div>
+    </section>
+
+    <section class="ed-form-col">
+      <h2 id="sound-form-title">Pridať nový zvuk</h2>
+      <form id="sound-form" class="ed-form">
+        <input type="hidden" id="sf-original-id" />
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Téma *</span>
+            <select id="sf-theme" class="input-field" required></select>
+          </label>
+          <label class="field">
+            <span>Obrázok / Emoji *</span>
+            <input id="sf-emoji" class="input-field" type="text" placeholder="napr. 🦁" maxlength="6" required />
+          </label>
+        </div>
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Názov zvuku *</span>
+            <input id="sf-name" class="input-field" type="text" placeholder="napr. Levík" required />
+          </label>
+          <label class="field">
+            <span>Ako robí (slovom)</span>
+            <input id="sf-ono" class="input-field" type="text" placeholder="napr. Rrrr-auuu!" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Slová pre mikrofón (oddelené čiarkou) *</span>
+          <input id="sf-synonyms" class="input-field" type="text" placeholder="napr. lev, levik, levica, rrr, kral zvierat" required />
+          <small>Sem napíšte všetky slová a zdrobneniny, ktoré môžu deti povedať.</small>
+        </label>
+
+        <label class="field">
+          <span>Čo povie Počúvajko dieťaťu po prehraní *</span>
+          <textarea id="sf-fact" class="input-field" rows="3" placeholder="To bol levík! Lev má veľkú huňatú hrivu a je kráľ zvierat." required></textarea>
+        </label>
+
+        <label class="field">
+          <span>Nápoveda do Zvukovej hádanky</span>
+          <textarea id="sf-hint" class="input-field" rows="2" placeholder="Je to veľká mačka s hrivou, ktorá býva v Afrike."></textarea>
+        </label>
+
+        <div class="audio-upload-box">
+          <label class="field">
+            <span>Vlastný MP3 / OGG súbor (z priečinka <code>sounds/</code>)</span>
+            <div class="audio-row">
+              <select id="sf-audio-file" class="input-field">
+                <option value="">— Žiadny (použije sa vstavaný zvuk / online) —</option>
+              </select>
+              <button id="btn-preview-sound" class="btn btn-secondary" type="button">▶ Test</button>
+            </div>
+          </label>
+
+          <div class="upload-row">
+            <label class="btn btn-outline upload-label">
+              📤 Nahrať nový MP3 z počítača
+              <input id="sf-upload-input" type="file" accept=".mp3,.ogg,.wav,.m4a" hidden />
+            </label>
+            <small id="upload-hint">Súbor sa automaticky uloží do priečinka <code>sounds/</code>.</small>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">✅ Potvrdiť zvuk</button>
+          <button type="button" id="btn-delete-sound" class="btn btn-danger hidden">🗑️ Zmazať zvuk</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ZÁLOŽKA 2: TÉMY -->
+  <main id="panel-themes" class="ed-layout hidden">
+    <section class="ed-list-col">
+      <div class="col-toolbar">
+        <span class="toolbar-note">Na 1 strane sa deťom zobrazujú 4 témy. Viac tém automaticky zapne stránkovanie.</span>
+        <button id="btn-new-theme" class="btn btn-accent" type="button">+ Nová téma</button>
+      </div>
+      <div id="themes-list" class="items-list"></div>
+    </section>
+
+    <section class="ed-form-col">
+      <h2 id="theme-form-title">Pridať novú tému</h2>
+      <form id="theme-form" class="ed-form">
+        <input type="hidden" id="tf-original-id" />
+
+        <div class="form-row-2">
+          <label class="field">
+            <span>Názov témy *</span>
+            <input id="tf-title" class="input-field" type="text" placeholder="napr. ZOO zvieratká" required />
+          </label>
+          <label class="field">
+            <span>Emoji *</span>
+            <input id="tf-emoji" class="input-field" type="text" placeholder="napr. 🦁" maxlength="6" required />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Krátky podnadpis</span>
+          <input id="tf-subtitle" class="input-field" type="text" placeholder="napr. Lev, slon a opička" />
+        </label>
+
+        <div class="field">
+          <span>Farba tlačidla</span>
+          <div id="color-presets" class="color-presets"></div>
+          <input type="hidden" id="tf-gradient" />
+        </div>
+
+        <label class="field">
+          <span>Čo povie Počúvajko po otvorení témy *</span>
+          <textarea id="tf-intro" class="input-field" rows="3" placeholder="Vybral si tému ZOO! Povedz mi, ktoré zvieratko chceš počuť. Napríklad levík alebo slon." required></textarea>
+        </label>
+
+        <label class="field">
+          <span>Hlasové slová pre otvorenie témy (oddelené čiarkou)</span>
+          <input id="tf-keywords" class="input-field" type="text" placeholder="napr. zoo, exoticke, afrika" />
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">✅ Potvrdiť tému</button>
+          <button type="button" id="btn-delete-theme" class="btn btn-danger hidden">🗑️ Zmazať tému</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script defer src="data/sounds-data.js"></script>
+  <script defer src="js/audio-engine.js"></script>
+  <script defer src="js/speech-engine.js"></script>
+  <script defer src="js/editor.js"></script>
+</body>
+</html>
