@@ -15,6 +15,14 @@
   <!-- Úvodná obrazovka (odomkne zvuk a hlas v prehliadači jedným stlačením) -->
   <div id="welcome-overlay" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div class="welcome-card">
+      <div class="welcome-lang-bar" role="group" aria-label="Language">
+        <button class="lang-flag-btn active" type="button" data-switch-lang="sk" title="Slovenčina">
+          <span aria-hidden="true">🇸🇰</span> SK
+        </button>
+        <button class="lang-flag-btn" type="button" data-switch-lang="en" title="English">
+          <span aria-hidden="true">🇬🇧</span> EN
+        </button>
+      </div>
       <div class="mascot-badge mascot-boy-badge" aria-hidden="true">
         <svg class="pocuvajko-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <!-- Zvukové vlnky prichádzajúce k ušku -->
@@ -102,6 +110,17 @@
     </div>
 
     <div class="top-actions">
+      <div class="lang-switcher" role="group" aria-label="Prepnutie jazyka / Language">
+        <button id="btn-lang-sk" class="lang-flag-btn active" type="button" aria-pressed="true" title="Slovenčina">
+          <span aria-hidden="true">🇸🇰</span>
+          <span>SK</span>
+        </button>
+        <button id="btn-lang-en" class="lang-flag-btn" type="button" aria-pressed="false" title="English">
+          <span aria-hidden="true">🇬🇧</span>
+          <span>EN</span>
+        </button>
+      </div>
+
       <div id="quiz-stars-pill" class="stars-pill hidden" aria-live="polite">
         <span aria-hidden="true">⭐</span>
         <span id="stars-count">0</span>
@@ -342,10 +361,11 @@
     </div>
   </aside>
 
-  <script defer src="data/sounds-data.js?v=5"></script>
-  <script defer src="js/audio-engine.js?v=5"></script>
-  <script defer src="js/speech-engine.js?v=5"></script>
-  <script defer src="js/app.js?v=5"></script>
+  <script defer src="data/sounds-data.js?v=6"></script>
+  <script defer src="js/i18n.js?v=6"></script>
+  <script defer src="js/audio-engine.js?v=6"></script>
+  <script defer src="js/speech-engine.js?v=6"></script>
+  <script defer src="js/app.js?v=6"></script>
 </body>
 
 </html>
