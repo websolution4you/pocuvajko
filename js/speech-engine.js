@@ -171,10 +171,12 @@
       this.voices = all;
 
       if (!this.selectedVoiceURI) {
-        // Priorita: slovenčina -> čeština (nikdy nevyberáme cudzí all[0], aby mobil neprepol do angličtiny)
-        const sk = all.find((v) => this._normLang(v.lang).startsWith('sk'));
-        const cs = all.find((v) => this._normLang(v.lang).startsWith('cs'));
-        const chosen = sk || cs || null;
+        // Priorita: slovenčina (najprv vylepšené/enhanced hlasy) -> čeština
+        const skVoices = all.filter((v) => this._normLang(v.lang).startsWith('sk'));
+        const csVoices = all.filter((v) => this._normLang(v.lang).startsWith('cs'));
+        const pickBest = (list) =>
+          list.find((v) => /enhanced|premium|natural|neural|siri/i.test(v.name)) || list[0];
+        const chosen = pickBest(skVoices) || pickBest(csVoices) || null;
         if (chosen) this.selectedVoiceURI = chosen.voiceURI;
       }
 
@@ -204,167 +206,244 @@
     }
 
     stopSpeaking() {
-        if (this.synth && this.synth.speaking) {
-          try {
-            this.synth.cancel();
-            this._lastCancelTime = Date.now();
+      if (this.synth && this.synth.speaking) {
+        try {
+          this.synth.cancel();
+          this._lastCancelTime = Date.now();
         } catch (_) { }
       }
     }
 
-        /**
-         * Nahlas povie text a vráti Promise po dohovorení.
-         * Obsahuje opravy pre iPhone (iOS Safari), Android Chrome aj desktopový Edge.
-         */
-        speak(text) {
-          return new Promise((resolve) => {
-            if (!this.synth || !text) {
-              resolve();
-              return;
-            }
-
-            if (!this.voices.length) {
-              this._loadVoices();
-            }
-
-            if (this.synth.speaking) {
-              try {
-                this.synth.cancel();
-                this._lastCancelTime = Date.now();
-              } catch (_) { }
-            }
-
-            const startSpeaking = () => {
-              const utter = new SpeechSynthesisUtterance(text);
-              utter.lang = 'sk-SK';
-              utter.rate = this.rate;
-              utter.pitch = 1.0;
-              utter.volume = 1.0;
-
-                // Na mobiloch (iPhone aj Android) nechávame primárne čistý utter.lang = 'sk-SK',
-                // pretože priradenie objektu utter.voice na mobilnom WebKite/Chromiu často spôsobí ticho.
-                const voice = this.voices.find((v) => v.voiceURI === this.selectedVoiceURI);
-                if (voice && (!this.isMobile || this.userPickedVoice)) {
-                  utter.voice = voice;
-                  utter.lang = voice.lang.replace('_', '-');
-                } else if (this.voices.length) {
-                  const hasSk = this.voices.some((v) => this._normLang(v.lang).startsWith('sk'));
-                  const hasCs = this.voices.some((v) => this._normLang(v.lang).startsWith('cs'));
-                  if (!hasSk && hasCs) {
-                    utter.lang = 'cs-CZ';
-                  }
-                }
-
-                  // Uložíme referenciu, aby prehliadač nezmazal utterance počas čítania
-                  this.currentUtterance = utter;
-
-                  let finished = false;
-                  let fallbackTimer = null;
-                  const done = () => {
-                    if (finished) return;
-                    finished = true;
-                    clearTimeout(fallbackTimer);
-                    if (this.currentUtterance === utter) {
-                      this.currentUtterance = null;
-                    }
-                    resolve();
-                  };
-
-                  utter.onend = done;
-                  utter.onerror = done;
-
-                  // Bezpečnostný timeout pre prípad, že prehliadač nepošle onend
-                  const estMs = Math.max(2500, text.length * 110 + 1800);
-                  fallbackTimer = setTimeout(done, estMs);
-
-                  try {
-                    if (this.synth.paused) this.synth.resume();
-                    this.synth.speak(utter);
-                  } catch (_) {
-                    done();
-                  }
-                };
-
-              // Ak pred menej ako 80 ms prebehol cancel(), na iOS/Edge musíme chvíľku počkať,
-              // inak WebKit zruší aj novú vetu. Ak cancel() neprebehol, voláme speak() okamžite synchrónne!
-              const sinceCancel = Date.now() - this._lastCancelTime;
-              if (sinceCancel < 80) {
-                setTimeout(startSpeaking, 80 - sinceCancel);
-              } else {
-                startSpeaking();
-              }
-            });
+    /**
+     * Nahlas povie text a vráti Promise po dohovorení.
+     * Obsahuje opravy pre iPhone (iOS Safari), Android Chrome aj desktopový Edge.
+     */
+    speak(text) {
+      return new Promise((resolve) => {
+        if (!this.synth || !text) {
+          resolve();
+          return;
         }
 
-        /**
-         * Zapne počúvanie mikrofónu (sk-SK) a vracia rozpoznané alternatívy.
-         */
-        startListening({ onInterim, onResult, onError, onEnd }) {
-          if (!this.sttSupported) {
-            if (onError) onError('not-supported');
-            return;
+        if (!this.voices.length) {
+          this._loadVoices();
+        }
+
+        if (this.synth.speaking) {
+          try {
+            this.synth.cancel();
+            this._lastCancelTime = Date.now();
+          } catch (_) { }
+        }
+
+        const startSpeaking = () => {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'sk-SK';
+          utter.rate = this.rate;
+          utter.pitch = 1.0;
+          utter.volume = 1.0;
+
+          // Na mobiloch (iPhone aj Android) nechávame primárne čistý utter.lang = 'sk-SK',
+          // pretože priradenie objektu utter.voice na mobilnom WebKite/Chromiu často spôsobí ticho.
+          const voice = this.voices.find((v) => v.voiceURI === this.selectedVoiceURI);
+          if (voice && (!this.isMobile || this.userPickedVoice)) {
+            utter.voice = voice;
+            utter.lang = voice.lang.replace('_', '-');
+          } else if (this.voices.length) {
+            const hasSk = this.voices.some((v) => this._normLang(v.lang).startsWith('sk'));
+            const hasCs = this.voices.some((v) => this._normLang(v.lang).startsWith('cs'));
+            if (!hasSk && hasCs) {
+              utter.lang = 'cs-CZ';
+            }
           }
 
-          this.stopListening();
-          this.stopSpeaking();
+          // Uložíme referenciu, aby prehliadač nezmazal utterance počas čítania
+          this.currentUtterance = utter;
 
-          const rec = new this.SpeechRec();
-          rec.lang = 'sk-SK';
-          rec.interimResults = true;
-          rec.continuous = false;
-          rec.maxAlternatives = 5;
-
-          this.recognition = rec;
-          this.isListening = true;
-          let gotFinal = false;
-
-          rec.onresult = (event) => {
-            const lastResult = event.results[event.results.length - 1];
-            const alternatives = [];
-            for (let i = 0; i < lastResult.length; i++) {
-              alternatives.push(lastResult[i].transcript.trim());
+          let finished = false;
+          let fallbackTimer = null;
+          const done = () => {
+            if (finished) return;
+            finished = true;
+            clearTimeout(fallbackTimer);
+            if (this.currentUtterance === utter) {
+              this.currentUtterance = null;
             }
-
-            if (lastResult.isFinal) {
-              gotFinal = true;
-              if (onResult) onResult(alternatives);
-            } else if (onInterim && alternatives[0]) {
-              onInterim(alternatives[0]);
-            }
+            resolve();
           };
 
-          rec.onerror = (event) => {
-            this.isListening = false;
-            if (onError) onError(event.error || 'unknown');
-          };
+          utter.onend = done;
+          utter.onerror = done;
 
-          rec.onend = () => {
-            this.isListening = false;
-            this.recognition = null;
-            if (onEnd) onEnd(gotFinal);
-          };
+          // Bezpečnostný timeout pre prípad, že prehliadač nepošle onend
+          const estMs = Math.max(2500, text.length * 110 + 1800);
+          fallbackTimer = setTimeout(done, estMs);
 
           try {
-            rec.start();
-          } catch (err) {
-            this.isListening = false;
-            if (onError) onError('start-failed');
+            if (this.synth.paused) this.synth.resume();
+            this.synth.speak(utter);
+          } catch (_) {
+            done();
           }
-        }
+        };
 
-        stopListening() {
-          if (this.recognition) {
-            try {
-              this.recognition.abort();
-            } catch (_) { }
-            this.recognition = null;
-          }
-          this.isListening = false;
+        // Ak pred menej ako 80 ms prebehol cancel(), na iOS/Edge musíme chvíľku počkať,
+        // inak WebKit zruší aj novú vetu. Ak cancel() neprebehol, voláme speak() okamžite synchrónne!
+        const sinceCancel = Date.now() - this._lastCancelTime;
+        if (sinceCancel < 80) {
+          setTimeout(startSpeaking, 80 - sinceCancel);
+        } else {
+          startSpeaking();
         }
+      });
+    }
+
+    /**
+     * Zapne počúvanie mikrofónu (sk-SK) a vracia rozpoznané alternatívy.
+     */
+    startListening({ onInterim, onResult, onError, onEnd }) {
+      if (!this.sttSupported) {
+        if (onError) onError('not-supported');
+        return;
       }
 
+      this.stopListening();
+      this.stopSpeaking();
+
+      const rec = new this.SpeechRec();
+      rec.lang = 'sk-SK';
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 5;
+
+      this.recognition = rec;
+      this.isListening = true;
+      let gotFinal = false;
+      let aborted = false;
+      let lastAlternatives = [];
+      let silenceTimer = null;
+
+      const clearSilenceTimer = () => {
+        if (silenceTimer) {
+          clearTimeout(silenceTimer);
+          silenceTimer = null;
+        }
+      };
+
+      const finalize = (alts) => {
+        if (gotFinal || !alts.length) return;
+        gotFinal = true;
+        clearSilenceTimer();
+        this.isListening = false;
+        if (onResult) onResult(alts);
+      };
+
+      rec.onresult = (event) => {
+        const lastResult = event.results[event.results.length - 1];
+        const alternatives = [];
+        for (let i = 0; i < lastResult.length; i++) {
+          const t = lastResult[i].transcript.trim();
+          if (t) alternatives.push(t);
+        }
+
+        if (alternatives.length) {
+          lastAlternatives = alternatives;
+        }
+
+        if (lastResult.isFinal) {
+          finalize(alternatives.length ? alternatives : lastAlternatives);
+        } else if (alternatives[0]) {
+          if (onInterim) onInterim(alternatives[0]);
+          // Na iPhone/mobile iOS Safari často nepošle isFinal samo od seba,
+          // preto po 1.3 s ticha od posledného slova rozpoznávanie automaticky ukončíme a vyhodnotíme.
+          clearSilenceTimer();
+          silenceTimer = setTimeout(() => {
+            if (this.recognition === rec && !gotFinal) {
+              try {
+                rec.stop();
+              } catch (_) {
+                finalize(lastAlternatives);
+              }
+            }
+          }, this.isMobile ? 1300 : 1800);
+        }
+      };
+
+      rec.onerror = (event) => {
+        clearSilenceTimer();
+        this.isListening = false;
+        if (event.error === 'aborted') {
+          aborted = true;
+          return;
+        }
+        if (onError) onError(event.error || 'unknown');
+      };
+
+      rec.onend = () => {
+        clearSilenceTimer();
+        this.isListening = false;
+        if (this.recognition === rec) {
+          this.recognition = null;
+        }
+        // Ak iOS ukončil počúvanie bez isFinal, ale máme prepísaný text, vyhodnotíme ho!
+        if (!gotFinal && !aborted && lastAlternatives.length) {
+          finalize(lastAlternatives);
+        }
+        if (onEnd) onEnd(gotFinal);
+      };
+
+      this._activeFinish = () => {
+        clearSilenceTimer();
+        if (this.recognition === rec) {
+          try {
+            rec.stop();
+          } catch (_) {
+            if (lastAlternatives.length) finalize(lastAlternatives);
+          }
+        }
+      };
+
+      this._activeAbort = () => {
+        aborted = true;
+        clearSilenceTimer();
+      };
+
+      try {
+        rec.start();
+      } catch (err) {
+        clearSilenceTimer();
+        this.isListening = false;
+        if (onError) onError('start-failed');
+      }
+    }
+
+    /** Ukončí počúvanie a spracuje to, čo už bolo povedané */
+    finishListening() {
+      if (typeof this._activeFinish === 'function') {
+        this._activeFinish();
+      } else {
+        this.stopListening();
+      }
+    }
+
+    stopListening() {
+      if (typeof this._activeAbort === 'function') {
+        this._activeAbort();
+        this._activeAbort = null;
+      }
+      this._activeFinish = null;
+      if (this.recognition) {
+        try {
+          this.recognition.abort();
+        } catch (_) { }
+        this.recognition = null;
+      }
+      this.isListening = false;
+    }
+  }
+
   window.Pocuvajko.normalizeText = normalizeText;
-      window.Pocuvajko.matchSoundFromTranscripts = matchSoundFromTranscripts;
-      window.Pocuvajko.matchVoiceCommand = matchVoiceCommand;
-      window.Pocuvajko.SpeechEngine = SpeechEngine;
-    })();
+  window.Pocuvajko.matchSoundFromTranscripts = matchSoundFromTranscripts;
+  window.Pocuvajko.matchVoiceCommand = matchVoiceCommand;
+  window.Pocuvajko.SpeechEngine = SpeechEngine;
+})();

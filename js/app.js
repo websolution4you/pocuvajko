@@ -500,8 +500,7 @@
     }
 
     if (speech.isListening) {
-      speech.stopListening();
-      audio.playListenStop();
+      speech.finishListening();
       setMicUI(false);
       return;
     }
