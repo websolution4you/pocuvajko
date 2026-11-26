@@ -16,7 +16,7 @@
   --radius-lg: 20px;
   --radius-md: 14px;
   --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.35);
-  --font-display: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Nunito', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Nunito', 'Segoe UI', system-ui, sans-serif;
 }
 
@@ -40,7 +40,8 @@ body.high-contrast {
   padding: 0;
 }
 
-html, body {
+html,
+body {
   min-height: 100%;
   background: var(--bg-main);
   color: var(--text-main);
@@ -128,13 +129,21 @@ body.high-contrast .welcome-overlay {
 .ear-wave {
   animation: earPulse 1.4s ease-in-out infinite alternate;
 }
+
 .ear-wave.w2 {
   animation-delay: 0.35s;
 }
 
 @keyframes earPulse {
-  from { opacity: 0.35; transform: translateX(2px); }
-  to { opacity: 1; transform: translateX(-2px); }
+  from {
+    opacity: 0.35;
+    transform: translateX(2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-2px);
+  }
 }
 
 body.high-contrast .mascot-badge {
@@ -144,13 +153,22 @@ body.high-contrast .mascot-badge {
 }
 
 @keyframes floaty {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
 }
 
 .welcome-card h1 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.01em;
   margin-bottom: 12px;
 }
 
@@ -173,7 +191,7 @@ body.high-contrast .mascot-badge {
   color: #06141b;
   font-family: var(--font-display);
   font-size: 1.7rem;
-  font-weight: 700;
+  font-weight: 900;
   cursor: pointer;
   box-shadow: 0 12px 28px rgba(0, 208, 156, 0.35);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -366,8 +384,13 @@ body.high-contrast .hero-greeting {
 }
 
 @keyframes bob {
-  from { transform: scale(1) rotate(-4deg); }
-  to { transform: scale(1.12) rotate(4deg); }
+  from {
+    transform: scale(1) rotate(-4deg);
+  }
+
+  to {
+    transform: scale(1.12) rotate(4deg);
+  }
 }
 
 .status-message {
@@ -516,7 +539,7 @@ body.high-contrast .page-btn {
 .theme-title {
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3vw, 2.35rem);
-  font-weight: 700;
+  font-weight: 900;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
 }
 
@@ -646,14 +669,31 @@ body.high-contrast .sound-waves span {
 .sound-waves.playing span {
   animation: wave 0.7s ease-in-out infinite alternate;
 }
-.sound-waves.playing span:nth-child(2) { animation-delay: 0.12s; }
-.sound-waves.playing span:nth-child(3) { animation-delay: 0.24s; }
-.sound-waves.playing span:nth-child(4) { animation-delay: 0.36s; }
-.sound-waves.playing span:nth-child(5) { animation-delay: 0.48s; }
+
+.sound-waves.playing span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.sound-waves.playing span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.sound-waves.playing span:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.sound-waves.playing span:nth-child(5) {
+  animation-delay: 0.48s;
+}
 
 @keyframes wave {
-  from { height: 8px; }
-  to { height: 28px; }
+  from {
+    height: 8px;
+  }
+
+  to {
+    height: 28px;
+  }
 }
 
 .active-sound-ono {
@@ -886,8 +926,15 @@ body.high-contrast .quiz-mystery-icon {
 }
 
 @keyframes heartBeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.18); }
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.18);
+  }
 }
 
 body.high-contrast .copyright-line {
@@ -967,9 +1014,17 @@ body.high-contrast .btn-mic.listening {
   animation: wave 0.5s ease-in-out infinite alternate;
 }
 
-.mic-bars i:nth-child(2) { animation-delay: 0.12s; }
-.mic-bars i:nth-child(3) { animation-delay: 0.24s; }
-.mic-bars i:nth-child(4) { animation-delay: 0.36s; }
+.mic-bars i:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.mic-bars i:nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.mic-bars i:nth-child(4) {
+  animation-delay: 0.36s;
+}
 
 /* ==================== PANEL PRE UČITEĽKU ==================== */
 .drawer-backdrop {
