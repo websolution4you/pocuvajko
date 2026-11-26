@@ -229,7 +229,7 @@ const SOUNDS = [
     name: 'Budík',
     emoji: '⏰',
     onomatopoeia: 'Tik-tak, cŕŕŕn!',
-    synonyms: ['budik', 'hodiny', 'hodinky', 'tik', 'tak', 'tiktak', 'cas', 'zvonenie'],
+    synonyms: ['budik', 'budicek', 'hodiny', 'hodinky', 'tik', 'tak', 'tiktak', 'cas', 'zvonenie'],
     audioUrls: [
       'https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg'
     ],

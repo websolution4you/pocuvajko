@@ -65,15 +65,18 @@ function matchSoundFromTranscripts(alternatives, soundsList, preferredTheme = nu
         else if (kw.length >= 3 && clean.includes(kw)) {
           itemScore = Math.max(itemScore, 85);
         }
-        // 3. Približná zhoda pre jednotlivé slová (tolerancia na detskú výslovnosť)
+        // 3. Približná zhoda pre jednotlivé slová (tolerancia na detskú výslovnosť a zdrobneniny ako "budíček")
         else {
           for (const w of words) {
             if (w.length < 3 || kw.length < 3) continue;
             const dist = levenshtein(w, kw);
-            const maxAllowed = kw.length >= 6 ? 2 : 1;
+            const maxAllowed = Math.max(w.length, kw.length) >= 5 ? 2 : 1;
             if (dist <= maxAllowed) {
-              const fuzzyScore = 75 - dist * 12;
+              const fuzzyScore = 78 - dist * 10;
               itemScore = Math.max(itemScore, fuzzyScore);
+            } else if (w.length >= 4 && kw.length >= 4 && w.slice(0, 4) === kw.slice(0, 4)) {
+              // Rovnaký koreň slova (napr. budi-k / budi-cek, sanit-ka / sanit-kou)
+              itemScore = Math.max(itemScore, 68);
             }
           }
         }

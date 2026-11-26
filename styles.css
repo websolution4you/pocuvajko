@@ -104,17 +104,37 @@ body.high-contrast .welcome-overlay {
 }
 
 .mascot-badge {
-  width: 120px;
-  height: 120px;
+  width: 132px;
+  height: 132px;
   margin: 0 auto 20px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffbe0b, #fb5607);
+  background: radial-gradient(circle at 50% 45%, #2b3a67 0%, #17203d 100%);
+  border: 4px solid #ffbe0b;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 4.5rem;
-  box-shadow: 0 12px 30px rgba(251, 86, 7, 0.35);
+  box-shadow: 0 12px 30px rgba(255, 190, 11, 0.28);
   animation: floaty 3s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.pocuvajko-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ear-wave {
+  animation: earPulse 1.4s ease-in-out infinite alternate;
+}
+.ear-wave.w2 {
+  animation-delay: 0.35s;
+}
+
+@keyframes earPulse {
+  from { opacity: 0.35; transform: translateX(2px); }
+  to { opacity: 1; transform: translateX(-2px); }
 }
 
 body.high-contrast .mascot-badge {
@@ -288,37 +308,61 @@ body.high-contrast .top-btn[aria-pressed="true"] {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 18px 20px 130px;
+  padding: 22px 24px 190px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
 }
 
-/* Stavový pásik */
+/* Stavový pásik s postavičkou chlapčeka Počúvajka */
 .status-banner {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 22px;
-  background: var(--bg-surface);
-  border: 2px solid var(--border-subtle);
+  gap: 18px;
+  padding: 14px 22px;
+  background: linear-gradient(135deg, rgba(34, 48, 89, 0.95) 0%, rgba(25, 35, 66, 0.95) 100%);
+  border: 2px solid rgba(255, 190, 11, 0.45);
   border-radius: var(--radius-lg);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
 }
 
 body.high-contrast .status-banner {
+  background: #000000;
   border: 4px solid #ffe600;
   box-shadow: none;
 }
 
-.status-mascot {
-  font-size: 2.6rem;
+.status-mascot.boy-avatar {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #2b3a67 0%, #141c35 100%);
+  border: 3px solid #ffbe0b;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.high-contrast .status-mascot.boy-avatar {
+  background: #000000;
+  border: 3px solid #ffe600;
 }
 
 .status-mascot.talking {
   animation: bob 0.55s ease-in-out infinite alternate;
+  box-shadow: 0 0 0 6px rgba(0, 245, 212, 0.28);
+}
+
+.hero-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  color: #ffbe0b;
+  margin-bottom: 2px;
+}
+
+body.high-contrast .hero-greeting {
+  color: #ffe600;
 }
 
 @keyframes bob {
@@ -501,11 +545,19 @@ body.high-contrast .theme-key-badge {
 }
 
 /* ==================== DETAIL TÉMY ==================== */
+.detail-view,
+.quiz-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .detail-header {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
+  padding: 4px 0;
 }
 
 .btn-back {
@@ -680,8 +732,10 @@ body.high-contrast .action-pill-accent {
 /* Mriežka zvukov v téme */
 .sounds-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  margin-top: 4px;
+  margin-bottom: 16px;
 }
 
 .sound-card-btn {
@@ -689,8 +743,8 @@ body.high-contrast .action-pill-accent {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 20px 14px;
+  gap: 10px;
+  padding: 24px 16px;
   border-radius: var(--radius-lg);
   border: 3px solid var(--border-subtle);
   background: var(--bg-surface);
@@ -803,17 +857,41 @@ body.high-contrast .quiz-mystery-icon {
   margin-top: 8px;
 }
 
-/* ==================== SPODNÉ VEĽKÉ TLAČIDLO MIKROFÓNU ==================== */
+/* ==================== SPODNÉ VEĽKÉ TLAČIDLO MIKROFÓNU + COPYRIGHT ==================== */
 .mic-dock {
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 40;
-  padding: 14px 20px 18px;
-  background: linear-gradient(to top, rgba(16, 23, 42, 0.98) 70%, rgba(16, 23, 42, 0));
+  padding: 10px 20px 10px;
+  background: linear-gradient(to top, rgba(16, 23, 42, 0.98) 78%, rgba(16, 23, 42, 0));
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.copyright-line {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.heart-icon {
+  display: inline-block;
+  animation: heartBeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+body.high-contrast .copyright-line {
+  color: #ffffff;
 }
 
 body.high-contrast .mic-dock {
@@ -1068,18 +1146,118 @@ kbd {
   border-color: #ffbe0b;
 }
 
-/* ==================== RESPONZIVITA ==================== */
-@media (max-width: 720px) {
+/* ==================== RESPONZIVITA (TABLET A MOBIL) ==================== */
+@media (max-width: 768px) {
+  .top-bar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .main-container {
+    padding: 16px 14px 185px;
+    gap: 20px;
+  }
+
+  .status-banner {
+    padding: 14px 16px;
+    gap: 14px;
+  }
+
+  .status-mascot.boy-avatar {
+    width: 68px;
+    height: 68px;
+  }
+
   .themes-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
+    min-height: auto;
+  }
+
+  .theme-tile {
+    min-height: 165px;
+    padding: 22px 18px;
+  }
+
+  .detail-view,
+  .quiz-view {
+    gap: 20px;
   }
 
   .active-sound-card {
     flex-direction: column;
     text-align: center;
+    padding: 22px 18px;
+    gap: 18px;
   }
 
   .active-sound-controls {
     justify-content: center;
+  }
+
+  .sounds-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .sound-card-btn {
+    padding: 18px 12px;
+  }
+
+  .quiz-card {
+    padding: 26px 18px;
+  }
+
+  .themes-pagination {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .page-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-title {
+    font-size: 1.3rem;
+  }
+
+  .top-btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .status-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .btn-back {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .action-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-mic {
+    padding: 16px 18px;
+    font-size: 1.12rem;
+    gap: 10px;
+  }
+
+  .copyright-line {
+    font-size: 0.78rem;
+    padding: 0 6px;
   }
 }

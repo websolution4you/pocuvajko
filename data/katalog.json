@@ -275,13 +275,12 @@
         "hasic",
         "poziarnici",
         "sirena",
-        "sanitka",
         "policia",
         "huha",
         "huka",
         "poziar"
       ],
-      "audioFile": "",
+      "audioFile": "u_y7hkx2xrtt-pss200n-1sygnl-483081.mp3",
       "audioUrls": [],
       "synthType": "siren",
       "fact": "To bolo hasičské auto! Hasiči majú hlasnú sirénu, aby im všetci uvoľnili cestu, keď sa ponáhľajú pomáhať.",
@@ -390,7 +389,8 @@
         "tak",
         "tiktak",
         "cas",
-        "zvonenie"
+        "zvonenie",
+        "budicek"
       ],
       "audioFile": "",
       "audioUrls": [
