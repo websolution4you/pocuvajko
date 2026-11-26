@@ -10,10 +10,16 @@
     constructor() {
       this.ctx = null;
       this.currentAudio = null;
+      this.sharedAudio = typeof Audio !== 'undefined' ? new Audio() : null;
       this.activeNodes = [];
     }
 
     ensureContext() {
+      try {
+        if (navigator.audioSession) {
+          navigator.audioSession.type = 'playback';
+        }
+      } catch (_) { }
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         this.ctx = new AudioCtx();
@@ -110,16 +116,14 @@
       this.stopAll();
       this.ensureContext();
 
-      // 1. Najprv skúsime vlastný súbor zo zoznamu (audioFile) alebo sounds/<id>.mp3
+      // 1. Najprv skúsime vlastný súbor zo zoznamu (audioFile) alebo overené online URL
       const candidates = [];
       if (item.audioFile) {
         candidates.push(item.audioFile.startsWith('sounds/') ? item.audioFile : `sounds/${item.audioFile}`);
       }
-      candidates.push(
-        `sounds/${item.id}.mp3`,
-        `sounds/${item.id}.ogg`,
-        ...(item.audioUrls || [])
-      );
+      if (Array.isArray(item.audioUrls)) {
+        candidates.push(...item.audioUrls);
+      }
 
       for (const url of candidates) {
         const ok = await this._tryPlayUrl(url, 3600);
@@ -132,9 +136,9 @@
 
     _tryPlayUrl(url, maxDurationMs = 3600) {
       return new Promise((resolve) => {
-        const audio = new Audio();
-        audio.crossOrigin = 'anonymous';
+        const audio = this.sharedAudio || new Audio();
         audio.preload = 'auto';
+        audio.playsInline = true;
         let settled = false;
         let loadTimer = null;
         let playLimitTimer = null;
@@ -144,49 +148,41 @@
           settled = true;
           clearTimeout(loadTimer);
           clearTimeout(playLimitTimer);
-          audio.oncanplaythrough = null;
           audio.onerror = null;
           audio.onended = null;
-          try {
-            audio.pause();
-            audio.removeAttribute('src');
-            audio.load();
-          } catch (_) { }
+          if (!success) {
+            try { audio.pause(); } catch (_) { }
+          }
           if (this.currentAudio === audio) this.currentAudio = null;
           resolve(success);
         };
 
-        // Ak sa súbor nenačíta do 1.8 s (napr. offline), ihneď prejdeme na ďalší zdroj
-        loadTimer = setTimeout(() => finish(false), 1800);
+        // Ak sa súbor nezačne prehrávať do 2.2 s, prejdeme na ďalší zdroj / syntézu
+        loadTimer = setTimeout(() => finish(false), 2200);
 
         audio.onerror = () => finish(false);
+        audio.onended = () => finish(true);
 
-        audio.oncanplaythrough = () => {
-          clearTimeout(loadTimer);
           this.currentAudio = audio;
-          audio.volume = 0.9;
-          audio.play()
-            .then(() => {
-              // Obmedzíme príliš dlhé nahrávky na max 3.6 s, aby dieťa nečakalo
-              playLimitTimer = setTimeout(() => {
-                try {
-                  audio.pause();
-                  audio.currentTime = 0;
-                } catch (_) { }
-                if (this.currentAudio === audio) this.currentAudio = null;
-                finish(true);
-              }, maxDurationMs);
-            })
-            .catch(() => finish(false));
-        };
+          audio.volume = 0.95;
+          audio.src = url;
 
-        audio.onended = () => {
-          if (this.currentAudio === audio) this.currentAudio = null;
-          finish(true);
-        };
-
-        audio.src = url;
-        audio.load();
+          // Na iPhone (iOS Safari) sa musí audio.play() volať priamo synchrónne, nie až v oncanplaythrough!
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(() => {
+                clearTimeout(loadTimer);
+                playLimitTimer = setTimeout(() => {
+                  try {
+                    audio.pause();
+                    audio.currentTime = 0;
+                  } catch (_) { }
+                  finish(true);
+                }, maxDurationMs);
+              })
+              .catch(() => finish(false));
+        }
       });
     }
 

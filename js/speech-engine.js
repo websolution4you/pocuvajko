@@ -139,8 +139,12 @@
       this.selectedVoiceURI = null;
       this.userPickedVoice = false;
       this.currentUtterance = null;
-      this.isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      const ua = navigator.userAgent || '';
+      this.isAndroid = /Android/i.test(ua);
+      this.isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      this.isMobile = this.isAndroid || this.isIOS;
       this.unlocked = false;
+      this._lastCancelTime = 0;
       this.rate = 0.92;  // Pokojné, zrozumiteľné tempo pre deti v MŠ
       this.pitch = 1.0;  // Neutrálna výška hlasu (1.0 je najspoľahlivejšie na mobiloch)
 
@@ -183,12 +187,17 @@
      * Odomkne SpeechSynthesis na mobiloch (iOS Safari / Android Chrome) pri prvom ťuknutí.
      */
     unlock() {
+      try {
+        if (navigator.audioSession) {
+          navigator.audioSession.type = 'playback';
+        }
+      } catch (_) { }
+
       if (!this.synth || this.unlocked) return;
       try {
-        this.synth.cancel();
         if (this.synth.paused) this.synth.resume();
-        const primer = new SpeechSynthesisUtterance('');
-        primer.volume = 0;
+        const primer = new SpeechSynthesisUtterance(' ');
+        primer.volume = 0.01;
         primer.lang = 'sk-SK';
         this.synth.speak(primer);
         this.unlocked = true;
@@ -205,69 +214,76 @@
     }
 
     stopSpeaking() {
-      if (this.synth) {
-        this.synth.cancel();
-      }
-    }
-
-    /**
-     * Nahlas povie text a vráti Promise po dohovorení.
-     * Obsahuje opravy známych chýb SpeechSynthesis v Edge/Chrome (cancel-before-speak, GC, resume).
-     */
-    speak(text) {
-      return new Promise((resolve) => {
-        if (!this.synth || !text) {
-          resolve();
-          return;
-        }
-
-        if (!this.voices.length) {
-          this._loadVoices();
-        }
-
-        const wasBusy = this.synth.speaking || this.synth.pending;
-        if (wasBusy) {
+        if (this.synth && (this.synth.speaking || this.synth.pending)) {
           this.synth.cancel();
+          this._lastCancelTime = Date.now();
         }
+      }
 
-        const startSpeaking = () => {
-          const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'sk-SK';
-          utter.rate = this.rate;
-          utter.pitch = this.isMobile ? 1.0 : this.pitch;
-          utter.volume = 1.0;
+      /**
+       * Nahlas povie text a vráti Promise po dohovorení.
+       * Obsahuje opravy pre iPhone (iOS Safari), Android Chrome aj desktopový Edge.
+       */
+      speak(text) {
+        return new Promise((resolve) => {
+          if (!this.synth || !text) {
+            resolve();
+            return;
+          }
 
-          // Na Androide priradenie objektu utter.voice často spôsobí ticho (Chromium bug),
-          // preto na mobile nechávame čisto utter.lang = 'sk-SK', pokiaľ si učiteľka hlas sama nezmenila.
-          const voice = this.voices.find((v) => v.voiceURI === this.selectedVoiceURI);
-            if (voice && (!this.isMobile || this.userPickedVoice)) {
-              utter.voice = voice;
-              utter.lang = voice.lang.replace('_', '-');
-            } else if (voice && this._normLang(voice.lang).startsWith('cs')) {
-              utter.lang = 'cs-CZ';
+          try {
+            if (navigator.audioSession) {
+              navigator.audioSession.type = 'playback';
+            }
+          } catch (_) { }
+
+          if (!this.voices.length) {
+            this._loadVoices();
+          }
+
+            if (this.synth.speaking || this.synth.pending) {
+              this.synth.cancel();
+              this._lastCancelTime = Date.now();
             }
 
-            // Uložíme referenciu, aby prehliadač nezmazal utterance počas čítania
-            this.currentUtterance = utter;
+            const startSpeaking = () => {
+              const utter = new SpeechSynthesisUtterance(text);
+              utter.lang = 'sk-SK';
+              utter.rate = this.rate;
+              utter.pitch = 1.0;
+              utter.volume = 1.0;
 
-            let finished = false;
-            let fallbackTimer = null;
-            const done = () => {
-              if (finished) return;
-              finished = true;
-              clearTimeout(fallbackTimer);
-              if (this.currentUtterance === utter) {
-                this.currentUtterance = null;
+              // Na iPhone (iOS Safari) a PC nastavíme slovenský hlas (napr. Laura sk-SK).
+              // Iba na Androide nechávame čisto utter.lang = 'sk-SK' kvôli chybe Chromium Androidu.
+              const voice = this.voices.find((v) => v.voiceURI === this.selectedVoiceURI);
+              if (voice && (!this.isAndroid || this.userPickedVoice)) {
+                utter.voice = voice;
+                utter.lang = voice.lang.replace('_', '-');
+              } else if (voice && this._normLang(voice.lang).startsWith('cs')) {
+                utter.lang = 'cs-CZ';
               }
-              resolve();
-            };
 
-            utter.onend = done;
-            utter.onerror = done;
+              // Uložíme referenciu, aby prehliadač nezmazal utterance počas čítania
+              this.currentUtterance = utter;
 
-            // Bezpečnostný timeout pre prípad, že prehliadač nepošle onend
-            const estMs = Math.max(3000, text.length * 120 + 2000);
-            fallbackTimer = setTimeout(done, estMs);
+              let finished = false;
+              let fallbackTimer = null;
+              const done = () => {
+                if (finished) return;
+                finished = true;
+                clearTimeout(fallbackTimer);
+                if (this.currentUtterance === utter) {
+                  this.currentUtterance = null;
+                }
+                resolve();
+              };
+
+              utter.onend = done;
+              utter.onerror = done;
+
+              // Bezpečnostný timeout pre prípad, že prehliadač nepošle onend
+              const estMs = Math.max(3000, text.length * 120 + 2000);
+              fallbackTimer = setTimeout(done, estMs);
 
             try {
               if (this.synth.paused) this.synth.resume();
@@ -277,14 +293,15 @@
             }
           };
 
-            // V desktopovom Edge je po cancel() vhodná krátka pauza, ale na mobile (iOS/Android)
-            // musí speak() prebehnúť synchrónne v rámci dotyku (user gesture), inak ho prehliadač stlmí.
-            if (wasBusy && !this.isMobile) {
-              setTimeout(startSpeaking, 50);
-            } else {
-              startSpeaking();
-            }
-          });
+        // Ak pred menej ako 80 ms prebehol cancel(), na iOS/Edge musíme chvíľku počkať,
+        // inak WebKit zruší aj novú vetu. Ak cancel() neprebehol, voláme speak() okamžite synchrónne!
+        const sinceCancel = Date.now() - this._lastCancelTime;
+        if (sinceCancel < 80) {
+          setTimeout(startSpeaking, 80 - sinceCancel);
+        } else {
+          startSpeaking();
+        }
+      });
     }
 
     /**
