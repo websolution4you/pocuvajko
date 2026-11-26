@@ -192,7 +192,7 @@
         "bee",
         "beee"
       ],
-      "audioFile": "",
+      "audioFile": "u_ckpn52p1rm-sheep-baaing-554226.mp3",
       "audioUrls": [],
       "synthType": "sheep",
       "fact": "To bola ovečka! Ovečka má teplý kučeravý kožúšok z vlny, z ktorej sa robia teplé svetríky a čiapky.",
@@ -213,7 +213,7 @@
         "kvaka",
         "kuak"
       ],
-      "audioFile": "",
+      "audioFile": "u_dtw7a5lpx2-frog-sound-568831.mp3",
       "audioUrls": [],
       "synthType": "frog",
       "fact": "To bola zelená žabka! Žabka býva pri rybníku, rada sedí na lekne a robí veľké skoky hop-hop.",
@@ -389,8 +389,7 @@
         "tak",
         "tiktak",
         "cas",
-        "zvonenie",
-        "budicek"
+        "zvonenie"
       ],
       "audioFile": "",
       "audioUrls": [
