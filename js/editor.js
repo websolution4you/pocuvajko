@@ -6,6 +6,18 @@
   const audio = new AudioEngine();
   const speech = new SpeechEngine();
 
+  const EMOJI_PALETTE = [
+    // Doprava a okolie
+    '🚑', '🚒', '🚓', '🚗', '🚌', '🚜', '🚂', '✈️', '🚁', '🚢', '🚲', '🏍️',
+    // Domácnosť a príroda
+    '⏰', '🔔', '📞', '🚿', '🚽', '🧹', '⛈️', '🌧️', '🌬️', '🌊', '🔥', '🌲',
+    // Zvieratká
+    '🐶', '🐱', '🐮', '🐓', '🐔', '🐥', '🐑', '🐷', '🐴', '🐸', '🦉', '🐝',
+    '🦆', '🪿', '🦁', '🐘', '🐵', '🐻', '🐺', '🦊', '🐰', '🐭', '🐦', '🐬',
+    // Hudba a ľudia
+    '🎹', '🥁', '🎸', '🎺', '🪈', '🎻', '🪗', '🎼', '👏', '😂', '👶', '🔊'
+  ];
+
   const COLOR_PRESETS = [
     { name: 'Oranžová', gradient: 'linear-gradient(135deg, #FF9F1C 0%, #F76B1C 100%)', accent: '#FF9F1C' },
     { name: 'Tyrkysová', gradient: 'linear-gradient(135deg, #2EC4B6 0%, #1B9AAA 100%)', accent: '#2EC4B6' },
@@ -41,6 +53,8 @@
     sfOriginalId: document.getElementById('sf-original-id'),
     sfTheme: document.getElementById('sf-theme'),
     sfEmoji: document.getElementById('sf-emoji'),
+    btnToggleEmojis: document.getElementById('btn-toggle-emojis'),
+    sfEmojiPicker: document.getElementById('sf-emoji-picker'),
     sfName: document.getElementById('sf-name'),
     sfOno: document.getElementById('sf-ono'),
     sfSynonyms: document.getElementById('sf-synonyms'),
@@ -58,6 +72,8 @@
     tfOriginalId: document.getElementById('tf-original-id'),
     tfTitle: document.getElementById('tf-title'),
     tfEmoji: document.getElementById('tf-emoji'),
+    btnToggleThemeEmojis: document.getElementById('btn-toggle-theme-emojis'),
+    tfEmojiPicker: document.getElementById('tf-emoji-picker'),
     tfSubtitle: document.getElementById('tf-subtitle'),
     colorPresets: document.getElementById('color-presets'),
     tfGradient: document.getElementById('tf-gradient'),
@@ -86,6 +102,8 @@
 
   async function init() {
     renderColorPresets();
+    renderEmojiPicker(el.sfEmojiPicker, el.sfEmoji);
+    renderEmojiPicker(el.tfEmojiPicker, el.tfEmoji);
     await detectServer();
     await loadCatalog();
     await refreshSoundFiles();
@@ -259,6 +277,22 @@
     catalog.themes.splice(target, 0, moved);
     markDirty();
     refreshAllViews();
+  }
+
+  function renderEmojiPicker(container, targetInput) {
+    if (!container) return;
+    container.innerHTML = '';
+    for (const em of EMOJI_PALETTE) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'emoji-choice';
+      btn.textContent = em;
+      btn.addEventListener('click', () => {
+        targetInput.value = em;
+        container.classList.add('hidden');
+      });
+      container.appendChild(btn);
+    }
   }
 
   function renderColorPresets() {
@@ -512,6 +546,17 @@
     el.btnNewSound.addEventListener('click', resetSoundForm);
     el.soundForm.addEventListener('submit', saveSoundForm);
     el.sfUploadInput.addEventListener('change', handleUploadMp3);
+
+    if (el.btnToggleEmojis) {
+      el.btnToggleEmojis.addEventListener('click', () => {
+        el.sfEmojiPicker.classList.toggle('hidden');
+      });
+    }
+    if (el.btnToggleThemeEmojis) {
+      el.btnToggleThemeEmojis.addEventListener('click', () => {
+        el.tfEmojiPicker.classList.toggle('hidden');
+      });
+    }
 
     el.btnPreviewSound.addEventListener('click', async () => {
       const orig = catalog.sounds.find((s) => s.id === el.sfOriginalId.value);

@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="sk">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Počúvajko — Editor tém a zvukov</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" href="editor.css" />
 </head>
+
 <body>
   <header class="ed-header">
     <div class="ed-brand">
@@ -54,8 +58,13 @@
             <select id="sf-theme" class="input-field" required></select>
           </label>
           <label class="field">
-            <span>Obrázok / Emoji *</span>
-            <input id="sf-emoji" class="input-field" type="text" placeholder="napr. 🦁" maxlength="6" required />
+            <span>Obrázok / Emoji (alebo stlačte <kbd>Win</kbd>+<kbd>.</kbd>)</span>
+            <div class="emoji-input-row">
+              <input id="sf-emoji" class="input-field emoji-input" type="text" placeholder="🔊" maxlength="8" />
+              <button id="btn-toggle-emojis" class="btn btn-secondary" type="button"
+                title="Vybrať zo zoznamu obrázkov">😀 Vybrať</button>
+            </div>
+            <div id="sf-emoji-picker" class="emoji-picker hidden"></div>
           </label>
         </div>
 
@@ -72,18 +81,21 @@
 
         <label class="field">
           <span>Slová pre mikrofón (oddelené čiarkou) *</span>
-          <input id="sf-synonyms" class="input-field" type="text" placeholder="napr. lev, levik, levica, rrr, kral zvierat" required />
+          <input id="sf-synonyms" class="input-field" type="text"
+            placeholder="napr. lev, levik, levica, rrr, kral zvierat" required />
           <small>Sem napíšte všetky slová a zdrobneniny, ktoré môžu deti povedať.</small>
         </label>
 
         <label class="field">
           <span>Čo povie Počúvajko dieťaťu po prehraní *</span>
-          <textarea id="sf-fact" class="input-field" rows="3" placeholder="To bol levík! Lev má veľkú huňatú hrivu a je kráľ zvierat." required></textarea>
+          <textarea id="sf-fact" class="input-field" rows="3"
+            placeholder="To bol levík! Lev má veľkú huňatú hrivu a je kráľ zvierat." required></textarea>
         </label>
 
         <label class="field">
           <span>Nápoveda do Zvukovej hádanky</span>
-          <textarea id="sf-hint" class="input-field" rows="2" placeholder="Je to veľká mačka s hrivou, ktorá býva v Afrike."></textarea>
+          <textarea id="sf-hint" class="input-field" rows="2"
+            placeholder="Je to veľká mačka s hrivou, ktorá býva v Afrike."></textarea>
         </label>
 
         <div class="audio-upload-box">
@@ -118,7 +130,8 @@
   <main id="panel-themes" class="ed-layout hidden">
     <section class="ed-list-col">
       <div class="col-toolbar">
-        <span class="toolbar-note">Na 1 strane sa deťom zobrazujú 4 témy. Viac tém automaticky zapne stránkovanie.</span>
+        <span class="toolbar-note">Na 1 strane sa deťom zobrazujú 4 témy. Viac tém automaticky zapne
+          stránkovanie.</span>
         <button id="btn-new-theme" class="btn btn-accent" type="button">+ Nová téma</button>
       </div>
       <div id="themes-list" class="items-list"></div>
@@ -135,8 +148,12 @@
             <input id="tf-title" class="input-field" type="text" placeholder="napr. ZOO zvieratká" required />
           </label>
           <label class="field">
-            <span>Emoji *</span>
-            <input id="tf-emoji" class="input-field" type="text" placeholder="napr. 🦁" maxlength="6" required />
+            <span>Emoji (alebo <kbd>Win</kbd>+<kbd>.</kbd>)</span>
+            <div class="emoji-input-row">
+              <input id="tf-emoji" class="input-field emoji-input" type="text" placeholder="📂" maxlength="8" />
+              <button id="btn-toggle-theme-emojis" class="btn btn-secondary" type="button">😀 Vybrať</button>
+            </div>
+            <div id="tf-emoji-picker" class="emoji-picker hidden"></div>
           </label>
         </div>
 
@@ -153,7 +170,9 @@
 
         <label class="field">
           <span>Čo povie Počúvajko po otvorení témy *</span>
-          <textarea id="tf-intro" class="input-field" rows="3" placeholder="Vybral si tému ZOO! Povedz mi, ktoré zvieratko chceš počuť. Napríklad levík alebo slon." required></textarea>
+          <textarea id="tf-intro" class="input-field" rows="3"
+            placeholder="Vybral si tému ZOO! Povedz mi, ktoré zvieratko chceš počuť. Napríklad levík alebo slon."
+            required></textarea>
         </label>
 
         <label class="field">
@@ -174,4 +193,5 @@
   <script defer src="js/speech-engine.js"></script>
   <script defer src="js/editor.js"></script>
 </body>
+
 </html>

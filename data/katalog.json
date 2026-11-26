@@ -557,6 +557,27 @@
       "synthType": "xylophone",
       "fact": "To hral xylofón! Xylofón má farebné doštičky zoradené od najväčšej po najmenšiu a hráme naň paličkou.",
       "hint": "Má farebné doštičky, na ktoré sa ťuká malou paličkou a veselo cinkajú."
+    },
+    {
+      "id": "sanitka",
+      "theme": "around",
+      "name": "Sanitka",
+      "emoji": "🚑",
+      "onomatopoeia": "viú-viú",
+      "synonyms": [
+        "sanitka",
+        "húkačka",
+        "nemocnica",
+        "záchranka",
+        "sanita",
+        "ambulance",
+        "ambulancia"
+      ],
+      "audioFile": "u_y7hkx2xrtt-pss200n-1sygnl-483081.mp3",
+      "audioUrls": [],
+      "synthType": "",
+      "fact": "To bola sanitka! V sanitke sa ponáhľajú záchranári a lekári pomáhať chorým ľuďom do nemocnice a húkajú viú-viú.",
+      "hint": "Je to biele záchranárske auto s majáčikom, ktoré vozí chorých ľudí k pánovi doktorovi do nemocnice."
     }
   ]
 }
