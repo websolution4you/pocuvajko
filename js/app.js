@@ -607,6 +607,9 @@
 
                 audio.playSuccess();
                 await say(ui.quizCorrectSpeech(state.quizCurrent.fact));
+                if (state.autoListen && speech.sttSupported && state.view === 'quiz' && state.quizSolved) {
+                  startVoiceListening();
+                }
               } else {
                 state.quizAttempts += 1;
                 audio.playTryAgain();
@@ -708,9 +711,27 @@
                 if (cmd.type === 'next' && state.view === 'quiz') {
                   return startNextRiddle();
                 }
+                if (cmd.type === 'yes' && state.view === 'quiz' && state.quizSolved) {
+                  return startNextRiddle();
+                }
+                if (cmd.type === 'no') {
+                  return showHome(true);
+                }
                 if (cmd.type === 'theme') {
                   return openTheme(cmd.themeId, true);
                 }
+              }
+
+              // 1b. Ak čakáme na odpoveď „Chceš ďalšiu hádanku?“ a dieťa povedalo niečo iné
+              if (state.view === 'quiz' && state.quizSolved) {
+                const promptAgain = state.lang === 'en'
+                  ? 'Say yes for another riddle, or no to go back home.'
+                  : 'Povedz áno pre ďalšiu hádanku, alebo nie pre návrat na hlavnú obrazovku.';
+                await say(promptAgain);
+                if (state.autoListen && speech.sttSupported && state.view === 'quiz' && state.quizSolved) {
+                  startVoiceListening();
+                }
+                return;
               }
 
               // 2. Ak sme v hádanke, vyhodnoť odpoveď

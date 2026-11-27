@@ -128,6 +128,13 @@
           }
         }
       }
+
+      if (/\b(ano|hej|jasne|chcem|prosim|dobre|yes|yeah|sure|ok|okay)\b/.test(clean)) {
+        return { type: 'yes' };
+      }
+      if (/\b(nie|nechcem|staci|koniec|domov|spat|no|nope|stop|home|back)\b/.test(clean)) {
+        return { type: 'no' };
+      }
     }
     return null;
   }
