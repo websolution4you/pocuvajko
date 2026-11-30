@@ -40,6 +40,14 @@
       quizCorrectSpeech: (f) => `Výborne, šikovný si! Uhádol si! ${f} Chceš ďalšiu hádanku?`,
       quizTryAgainPrefix: 'Skús ešte raz! 💡 Nápoveda:',
       quizTryAgainSpeech: (h) => `Takmer! Skús ešte raz. Tu máš nápovedu: ${h} Zopakujem ti zvuk.`,
+      storyMainHeading: '📖 Rozprávka na každý deň',
+      storyTodayBadge: '⭐ Dnešná rozprávka',
+      storyQuestionLabel: '🗣️ Otázka pre teba (odpovedz hlasom alebo ťukni):',
+      storyKbTitle: '💡 Múdra odpoveď Počúvajka:',
+      storyRepeatBtn: 'Zopakovať kapitolu',
+      storyMicBtn: 'Odpovedať hlasom',
+      storyRestartBtn: 'Od začiatku',
+      storyFallbackPrompt: (opts) => `Skús povedať napríklad: ${opts}.`,
       micIdle: 'Stlač a povedz zvuk (Medzerník)',
       micListening: 'Počúvam ťa... hovor nahlas!',
       micUnsupported: '⚠️ V tomto prehliadači mikrofón nejde (otvor v Safari/Chrome)',
@@ -111,6 +119,14 @@
       quizCorrectSpeech: (f) => `Awesome! You guessed it! ${f} Want to try another riddle?`,
       quizTryAgainPrefix: 'Try again! 💡 Hint:',
       quizTryAgainSpeech: (h) => `Almost! Try one more time. Here is a hint: ${h} Let me play it again.`,
+      storyMainHeading: '📖 Story of the Day',
+      storyTodayBadge: '⭐ Today’s Story',
+      storyQuestionLabel: '🗣️ Question for you (answer by voice or tap):',
+      storyKbTitle: '💡 Počúvajko’s Smart Answer:',
+      storyRepeatBtn: 'Repeat chapter',
+      storyMicBtn: 'Answer by voice',
+      storyRestartBtn: 'Start over',
+      storyFallbackPrompt: (opts) => `Try saying for example: ${opts}.`,
       micIdle: 'Tap and say a sound (Space)',
       micListening: 'Listening... speak loud and clear!',
       micUnsupported: '⚠️ Microphone not supported here (try Safari/Chrome)',
@@ -173,6 +189,12 @@
       subtitle: 'Guess what you hear!',
       intro: 'Hooray, let us play the Sound Quiz! Listen carefully and tell me who or what made the sound.',
       voiceKeywords: ['quiz', 'riddle', 'game', 'guess', 'four', 'fourth']
+    },
+    stories: {
+      title: 'Story of the Day',
+      subtitle: 'Talk with the fairy tale!',
+      intro: 'Welcome to the Story of the Day! Listen to the fairy tale, and when I ask a question, tell me how the story should continue.',
+      voiceKeywords: ['story', 'stories', 'fairy', 'tale', 'book', 'five', 'fifth']
     }
   };
 
@@ -201,9 +223,37 @@
     kohut: {
       name: 'Rooster',
       onomatopoeia: 'Cock-a-doodle-doo!',
-      synonyms: ['rooster', 'cock', 'chicken', 'hen', 'chick', 'crow'],
+      synonyms: ['rooster', 'cock', 'crow'],
       fact: 'That was a rooster! A rooster wakes up early in the morning and wakes up the whole farm.',
       hint: 'This bird has a red comb and wakes up the farm every morning.'
+    },
+    sliepocka: {
+      name: 'Hen',
+      onomatopoeia: 'Cluck-cluck!',
+      synonyms: ['hen', 'chicken', 'chick', 'cluck', 'egg', 'eggs'],
+      fact: 'That was a hen! The hen walks around the farmyard, pecks little grains, takes care of her fluffy yellow chicks, and lays healthy eggs for us.',
+      hint: 'This farm bird pecks grains in the yard, clucks, and lays eggs for us.'
+    },
+    sliepka: {
+      name: 'Hen',
+      onomatopoeia: 'Cluck-cluck!',
+      synonyms: ['hen', 'chicken', 'chick', 'cluck', 'egg', 'eggs'],
+      fact: 'That was a hen! The hen walks around the farmyard, pecks little grains, takes care of her fluffy yellow chicks, and lays healthy eggs for us.',
+      hint: 'This farm bird pecks grains in the yard, clucks, and lays eggs for us.'
+    },
+    konik: {
+      name: 'Horse',
+      onomatopoeia: 'Neigh, clip-clop!',
+      synonyms: ['horse', 'pony', 'foal', 'neigh', 'gallop', 'clip clop'],
+      fact: 'That was a horse! A horse has a beautiful mane, loves to gallop fast across the meadow, and its hooves go clip-clop.',
+      hint: 'It is a tall strong animal with a flowing mane that gallops fast and says neigh.'
+    },
+    kon: {
+      name: 'Horse',
+      onomatopoeia: 'Neigh, clip-clop!',
+      synonyms: ['horse', 'pony', 'foal', 'neigh', 'gallop', 'clip clop'],
+      fact: 'That was a horse! A horse has a beautiful mane, loves to gallop fast across the meadow, and its hooves go clip-clop.',
+      hint: 'It is a tall strong animal with a flowing mane that gallops fast and says neigh.'
     },
     ovecka: {
       name: 'Sheep',

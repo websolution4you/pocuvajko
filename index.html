@@ -280,6 +280,59 @@
         </div>
       </div>
     </section>
+
+    <!-- POHĽAD 4: Rozprávka na každý deň (Interaktívny príbeh + RAG Knowledge Base) -->
+    <section id="story-view" class="story-view hidden" aria-label="Rozprávka na každý deň">
+      <div class="detail-header">
+        <button id="btn-back-from-story" class="btn-back" type="button">
+          <span aria-hidden="true">⬅️</span>
+          <span>Späť na témy</span>
+        </button>
+        <h2 id="story-main-heading" class="detail-title">📖 Rozprávka na každý deň</h2>
+      </div>
+
+      <!-- Výber rozprávky (s označením Dnešná rozprávka) -->
+      <div id="story-selector" class="story-selector" role="tablist" aria-label="Výber rozprávky"></div>
+
+      <!-- Hlavná scéna rozprávky -->
+      <div class="story-card" id="story-card" aria-live="polite">
+        <div class="story-top-meta">
+          <span id="story-badge" class="story-badge">⭐ Dnešná rozprávka</span>
+          <span id="story-chapter" class="story-chapter">1. kapitola</span>
+        </div>
+
+        <h3 id="story-title" class="story-title">O zatúlanom psíkovi Bobíkovi</h3>
+        <div id="story-scene-emojis" class="story-scene-emojis" aria-hidden="true">🐶🏡🦋</div>
+
+        <p id="story-text" class="story-text"></p>
+
+        <!-- Zvedavá odpoveď z Knowledge Base (RAG), ak sa dieťa opýtalo otázku mimo deja -->
+        <div id="story-kb-box" class="story-kb-box hidden">
+          <div class="story-kb-title">💡 Múdra odpoveď Počúvajka:</div>
+          <p id="story-kb-text"></p>
+        </div>
+
+        <!-- Interaktívna otázka pre dieťa -->
+        <div class="story-question-box">
+          <div class="story-question-label" id="story-question-label">🗣️ Otázka pre teba (odpovedz hlasom alebo ťukni):
+          </div>
+          <p id="story-question" class="story-question"></p>
+          <div id="story-choices" class="story-choices"></div>
+        </div>
+
+        <div class="story-actions">
+          <button id="btn-story-repeat" class="action-pill" type="button">
+            <span aria-hidden="true">🔁</span> Zopakovať kapitolu
+          </button>
+          <button id="btn-story-mic" class="action-pill action-pill-accent" type="button">
+            <span aria-hidden="true">🎤</span> Odpovedať hlasom
+          </button>
+          <button id="btn-story-restart" class="action-pill" type="button">
+            <span aria-hidden="true">🔄</span> Od začiatku
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Spodné obrovské hlasové tlačidlo + copyright (dostupné v celej aplikácii) -->
@@ -363,11 +416,12 @@
     </div>
   </aside>
 
-  <script defer src="data/sounds-data.js?v=8"></script>
-  <script defer src="js/i18n.js?v=8"></script>
-  <script defer src="js/audio-engine.js?v=8"></script>
-  <script defer src="js/speech-engine.js?v=8"></script>
-  <script defer src="js/app.js?v=8"></script>
+  <script defer src="data/sounds-data.js?v=10"></script>
+  <script defer src="js/i18n.js?v=10"></script>
+  <script defer src="js/stories-data.js?v=10"></script>
+  <script defer src="js/audio-engine.js?v=10"></script>
+  <script defer src="js/speech-engine.js?v=10"></script>
+  <script defer src="js/app.js?v=10"></script>
 </body>
 
 </html>

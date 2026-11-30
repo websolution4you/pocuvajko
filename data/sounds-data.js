@@ -48,6 +48,18 @@ const THEMES = [
     bgGradient: 'linear-gradient(135deg, #F15BB5 0%, #D90479 100%)',
     intro: 'Hurá, zahráme si zvukovú hádanku! Počúvaj pozorne zvuk a povedz mi, kto alebo čo to bolo.',
     voiceKeywords: ['hadank', 'kviz', 'hra', 'hadaj', 'hadat', 'styri', 'stvrta']
+  },
+  {
+    id: 'stories',
+    key: '5',
+    isStory: true,
+    title: 'Rozprávka na každý deň',
+    subtitle: 'Rozprávaj sa s príbehom!',
+    emoji: '📖',
+    accent: '#3A86FF',
+    bgGradient: 'linear-gradient(135deg, #3A86FF 0%, #4361EE 100%)',
+    intro: 'Vitaj v Rozprávke na každý deň! Počúvaj príbeh a keď sa ťa niečo opýtam, povedz mi do mikrofónu, ako má rozprávka pokračovať.',
+    voiceKeywords: ['rozpravk', 'pribeh', 'knih', 'citaj', 'pat', 'piata']
   }
 ];
 

@@ -2,12 +2,12 @@
  * Počúvajko — Hlavná aplikačná logika
  */
 (() => {
-  const { AudioEngine, SpeechEngine, matchSoundFromTranscripts, matchVoiceCommand, I18N } = window.Pocuvajko;
+  const { AudioEngine, SpeechEngine, matchSoundFromTranscripts, matchVoiceCommand, normalizeText, I18N, StoriesData } = window.Pocuvajko;
 
   // Dynamický katalóg načítaný z data/katalog.json (so zálohou zo sounds-data.js)
   let THEMES = window.Pocuvajko.THEMES || [];
   let SOUNDS = window.Pocuvajko.SOUNDS || [];
-  const THEMES_PER_PAGE = 4;
+  const THEMES_PER_PAGE = 5;
 
   const audio = new AudioEngine();
   const speech = new SpeechEngine();
@@ -15,7 +15,7 @@
   const state = {
     started: false,
     lang: 'sk', // 'sk' | 'en'
-    view: 'themes', // 'themes' | 'detail' | 'quiz'
+    view: 'themes', // 'themes' | 'detail' | 'quiz' | 'story'
     themePage: 0,
     activeThemeId: null,
     activeSound: null,
@@ -24,8 +24,16 @@
     quizSolved: false,
     quizStars: 0,
     quizAttempts: 0,
-    lastQuizIds: []
+    lastQuizIds: [],
+    storyId: null,
+    storyNodeId: null,
+    actionId: 0
   };
+
+  function nextActionId() {
+    state.actionId += 1;
+    return state.actionId;
+  }
 
   function t() {
     return I18N.getUI(state.lang);
@@ -85,6 +93,24 @@
     btnQuizHint: document.getElementById('btn-quiz-hint'),
     btnQuizReveal: document.getElementById('btn-quiz-reveal'),
     btnQuizNext: document.getElementById('btn-quiz-next'),
+
+    storyView: document.getElementById('story-view'),
+    btnBackFromStory: document.getElementById('btn-back-from-story'),
+    storyMainHeading: document.getElementById('story-main-heading'),
+    storySelector: document.getElementById('story-selector'),
+    storyBadge: document.getElementById('story-badge'),
+    storyChapter: document.getElementById('story-chapter'),
+    storyTitle: document.getElementById('story-title'),
+    storySceneEmojis: document.getElementById('story-scene-emojis'),
+    storyText: document.getElementById('story-text'),
+    storyKbBox: document.getElementById('story-kb-box'),
+    storyKbText: document.getElementById('story-kb-text'),
+    storyQuestionLabel: document.getElementById('story-question-label'),
+    storyQuestion: document.getElementById('story-question'),
+    storyChoices: document.getElementById('story-choices'),
+    btnStoryRepeat: document.getElementById('btn-story-repeat'),
+    btnStoryMic: document.getElementById('btn-story-mic'),
+    btnStoryRestart: document.getElementById('btn-story-restart'),
 
     btnMic: document.getElementById('btn-mic'),
     micIcon: document.getElementById('mic-icon'),
@@ -199,6 +225,18 @@
       el.btnQuizReveal.innerHTML = `<span aria-hidden="true">👀</span> ${ui.quizRevealBtn}`;
       el.btnQuizNext.innerHTML = `<span aria-hidden="true">➡️</span> ${ui.quizNextBtn}`;
 
+      // Rozprávka na každý deň
+      if (el.btnBackFromStory) {
+        el.btnBackFromStory.innerHTML = `<span aria-hidden="true">⬅️</span><span>${ui.backToThemes}</span>`;
+      }
+      if (el.storyMainHeading) el.storyMainHeading.textContent = ui.storyMainHeading;
+      if (el.storyQuestionLabel) el.storyQuestionLabel.textContent = ui.storyQuestionLabel;
+      const kbTitleEl = el.storyKbBox ? el.storyKbBox.querySelector('.story-kb-title') : null;
+      if (kbTitleEl) kbTitleEl.textContent = ui.storyKbTitle;
+      if (el.btnStoryRepeat) el.btnStoryRepeat.innerHTML = `<span aria-hidden="true">🔁</span> ${ui.storyRepeatBtn}`;
+      if (el.btnStoryMic) el.btnStoryMic.innerHTML = `<span aria-hidden="true">🎤</span> ${ui.storyMicBtn}`;
+      if (el.btnStoryRestart) el.btnStoryRestart.innerHTML = `<span aria-hidden="true">🔄</span> ${ui.storyRestartBtn}`;
+
       setMicUI(speech.isListening);
 
       // Panel pre učiteľku
@@ -258,6 +296,9 @@
         if (locQ) state.quizCurrent = locQ;
         el.quizPrompt.textContent = t().quizPrompt;
         el.quizFeedback.textContent = t().quizFeedbackPrompt;
+      } else if (state.view === 'story' && state.storyId) {
+        renderStorySelector();
+        renderCurrentStoryNode(false);
       }
 
       if (announce && state.started) {
@@ -397,6 +438,7 @@
             }
 
             function showHome(announce = true) {
+              nextActionId();
               audio.stopAll();
               speech.stopListening();
               speech.stopSpeaking();
@@ -408,6 +450,7 @@
               el.themesWrapper.classList.remove('hidden');
               el.detailView.classList.add('hidden');
               el.quizView.classList.add('hidden');
+              if (el.storyView) el.storyView.classList.add('hidden');
 
               if (announce) {
                 audio.playClick();
@@ -417,6 +460,7 @@
             }
 
             async function openTheme(themeId, speakIntro = true) {
+              const token = nextActionId();
               audio.stopAll();
               speech.stopListening();
               speech.stopSpeaking();
@@ -428,15 +472,21 @@
 
               state.activeThemeId = themeId;
 
+              if (theme.isStory || themeId === 'stories') {
+                return openStoryView(speakIntro, theme);
+              }
+
               if (theme.isQuiz || themeId === 'quiz') {
                 state.view = 'quiz';
                 el.themesWrapper.classList.add('hidden');
                 el.detailView.classList.add('hidden');
+                if (el.storyView) el.storyView.classList.add('hidden');
                 el.quizView.classList.remove('hidden');
                 el.quizStarsPill.classList.remove('hidden');
 
                 if (speakIntro) {
-                  await say(theme.intro || t().quizTitle);
+                  const ok = await say(theme.intro || t().quizTitle);
+                  if (!ok || token !== state.actionId) return;
                 }
                 startNextRiddle();
                 return;
@@ -445,6 +495,7 @@
               state.view = 'detail';
               el.themesWrapper.classList.add('hidden');
               el.quizView.classList.add('hidden');
+              if (el.storyView) el.storyView.classList.add('hidden');
               el.detailView.classList.remove('hidden');
 
               el.activeThemeTitle.textContent = `${theme.emoji} ${theme.title}`;
@@ -452,9 +503,10 @@
               renderThemeSounds(themeId);
 
               if (speakIntro) {
-                await say(theme.intro);
+                const ok = await say(theme.intro);
+                if (!ok || token !== state.actionId) return;
                 if (state.autoListen && speech.sttSupported && state.view === 'detail' && state.activeThemeId === themeId) {
-                  startVoiceListening();
+                  startVoiceListening(true);
                 }
               }
             }
@@ -482,6 +534,7 @@
             // ==================== PREHRANIE ZVUKU A FAKTU ====================
 
             async function playAndExplainSound(item) {
+              const token = nextActionId();
               speech.stopListening();
               speech.stopSpeaking();
               setMicUI(false);
@@ -505,9 +558,11 @@
 
               await audio.playSoundItem(item);
               el.playingWaves.classList.remove('playing');
+              if (token !== state.actionId) return;
 
               // Krátka pauza, aby mobilný prehliadač uvoľnil audio kanál pre syntézu reči (TTS)
               await new Promise((r) => setTimeout(r, 140));
+              if (token !== state.actionId) return;
 
               // Ak medzitým používateľ neodišiel z obrazovky, povieme krátky fakt
               if (state.activeSound && state.activeSound.id === item.id && state.view === 'detail') {
@@ -518,6 +573,7 @@
             // ==================== ZVUKOVÁ HÁDANKA (KVÍZ) ====================
 
             async function startNextRiddle() {
+              const token = nextActionId();
               audio.stopAll();
               speech.stopListening();
               speech.stopSpeaking();
@@ -541,43 +597,48 @@
               el.quizPrompt.textContent = ui.quizPrompt;
               el.quizFeedback.textContent = ui.quizFeedbackPrompt;
 
-              await say(ui.quizListenSpeech);
-              if (state.view !== 'quiz') return;
+              const ok = await say(ui.quizListenSpeech);
+              if (!ok || token !== state.actionId || state.view !== 'quiz') return;
 
               await audio.playSoundItem(picked);
-              if (state.view !== 'quiz') return;
+              if (token !== state.actionId || state.view !== 'quiz') return;
 
               if (state.autoListen && speech.sttSupported) {
-                startVoiceListening();
+                startVoiceListening(true);
               }
             }
 
             async function replayQuizSound() {
               if (!state.quizCurrent) return;
+              const token = nextActionId();
               speech.stopListening();
               speech.stopSpeaking();
               setMicUI(false);
               setStatus(t().quizReplaySpeech);
               await audio.playSoundItem(state.quizCurrent);
+              if (token !== state.actionId) return;
               if (!state.quizSolved && state.autoListen && speech.sttSupported && state.view === 'quiz') {
-                startVoiceListening();
+                startVoiceListening(true);
               }
             }
 
             async function giveQuizHint() {
               if (!state.quizCurrent || state.quizSolved) return;
+              const token = nextActionId();
               speech.stopListening();
               setMicUI(false);
               const ui = t();
               el.quizFeedback.textContent = `${ui.quizHintPrefix} ${state.quizCurrent.hint}`;
-              await say(ui.quizHintSpeech(state.quizCurrent.hint));
+              const ok = await say(ui.quizHintSpeech(state.quizCurrent.hint));
+              if (!ok || token !== state.actionId) return;
               if (state.autoListen && speech.sttSupported && state.view === 'quiz') {
-                startVoiceListening();
+                startVoiceListening(true);
               }
             }
 
             async function revealQuizAnswer() {
               if (!state.quizCurrent) return;
+              nextActionId();
               speech.stopListening();
               setMicUI(false);
               const ui = t();
@@ -591,6 +652,7 @@
 
             async function handleQuizAnswer(alternatives) {
               if (!state.quizCurrent || state.quizSolved) return;
+              const token = nextActionId();
 
               const ui = t();
               const matched = matchSoundFromTranscripts(alternatives, getSounds());
@@ -606,19 +668,22 @@
                 el.quizFeedback.textContent = state.quizCurrent.fact;
 
                 audio.playSuccess();
-                await say(ui.quizCorrectSpeech(state.quizCurrent.fact));
+                const ok = await say(ui.quizCorrectSpeech(state.quizCurrent.fact));
+                if (!ok || token !== state.actionId) return;
                 if (state.autoListen && speech.sttSupported && state.view === 'quiz' && state.quizSolved) {
-                  startVoiceListening();
+                  startVoiceListening(true);
                 }
               } else {
                 state.quizAttempts += 1;
                 audio.playTryAgain();
                 if (state.quizAttempts === 1) {
                   el.quizFeedback.textContent = `${ui.quizTryAgainPrefix} ${state.quizCurrent.hint}`;
-                  await say(ui.quizTryAgainSpeech(state.quizCurrent.hint));
+                  const ok = await say(ui.quizTryAgainSpeech(state.quizCurrent.hint));
+                  if (!ok || token !== state.actionId) return;
                   if (state.view === 'quiz') {
                     await audio.playSoundItem(state.quizCurrent);
-                    if (state.autoListen && speech.sttSupported) startVoiceListening();
+                    if (token !== state.actionId) return;
+                    if (state.autoListen && speech.sttSupported) startVoiceListening(true);
                   }
                 } else {
                   await revealQuizAnswer();
@@ -626,14 +691,214 @@
               }
             }
 
+            // ==================== ROZPRÁVKA NA KAŽDÝ DEŇ + RAG KNOWLEDGE BASE ====================
+
+            function getActiveStoryObj() {
+              const list = StoriesData ? StoriesData.getStories(state.lang) : [];
+              return list.find((s) => s.id === state.storyId) || list[0] || null;
+            }
+
+            async function openStoryView(speakIntro = true, theme = null) {
+              const token = nextActionId();
+              state.view = 'story';
+              el.themesWrapper.classList.add('hidden');
+              el.detailView.classList.add('hidden');
+              el.quizView.classList.add('hidden');
+              el.storyView.classList.remove('hidden');
+
+              const list = StoriesData.getStories(state.lang);
+              const todayIdx = StoriesData.getStoryOfTheDayIndex(state.lang);
+              const todayStory = list[todayIdx] || list[0];
+
+              if (!state.storyId) {
+                state.storyId = todayStory.id;
+              }
+              renderStorySelector();
+
+              if (speakIntro && theme && theme.intro) {
+                const ok = await say(theme.intro);
+                if (!ok || token !== state.actionId || state.view !== 'story') return;
+              }
+              await startStory(state.storyId);
+            }
+
+            function renderStorySelector() {
+              if (!el.storySelector || !StoriesData) return;
+              const list = StoriesData.getStories(state.lang);
+              const todayIdx = StoriesData.getStoryOfTheDayIndex(state.lang);
+              el.storySelector.innerHTML = '';
+
+              list.forEach((st, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `story-tab-btn${st.id === state.storyId ? ' active' : ''}`;
+                const todayTag = idx === todayIdx
+                  ? `<span class="story-today-pill">${t().storyTodayBadge}</span>`
+                  : '';
+                btn.innerHTML = `<span>${st.emoji}</span><span>${st.title}</span>${todayTag}`;
+                btn.addEventListener('click', () => startStory(st.id));
+                el.storySelector.appendChild(btn);
+              });
+            }
+
+            async function startStory(storyId) {
+              nextActionId();
+              audio.stopAll();
+              speech.stopListening();
+              speech.stopSpeaking();
+              setMicUI(false);
+
+              state.storyId = storyId;
+              const story = getActiveStoryObj();
+              if (!story) return;
+
+              state.storyNodeId = story.startNode || 'uvod';
+              renderStorySelector();
+              await renderCurrentStoryNode(true);
+            }
+
+            async function renderCurrentStoryNode(narrate = true) {
+              const token = nextActionId();
+              audio.stopAll();
+              speech.stopListening();
+              speech.stopSpeaking();
+              setMicUI(false);
+
+              const story = getActiveStoryObj();
+              if (!story) return;
+              const node = story.nodes[state.storyNodeId] || story.nodes[story.startNode];
+              if (!node) return;
+
+              const list = StoriesData.getStories(state.lang);
+              const todayIdx = StoriesData.getStoryOfTheDayIndex(state.lang);
+              const isToday = list[todayIdx] && list[todayIdx].id === story.id;
+
+              el.storyBadge.textContent = isToday ? `${t().storyTodayBadge} • ${story.badge}` : story.badge;
+              el.storyChapter.textContent = node.chapter || '';
+              el.storyTitle.textContent = `${story.emoji} ${story.title}`;
+              el.storySceneEmojis.textContent = node.emojis || story.emoji;
+              el.storyText.textContent = node.text;
+              el.storyQuestion.textContent = node.question || '';
+              el.storyKbBox.classList.add('hidden');
+
+              // Vykresli interaktívne možnosti (tlačidlá pre dotyk aj klávesy 1 a 2)
+              el.storyChoices.innerHTML = '';
+              const choices = node.choices || [];
+              choices.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'story-choice-btn';
+                btn.innerHTML = `<span class="theme-key-badge" aria-hidden="true">${idx + 1}</span><span>${choice.label}</span>`;
+                btn.addEventListener('click', () => selectStoryChoice(choice));
+                el.storyChoices.appendChild(btn);
+              });
+
+              if (!narrate) return;
+
+              // 1. Ak má kapitola priradený zvuk z katalógu, prehráme ho na úvod scény
+              if (node.soundId) {
+                const soundItem = getSounds().find((s) => s.id === node.soundId);
+                if (soundItem) {
+                  await audio.playSoundItem(soundItem);
+                  if (token !== state.actionId || state.view !== 'story') return;
+                  await new Promise((r) => setTimeout(r, 180));
+                  if (token !== state.actionId || state.view !== 'story') return;
+                }
+              }
+
+              // 2. Prečítame text kapitoly a otázku pre dieťa
+              const fullNarration = node.question ? `${node.text} ${node.question}` : node.text;
+              const ok = await say(fullNarration);
+              if (!ok || token !== state.actionId || state.view !== 'story') return;
+
+              // 3. Mikrofón sa zapne AŽ PO ÚPLNOM DOČÍTANÍ kapitoly a otázky, keď je na rade dieťa!
+              if (state.autoListen && speech.sttSupported && state.view === 'story') {
+                startVoiceListening(true);
+              }
+            }
+
+            async function selectStoryChoice(choice) {
+              if (!choice) return;
+              const token = nextActionId();
+              audio.stopAll();
+              speech.stopListening();
+              speech.stopSpeaking();
+              setMicUI(false);
+
+              audio.playSuccess();
+              if (choice.reaction) {
+                const ok = await say(choice.reaction);
+                if (!ok || token !== state.actionId || state.view !== 'story') return;
+              }
+              if (choice.nextNode) {
+                state.storyNodeId = choice.nextNode;
+                await renderCurrentStoryNode(true);
+              }
+            }
+
+            async function handleStoryVoiceInput(alternatives) {
+              const story = getActiveStoryObj();
+              if (!story) return;
+              const node = story.nodes[state.storyNodeId];
+              if (!node) return;
+              const token = nextActionId();
+
+              // 1. Ak sme na konci rozprávky, povel „ďalšia“ alebo „áno“ spustí nasledujúcu rozprávku
+              const cmd = matchVoiceCommand(alternatives, getThemes());
+              if (node.isEnd && cmd && (cmd.type === 'next' || cmd.type === 'yes')) {
+                const list = StoriesData.getStories(state.lang);
+                const curIdx = list.findIndex((s) => s.id === story.id);
+                const nextStory = list[(curIdx + 1) % list.length];
+                return startStory(nextStory.id);
+              }
+
+              // 2. Skontrolujeme, či si dieťa vybralo niektorú z ciest v príbehu
+              const chosen = StoriesData.matchStoryChoice(alternatives, node.choices || [], normalizeText);
+              if (chosen) {
+                return selectStoryChoice(chosen);
+              }
+
+              // 3. Skontrolujeme RAG Knowledge Base (ak sa dieťa uprostred rozprávky opýtalo zvedavú otázku)
+              const kbAnswer = StoriesData.queryKnowledgeBase(alternatives, state.lang, normalizeText);
+              if (kbAnswer) {
+                el.storyKbText.textContent = kbAnswer;
+                el.storyKbBox.classList.remove('hidden');
+                audio.playClick();
+                const ok = await say(`${kbAnswer} A teraz späť k našej rozprávke: ${node.question || ''}`);
+                if (!ok || token !== state.actionId) return;
+                if (state.autoListen && speech.sttSupported && state.view === 'story') {
+                  startVoiceListening(true);
+                }
+                return;
+              }
+
+              // 4. Ak sme nerozumeli, pripomenieme možnosti v aktuálnej kapitole
+              audio.playTryAgain();
+              if (node.choices && node.choices.length) {
+                const opts = node.choices.map((c) => c.label.replace(/^[^\wÁ-ž]+/, '')).join(', ');
+                const ok = await say(`${t().storyFallbackPrompt(opts)} ${node.question}`);
+                if (!ok || token !== state.actionId) return;
+                if (state.autoListen && speech.sttSupported && state.view === 'story') {
+                  startVoiceListening(true);
+                }
+              } else {
+                await say(node.question);
+              }
+            }
+
             // ==================== HLASOVÉ ROZPOZNÁVANIE (STT) ====================
 
-            function startVoiceListening() {
+            function startVoiceListening(isAutoTrigger = false) {
               const ui = t();
               if (!speech.sttSupported) {
                 audio.playTryAgain();
                 el.micLabel.textContent = ui.micUnsupported;
                 say(ui.micUnsupportedSpeech);
+                return;
+              }
+
+              // Ak bolo spustenie automatické, no Počúvajko ešte rozpráva, mikrofón NEZAPÍNAME!
+              if (isAutoTrigger && speech.isSpeaking()) {
                 return;
               }
 
@@ -643,51 +908,77 @@
                 return;
               }
 
+              const wasSpeaking = speech.isSpeaking();
               audio.stopAll();
               speech.stopSpeaking();
-              if (!speech.isIOS) {
-                audio.playListenStart();
-              }
-              setMicUI(true);
-              setStatus(ui.micListeningStatus);
-              showHeard('');
 
-              speech.startListening({
-                onInterim: (text) => {
-                  showHeard(t().micInterimPrefix(text));
-                },
-                onResult: async (alternatives) => {
-                  setMicUI(false);
-                  const primary = alternatives[0] || '';
-                  showHeard(t().micHeardPrefix(primary));
-                  await processSpokenAlternatives(alternatives);
-                },
-                onError: (err) => {
-                  setMicUI(false);
-                  const cur = t();
-                  if (err === 'not-allowed' || err === 'service-not-allowed') {
-                    el.micLabel.textContent = cur.micNotAllowedBtn;
-                    setStatus(cur.micNotAllowedStatus);
-                    say(cur.micNotAllowedSpeech);
-                  } else if (err === 'no-speech') {
-                    audio.playTryAgain();
-                    el.micLabel.textContent = cur.micNoSpeechBtn;
-                    say(cur.micNoSpeechSpeech);
-                  } else {
-                    audio.playTryAgain();
-                    el.micLabel.textContent = cur.micErrorBtn(err);
-                    say(cur.micErrorSpeech);
-                  }
-                },
+              const launchRec = () => {
+                if (speech.isSpeaking()) return;
+                if (!speech.isIOS) {
+                  audio.playListenStart();
+                }
+                setMicUI(true);
+                setStatus(ui.micListeningStatus);
+                showHeard('');
+
+                speech.startListening({
+                  onInterim: (text) => {
+                    showHeard(t().micInterimPrefix(text));
+                  },
+                  onResult: async (alternatives) => {
+                    setMicUI(false);
+                    const primary = alternatives[0] || '';
+                    showHeard(t().micHeardPrefix(primary));
+                    await processSpokenAlternatives(alternatives);
+                  },
+                  onError: (err) => {
+                    setMicUI(false);
+                    const cur = t();
+                    if (err === 'not-allowed' || err === 'service-not-allowed') {
+                      el.micLabel.textContent = cur.micNotAllowedBtn;
+                      setStatus(cur.micNotAllowedStatus);
+                      say(cur.micNotAllowedSpeech);
+                    } else if (err === 'no-speech') {
+                      audio.playTryAgain();
+                      el.micLabel.textContent = cur.micNoSpeechBtn;
+                      say(cur.micNoSpeechSpeech);
+                    } else {
+                      audio.playTryAgain();
+                      el.micLabel.textContent = cur.micErrorBtn(err);
+                      say(cur.micErrorSpeech);
+                    }
+                  },
                   onEnd: () => {
                     setMicUI(false);
                   }
                 });
+              };
+
+              if (wasSpeaking) {
+                setTimeout(launchRec, 280);
+              } else {
+                launchRec();
+              }
             }
 
             async function processSpokenAlternatives(alternatives) {
               const locThemes = getThemes();
               const locSounds = getSounds();
+
+              // Ak sme v interaktívnej rozprávke, vyhodnotíme rozprávku prednostne!
+              // (Aby slová z príbehu ako "do lesa", "prvá", "druhá" neprepli tému na Zvieratká.)
+              if (state.view === 'story') {
+                for (const raw of alternatives) {
+                  const clean = normalizeText(raw);
+                  if (/\b(domov|spat na temy|hlavna obrazovka|koniec rozpravky|home|back to topics)\b/.test(clean)) {
+                    return showHome(true);
+                  }
+                  if (/\b(zopakuj|este raz|znova|opakuj|repeat|again)\b/.test(clean)) {
+                    return renderCurrentStoryNode(true);
+                  }
+                }
+                return handleStoryVoiceInput(alternatives);
+              }
 
               // 1. Skontroluj hlasové povely (zopakuj, nápoveda, ďalšia, zmena témy)
               const cmd = matchVoiceCommand(alternatives, locThemes);
@@ -703,6 +994,7 @@
                 }
                 if (cmd.type === 'repeat') {
                   if (state.view === 'quiz') return replayQuizSound();
+                  if (state.view === 'story') return renderCurrentStoryNode(true);
                   if (state.activeSound) return playAndExplainSound(state.activeSound);
                 }
                 if (cmd.type === 'hint' && state.view === 'quiz') {
@@ -732,6 +1024,11 @@
                   startVoiceListening();
                 }
                 return;
+              }
+
+              // 1c. Ak sme v interaktívnej rozprávke, vyhodnotíme voľbu dieťaťa alebo otázku z Knowledge Base
+              if (state.view === 'story') {
+                return handleStoryVoiceInput(alternatives);
               }
 
               // 2. Ak sme v hádanke, vyhodnoť odpoveď
@@ -764,8 +1061,9 @@
             async function say(text) {
               setStatus(text);
               el.statusMascot.classList.add('talking');
-              await speech.speak(text);
+              const completed = await speech.speak(text);
               el.statusMascot.classList.remove('talking');
+              return completed;
             }
 
             function setStatus(text) {
@@ -835,8 +1133,19 @@
 
               el.btnBackThemes.addEventListener('click', () => showHome(true));
               el.btnBackFromQuiz.addEventListener('click', () => showHome(true));
+              if (el.btnBackFromStory) el.btnBackFromStory.addEventListener('click', () => showHome(true));
               el.btnPrevThemes.addEventListener('click', () => changeThemePage(-1));
               el.btnNextThemes.addEventListener('click', () => changeThemePage(1));
+
+              if (el.btnStoryRepeat) {
+                el.btnStoryRepeat.addEventListener('click', () => renderCurrentStoryNode(true));
+              }
+              if (el.btnStoryMic) {
+                el.btnStoryMic.addEventListener('click', () => startVoiceListening());
+              }
+              if (el.btnStoryRestart) {
+                el.btnStoryRestart.addEventListener('click', () => startStory(state.storyId));
+              }
 
               el.btnRepeatSound.addEventListener('click', () => {
                 if (state.activeSound) playAndExplainSound(state.activeSound);
@@ -892,7 +1201,14 @@
                 if (e.code === 'Space') {
                   e.preventDefault();
                   startVoiceListening();
-                } else if (['1', '2', '3', '4'].includes(e.key)) {
+                } else if (['1', '2', '3', '4', '5'].includes(e.key)) {
+                  if (state.view === 'story') {
+                    const story = getActiveStoryObj();
+                    const node = story && story.nodes[state.storyNodeId];
+                    const choice = node && node.choices && node.choices[Number(e.key) - 1];
+                    if (choice) selectStoryChoice(choice);
+                    return;
+                  }
                   const visible = getVisibleThemes();
                   const chosen = visible[Number(e.key) - 1];
                   if (chosen) openTheme(chosen.id, true);
@@ -902,6 +1218,7 @@
                   changeThemePage(-1);
                 } else if (e.key.toLowerCase() === 'r') {
                   if (state.view === 'quiz') replayQuizSound();
+                  else if (state.view === 'story') renderCurrentStoryNode(true);
                   else if (state.activeSound) playAndExplainSound(state.activeSound);
                 } else if (e.key.toLowerCase() === 'h' && state.view === 'quiz') {
                   giveQuizHint();
