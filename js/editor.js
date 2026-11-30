@@ -34,6 +34,7 @@
 
   const el = {
     serverStatus: document.getElementById('server-status'),
+    btnGenerateCartesia: document.getElementById('btn-generate-cartesia'),
     btnSaveServer: document.getElementById('btn-save-server'),
     btnDownloadJson: document.getElementById('btn-download-json'),
     toast: document.getElementById('toast'),
@@ -597,6 +598,9 @@
 
     el.btnSaveServer.addEventListener('click', saveToServer);
     el.btnDownloadJson.addEventListener('click', downloadCatalogJson);
+    if (el.btnGenerateCartesia) {
+      el.btnGenerateCartesia.addEventListener('click', generateAllCartesiaVoices);
+    }
 
     window.addEventListener('beforeunload', (e) => {
       if (dirty) {
@@ -604,6 +608,89 @@
         e.returnValue = '';
       }
     });
+  }
+
+  async function generateAllCartesiaVoices() {
+    if (!hasLocalServer) {
+      showToast('Pre generovanie hlasov cez Cartesia spustite lokálny server (localhost:3456).', true);
+      return;
+    }
+
+    // Zozbierame všetky slovenské vety z katalógu, rozhrania a rozprávok
+    const phrases = new Set();
+    const { I18N, StoriesData } = window.Pocuvajko;
+    if (I18N && I18N.UI && I18N.UI.sk) {
+      const ui = I18N.UI.sk;
+      [ui.welcomeSpeech, ui.quizListenSpeech, ui.quizReplaySpeech, ui.langSwitchedSpeech, ui.testTtsSpeech, ui.micNoSpeechSpeech, ui.micErrorSpeech].forEach((t) => {
+        if (t) phrases.add(t);
+      });
+    }
+
+    for (const th of catalog.themes) {
+      if (th.intro) phrases.add(th.intro);
+    }
+
+    for (const s of catalog.sounds) {
+      if (s.fact) phrases.add(s.fact);
+      if (s.hint) {
+        phrases.add(`Tu je nápoveda: ${s.hint}`);
+        phrases.add(`Takmer! Skús ešte raz. Tu máš nápovedu: ${s.hint} Zopakujem ti zvuk.`);
+      }
+      if (s.fact) {
+        phrases.add(`Výborne, šikovný si! Uhádol si! ${s.fact} Chceš ďalšiu hádanku?`);
+        phrases.add(`Nevadí, nabudúce to určite uhádneš! ${s.fact}`);
+      }
+    }
+
+    if (StoriesData) {
+      const skStories = StoriesData.getStories('sk');
+      for (const st of skStories) {
+        for (const node of Object.values(st.nodes)) {
+          const full = node.question ? `${node.text} ${node.question}` : node.text;
+          phrases.add(full);
+          if (node.choices) {
+            for (const c of node.choices) {
+              if (c.reaction) phrases.add(c.reaction);
+            }
+          }
+        }
+      }
+      const kbList = StoriesData.KNOWLEDGE_BASE && StoriesData.KNOWLEDGE_BASE.sk ? StoriesData.KNOWLEDGE_BASE.sk : [];
+      for (const entry of kbList) {
+        if (entry.answer) phrases.add(entry.answer);
+      }
+    }
+
+    const list = [...phrases].filter(Boolean);
+    el.btnGenerateCartesia.disabled = true;
+    let generated = 0;
+    let cached = 0;
+
+    try {
+      for (let i = 0; i < list.length; i++) {
+        el.btnGenerateCartesia.textContent = `🎙️ Generujem (${i + 1}/${list.length})...`;
+        const res = await fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: list[i], lang: 'sk' })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          showToast(`⚠️ Cartesia: ${data.message || 'Skontrolujte CARTESIA_API_KEY v súbore .env'}`, true);
+          el.btnGenerateCartesia.disabled = false;
+          el.btnGenerateCartesia.textContent = '🎙️ Vygenerovať hlasy (Cartesia)';
+          return;
+        }
+        if (data.cached) cached += 1;
+        else generated += 1;
+      }
+      showToast(`✅ Hotovo! Nové hlasy: ${generated}, už uložené v cache: ${cached} (spolu ${list.length} MP3 vo voices/).`);
+    } catch (err) {
+      showToast(`Chyba pri generovaní hlasov: ${err.message}`, true);
+    } finally {
+      el.btnGenerateCartesia.disabled = false;
+      el.btnGenerateCartesia.textContent = '🎙️ Vygenerovať hlasy (Cartesia)';
+    }
   }
 
   init();

@@ -139,6 +139,19 @@
     return null;
   }
 
+  /**
+   * Rovnaký deterministický FNV-1a 32-bit hash ako v server.mjs pre ukladanie Cartesia MP3 hlasov
+   */
+  function hashSpeechText(text = '', lang = 'sk') {
+    const input = `${lang}:${String(text).trim().replace(/\s+/g, ' ')}`;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return `${lang}-${(h >>> 0).toString(16).padStart(8, '0')}`;
+  }
+
   class SpeechEngine {
     constructor() {
       this.synth = window.speechSynthesis || null;
@@ -148,6 +161,10 @@
       this.selectedVoiceURI = null;
       this.userPickedVoice = false;
       this.currentUtterance = null;
+      this.voiceAudio = typeof Audio !== 'undefined' ? new Audio() : null;
+      this.isAudioPlaying = false;
+      this.voiceManifest = {};
+      this.hasLocalTtsApi = false;
       const ua = navigator.userAgent || '';
       this.isAndroid = /Android/i.test(ua);
       this.isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -164,9 +181,31 @@
       this.recognition = null;
       this.isListening = false;
 
+      this._initCartesiaCache();
       this._loadVoices();
       if (this.synth && typeof this.synth.onvoiceschanged !== 'undefined') {
         this.synth.onvoiceschanged = () => this._loadVoices();
+      }
+    }
+
+    async _initCartesiaCache() {
+      if (typeof fetch === 'undefined' || window.location.protocol === 'file:') return;
+      try {
+        const res = await fetch(`voices/manifest.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.files) this.voiceManifest = data.files;
+        }
+      } catch (_) {}
+
+      if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        try {
+          const ping = await fetch('/api/ping');
+          if (ping.ok) {
+            const info = await ping.json();
+            this.hasLocalTtsApi = Boolean(info && info.localServer);
+          }
+        } catch (_) {}
       }
     }
 
@@ -262,11 +301,18 @@
     }
 
     isSpeaking() {
-      return Boolean(this.synth && (this.synth.speaking || this.synth.pending));
+      return Boolean(this.isAudioPlaying || (this.synth && (this.synth.speaking || this.synth.pending)));
     }
 
     stopSpeaking() {
       this._speakSeq += 1;
+      if (this.voiceAudio && this.isAudioPlaying) {
+        try {
+          this.voiceAudio.pause();
+          this.voiceAudio.currentTime = 0;
+        } catch (_) {}
+        this.isAudioPlaying = false;
+      }
       if (this.currentUtterance) {
         this.currentUtterance._canceled = true;
       }
@@ -279,30 +325,111 @@
     }
 
     /**
-     * Nahlas povie text a vráti Promise<boolean> (true = dohovoril prirodzene do konca, false = bol prerušený).
-     * Mikrofón sa smie zapnúť IBA vtedy, keď speak() vráti true!
+     * Prehrá Cartesia MP3 súbor z voices/<key>.mp3 a vráti Promise<boolean>.
      */
-    speak(text) {
+    _playVoiceMp3(url, mySeq) {
       return new Promise((resolve) => {
-        if (!this.synth || !text) {
+        if (!this.voiceAudio || mySeq !== this._speakSeq) {
+          resolve(false);
+          return;
+        }
+        const player = this.voiceAudio;
+        player.preload = 'auto';
+        player.playsInline = true;
+        player.playbackRate = 1.0;
+        player.volume = 1.0;
+
+        let settled = false;
+        const finish = (ok) => {
+          if (settled) return;
+          settled = true;
+          this.isAudioPlaying = false;
+          player.onended = null;
+          player.onerror = null;
+          if (ok && mySeq === this._speakSeq) {
+            setTimeout(() => resolve(mySeq === this._speakSeq), 250);
+          } else {
+            resolve(false);
+          }
+        };
+
+        player.onended = () => finish(true);
+        player.onerror = () => finish(false);
+
+        this.isAudioPlaying = true;
+        player.src = url;
+        const p = player.play();
+        if (p !== undefined) {
+          p.catch(() => finish(false));
+        }
+      });
+    }
+
+    /**
+     * Nahlas povie text a vráti Promise<boolean> (true = dohovoril prirodzene do konca, false = bol prerušený).
+     * 1. Ak existuje predgenerovaný Cartesia MP3 hlas vo voices/ (alebo beží lokálny server s .env), prehrá čistý Cartesia hlas!
+     * 2. Inak plynulo použije vstavaný hlas prehliadača (Lukáš / Laura).
+     */
+    async speak(text) {
+      if (!text) return false;
+      const cleanText = String(text).trim();
+      const mySeq = ++this._speakSeq;
+
+      // Zastav prípadné predošlé prehrávanie bez zvýšenia mySeq
+      if (this.voiceAudio && this.isAudioPlaying) {
+        try {
+          this.voiceAudio.pause();
+          this.voiceAudio.currentTime = 0;
+        } catch (_) {}
+        this.isAudioPlaying = false;
+      }
+      if (this.currentUtterance) {
+        this.currentUtterance._canceled = true;
+      }
+      if (this.synth && (this.synth.speaking || this.synth.pending)) {
+        try {
+          this.synth.cancel();
+          this._lastCancelTime = Date.now();
+        } catch (_) { }
+      }
+
+      const key = hashSpeechText(cleanText, this.language);
+
+      // A) Už máme túto vetu v manifeste predgenerovaných Cartesia MP3 hlasov (funguje na pocuvajko.sk aj na iPhone!)
+      if (!this.userPickedVoice && this.voiceManifest && this.voiceManifest[key]) {
+        const played = await this._playVoiceMp3(`voices/${key}.mp3`, mySeq);
+        if (played || mySeq !== this._speakSeq) return played;
+      }
+
+      // B) Bežíme na localhost:3456 — spýtame sa server.mjs (ktorý prečíta .env a vygeneruje/uloží MP3 cez Cartesia API)
+      if (!this.userPickedVoice && this.hasLocalTtsApi) {
+        try {
+          const res = await fetch('/api/tts', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: cleanText, lang: this.language })
+          });
+          if (mySeq !== this._speakSeq) return false;
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && data.file) {
+              this.voiceManifest[key] = cleanText;
+              const played = await this._playVoiceMp3(data.file, mySeq);
+              if (played || mySeq !== this._speakSeq) return played;
+            }
+          }
+        } catch (_) {}
+      }
+
+      // C) Záloha: Web Speech API prehliadača (Lukáš / Laura)
+      return new Promise((resolve) => {
+        if (!this.synth || mySeq !== this._speakSeq) {
           resolve(false);
           return;
         }
 
         if (!this.voices.length) {
           this._loadVoices();
-        }
-
-        const mySeq = ++this._speakSeq;
-        if (this.currentUtterance) {
-          this.currentUtterance._canceled = true;
-        }
-
-        if (this.synth.speaking || this.synth.pending) {
-          try {
-            this.synth.cancel();
-            this._lastCancelTime = Date.now();
-          } catch (_) { }
         }
 
         const startSpeaking = () => {
