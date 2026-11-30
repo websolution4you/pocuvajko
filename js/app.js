@@ -1056,4 +1056,177 @@
               await say(t().didNotUnderstand(examples));
             }
 
-            // ===================
+            // ==================== POMOCNÉ UI FUNKCIE ====================
+
+            async function say(text) {
+              setStatus(text);
+              el.statusMascot.classList.add('talking');
+              const completed = await speech.speak(text);
+              el.statusMascot.classList.remove('talking');
+              return completed;
+            }
+
+            function setStatus(text) {
+              el.statusMessage.textContent = text;
+            }
+
+            function showHeard(text) {
+              if (!text) {
+                el.heardTranscript.classList.add('hidden');
+                el.heardTranscript.textContent = '';
+              } else {
+                el.heardTranscript.classList.remove('hidden');
+                el.heardTranscript.textContent = text;
+              }
+            }
+
+            function setMicUI(listening) {
+              const ui = t();
+              el.btnMic.classList.toggle('listening', listening);
+              el.micIcon.textContent = listening ? '🔴' : '🎤';
+              el.micLabel.textContent = listening ? ui.micListening : ui.micIdle;
+            }
+
+            function toggleContrast() {
+              const isHigh = document.body.classList.toggle('high-contrast');
+              el.btnContrast.setAttribute('aria-pressed', String(isHigh));
+              audio.playClick();
+            }
+
+            function openDrawer() {
+              el.teacherDrawer.classList.add('open');
+              el.teacherDrawer.setAttribute('aria-hidden', 'false');
+              el.drawerBackdrop.classList.remove('hidden');
+              el.btnTeacher.setAttribute('aria-expanded', 'true');
+            }
+
+            function closeDrawer() {
+              el.teacherDrawer.classList.remove('open');
+              el.teacherDrawer.setAttribute('aria-hidden', 'true');
+              el.drawerBackdrop.classList.add('hidden');
+              el.btnTeacher.setAttribute('aria-expanded', 'false');
+            }
+
+            // ==================== UDALOSTI A KLÁVESOVÉ SKRATKY ====================
+
+            function bindEvents() {
+              el.btnStartApp.addEventListener('click', () => startApp(true));
+
+              el.brandHome.addEventListener('click', () => showHome(true));
+              el.brandHome.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  showHome(true);
+                }
+              });
+
+              if (el.btnLangSk) el.btnLangSk.addEventListener('click', () => setLanguage('sk', true));
+              if (el.btnLangEn) el.btnLangEn.addEventListener('click', () => setLanguage('en', true));
+              document.querySelectorAll('[data-switch-lang]').forEach((btn) => {
+                btn.addEventListener('click', () => setLanguage(btn.dataset.switchLang, false));
+              });
+
+              el.btnContrast.addEventListener('click', toggleContrast);
+              el.btnTeacher.addEventListener('click', openDrawer);
+              el.btnCloseDrawer.addEventListener('click', closeDrawer);
+              el.drawerBackdrop.addEventListener('click', closeDrawer);
+
+              el.btnBackThemes.addEventListener('click', () => showHome(true));
+              el.btnBackFromQuiz.addEventListener('click', () => showHome(true));
+              if (el.btnBackFromStory) el.btnBackFromStory.addEventListener('click', () => showHome(true));
+              el.btnPrevThemes.addEventListener('click', () => changeThemePage(-1));
+              el.btnNextThemes.addEventListener('click', () => changeThemePage(1));
+
+              if (el.btnStoryRepeat) {
+                el.btnStoryRepeat.addEventListener('click', () => renderCurrentStoryNode(true));
+              }
+              if (el.btnStoryMic) {
+                el.btnStoryMic.addEventListener('click', () => startVoiceListening());
+              }
+              if (el.btnStoryRestart) {
+                el.btnStoryRestart.addEventListener('click', () => startStory(state.storyId));
+              }
+
+              el.btnRepeatSound.addEventListener('click', () => {
+                if (state.activeSound) playAndExplainSound(state.activeSound);
+              });
+              el.btnAskAnother.addEventListener('click', () => startVoiceListening());
+
+              el.btnQuizReplay.addEventListener('click', replayQuizSound);
+              el.btnQuizHint.addEventListener('click', giveQuizHint);
+              el.btnQuizReveal.addEventListener('click', revealQuizAnswer);
+              el.btnQuizNext.addEventListener('click', startNextRiddle);
+
+              el.btnMic.addEventListener('click', () => {
+                if (!state.started) startApp(false);
+                startVoiceListening();
+              });
+
+              // Nastavenia pre učiteľku
+              el.selectVoice.addEventListener('change', (e) => {
+                speech.setVoice(e.target.value);
+              });
+
+              el.rangeRate.addEventListener('input', (e) => {
+                const val = Number(e.target.value);
+                el.rateValue.textContent = `${val.toFixed(2)}×`;
+                speech.setRate(val);
+              });
+
+              el.chkAutoListen.addEventListener('change', (e) => {
+                state.autoListen = e.target.checked;
+              });
+
+              el.btnTestTts.addEventListener('click', () => {
+                say(t().testTtsSpeech);
+              });
+
+              // Globálne klávesové skratky pre prácu bez pozerania
+              document.addEventListener('keydown', (e) => {
+                // Ak je otvorená úvodná obrazovka
+                if (!state.started) {
+                  if (e.code === 'Space' || e.key === 'Enter') {
+                    e.preventDefault();
+                    startApp(true);
+                  }
+                  return;
+                }
+
+                // Nezasahuj do ovládania v otvorenom šuplíku učiteľky
+                if (el.teacherDrawer.classList.contains('open')) {
+                  if (e.key === 'Escape') closeDrawer();
+                  return;
+                }
+
+                if (e.code === 'Space') {
+                  e.preventDefault();
+                  startVoiceListening();
+                } else if (['1', '2', '3', '4', '5'].includes(e.key)) {
+                  if (state.view === 'story') {
+                    const story = getActiveStoryObj();
+                    const node = story && story.nodes[state.storyNodeId];
+                    const choice = node && node.choices && node.choices[Number(e.key) - 1];
+                    if (choice) selectStoryChoice(choice);
+                    return;
+                  }
+                  const visible = getVisibleThemes();
+                  const chosen = visible[Number(e.key) - 1];
+                  if (chosen) openTheme(chosen.id, true);
+                } else if (e.key === 'ArrowRight' && state.view === 'themes') {
+                  changeThemePage(1);
+                } else if (e.key === 'ArrowLeft' && state.view === 'themes') {
+                  changeThemePage(-1);
+                } else if (e.key.toLowerCase() === 'r') {
+                  if (state.view === 'quiz') replayQuizSound();
+                  else if (state.view === 'story') renderCurrentStoryNode(true);
+                  else if (state.activeSound) playAndExplainSound(state.activeSound);
+                } else if (e.key.toLowerCase() === 'h' && state.view === 'quiz') {
+                  giveQuizHint();
+                } else if (e.key === 'Escape') {
+                  showHome(true);
+                }
+              });
+            }
+
+            init();
+          }) ();
