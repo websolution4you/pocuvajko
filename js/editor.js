@@ -102,6 +102,24 @@
   }
 
   async function init() {
+    // Na verejnej doméne (pocuvajko.sk) je Editor uzamknutý — funguje výhradne u tvorcu na localhoste
+    const isLocalCreator =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    if (!isLocalCreator) {
+      document.body.innerHTML = `
+        <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;background:#0f172a;color:#f8fafc;font-family:'Nunito',sans-serif;">
+          <div style="max-width:480px;background:#1e293b;border:2px solid rgba(255,255,255,0.15);border-radius:20px;padding:36px 28px;">
+            <div style="font-size:3.5rem;margin-bottom:12px;">🔒</div>
+            <h1 style="font-size:1.6rem;margin-bottom:10px;">Editor obsahu je neverejný</h1>
+            <p style="color:#94a3b8;margin-bottom:24px;">Správa tém, zvukov a rozprávok je dostupná výhradne pre autora projektu v lokálnom vývojovom prostredí.</p>
+            <a href="index.html" style="display:inline-block;padding:12px 24px;border-radius:999px;background:#10b981;color:#052e16;font-weight:800;text-decoration:none;">⬅️ Späť na Počúvajka</a>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     renderColorPresets();
     renderEmojiPicker(el.sfEmojiPicker, el.sfEmoji);
     renderEmojiPicker(el.tfEmojiPicker, el.tfEmoji);

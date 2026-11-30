@@ -154,6 +154,15 @@
       return;
     }
 
+    //Na ostrej doméne pocuvajko.sk je Editor obsahu skrytý; zobrazí sa iba tvorcovi na localhoste
+    const isLocalCreator =
+      window.location.hostname === 'localhost' ||
+      window.location.hostname === '127.0.0.1';
+    const editorGroup = document.getElementById('teacher-editor-group');
+    if (editorGroup) {
+      editorGroup.classList.toggle('hidden', !isLocalCreator);
+    }
+
     await loadCatalog();
     applyLanguageUI();
     renderThemes();
