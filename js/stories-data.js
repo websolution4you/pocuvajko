@@ -700,11 +700,107 @@
     return null;
   }
 
+  /**
+   * Vráti normovaný lokálny dátum (polnoc) a kľúč YYYY-MM-DD.
+   */
+  function toLocalMidnight(date = new Date()) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  }
+
+  function toDateKey(date = new Date()) {
+    const d = toLocalMidnight(date);
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  /**
+   * Vráti deterministický index rozprávky pre konkrétny kalendárny deň.
+   */
+  function getStoryIndexForDate(date = new Date(), lang = 'sk') {
+    const list = getStories(lang);
+    if (!list.length) return 0;
+    const d = toLocalMidnight(date);
+    const utcDayNum = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+    return ((utcDayNum % list.length) + list.length) % list.length;
+  }
+
+  function getStoryForDate(date = new Date(), lang = 'sk') {
+    const list = getStories(lang);
+    if (!list.length) return null;
+    return list[getStoryIndexForDate(date, lang)];
+  }
+
+  /**
+   * Vráti 7 dní aktuálneho týždňa (Pondelok – Nedeľa) s priradenou rozprávkou a stavom (past / today / tomorrow / future).
+   */
+  function getCurrentWeekCalendar(lang = 'sk', now = new Date()) {
+    const today = toLocalMidnight(now);
+    const jsDay = today.getDay(); // 0 = Ne, 1 = Po ... 6 = So
+    const diffToMonday = jsDay === 0 ? -6 : 1 - jsDay;
+    const monday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + diffToMonday);
+
+    const locale = lang === 'en' ? 'en-GB' : 'sk-SK';
+    const dayNames = lang === 'en'
+      ? ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+      : ['Pondelok', 'Utorok', 'Streda', 'Štvrtok', 'Piatok', 'Sobota', 'Nedeľa'];
+
+    const days = [];
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      const diffDays = Math.round((d.getTime() - today.getTime()) / 86400000);
+      let status = 'past';
+      if (diffDays === 0) status = 'today';
+      else if (diffDays === 1) status = 'tomorrow';
+      else if (diffDays > 1) status = 'future';
+
+      const story = getStoryForDate(d, lang);
+      days.push({
+        date: d,
+        dateKey: toDateKey(d),
+        dayName: dayNames[i],
+        shortDate: `${d.getDate()}. ${d.getMonth() + 1}.`,
+        fullDate: d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }),
+        status,
+        locked: diffDays > 0,
+        story
+      });
+    }
+    return days;
+  }
+
+  /**
+   * Vráti archív rozprávok z predošlých dní (posledných N dní pred dneškom, zoradené od včerajška dozadu).
+   */
+  function getPastStoriesArchive(lang = 'sk', daysBack = 10, now = new Date()) {
+    const today = toLocalMidnight(now);
+    const locale = lang === 'en' ? 'en-GB' : 'sk-SK';
+    const items = [];
+    for (let i = 1; i <= daysBack; i++) {
+      const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+      const story = getStoryForDate(d, lang);
+      if (!story) continue;
+      items.push({
+        date: d,
+        dateKey: toDateKey(d),
+        dayName: d.toLocaleDateString(locale, { weekday: 'long' }),
+        shortDate: `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`,
+        story
+      });
+    }
+    return items;
+  }
+
   window.Pocuvajko.StoriesData = {
     STORIES,
     KNOWLEDGE_BASE,
     getStories,
     getStoryOfTheDayIndex,
+    getStoryForDate,
+    getCurrentWeekCalendar,
+    getPastStoriesArchive,
+    toDateKey,
     queryKnowledgeBase,
     matchStoryChoice
   };

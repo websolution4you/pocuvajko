@@ -281,24 +281,57 @@
       </div>
     </section>
 
-    <!-- POHĽAD 4: Rozprávka na každý deň (Interaktívny príbeh + RAG Knowledge Base) -->
+    <!-- POHĽAD 4: Rozprávky na každý deň (Kalendár rozprávok + Archív + Interaktívny príbeh) -->
     <section id="story-view" class="story-view hidden" aria-label="Rozprávka na každý deň">
       <div class="detail-header">
         <button id="btn-back-from-story" class="btn-back" type="button">
           <span aria-hidden="true">⬅️</span>
           <span>Späť na témy</span>
         </button>
-        <h2 id="story-main-heading" class="detail-title">📖 Rozprávka na každý deň</h2>
+        <h2 id="story-main-heading" class="detail-title">📖 Rozprávky na každý deň</h2>
       </div>
 
-      <!-- Výber rozprávky (s označením Dnešná rozprávka) -->
-      <div id="story-selector" class="story-selector" role="tablist" aria-label="Výber rozprávky"></div>
+      <!-- Aktuálny dátum a prepínač Kalendár / Archív -->
+      <div class="story-calendar-bar">
+        <div class="story-today-date" id="story-today-date" aria-live="polite">
+          📅 Dnes je ...
+        </div>
+        <div class="story-subnav" role="tablist" aria-label="Kalendár a archív rozprávok">
+          <button id="btn-story-tab-calendar" class="story-subnav-btn active" type="button" role="tab" aria-selected="true">
+            <span aria-hidden="true">🗓️</span>
+            <span>Kalendár týždňa</span>
+          </button>
+          <button id="btn-story-tab-archive" class="story-subnav-btn" type="button" role="tab" aria-selected="false">
+            <span aria-hidden="true">📚</span>
+            <span>Archív rozprávok</span>
+          </button>
+        </div>
+      </div>
 
-      <!-- Hlavná scéna rozprávky -->
-      <div class="story-card" id="story-card" aria-live="polite">
-        <div class="story-top-meta">
-          <span id="story-badge" class="story-badge">⭐ Dnešná rozprávka</span>
-          <span id="story-chapter" class="story-chapter">1. kapitola</span>
+      <!-- Kalendár jednotlivých dní tohto týždňa (Pondelok – Nedeľa) -->
+      <div id="story-calendar-panel" class="story-calendar-panel">
+        <div id="story-calendar-grid" class="story-calendar-grid" aria-label="Kalendár rozprávok na tento týždeň"></div>
+      </div>
+
+      <!-- Samostatný Archív rozprávok pre predošlé dni -->
+      <div id="story-archive-panel" class="story-archive-panel hidden">
+        <div class="story-archive-header">
+          <h3 id="story-archive-heading" class="story-archive-heading">📚 Archív rozprávok z predošlých dní</h3>
+          <p id="story-archive-subtitle" class="story-archive-subtitle">Vyber si ktorúkoľvek rozprávku z predchádzajúcich dní a vypočuj si ju znova.</p>
+        </div>
+        <div id="story-archive-grid" class="story-archive-grid" aria-label="Archív rozprávok z predošlých dní"></div>
+      </div>
+
+      <!-- Hlavná scéna rozprávky (zobrazí sa po výbere dňa z kalendára alebo archívu) -->
+      <div class="story-card hidden" id="story-card" aria-live="polite">
+        <div class="story-player-topbar">
+          <button id="btn-story-back-calendar" class="action-pill" type="button">
+            <span aria-hidden="true">🗓️</span> Späť na kalendár
+          </button>
+          <div class="story-top-meta">
+            <span id="story-badge" class="story-badge">⭐ Dnešná rozprávka</span>
+            <span id="story-chapter" class="story-chapter">1. kapitola</span>
+          </div>
         </div>
 
         <h3 id="story-title" class="story-title">O zatúlanom psíkovi Bobíkovi</h3>

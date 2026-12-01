@@ -963,58 +963,365 @@ body.high-contrast .quiz-mystery-icon {
   margin-top: 8px;
 }
 
-/* ==================== ROZPRÁVKA NA KAŽDÝ DEŇ ==================== */
-.story-selector {
+/* ==================== ROZPRÁVKY NA KAŽDÝ DEŇ (KALENDÁR + ARCHÍV) ==================== */
+.story-calendar-bar {
   display: flex;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
+  padding: 14px 18px;
+  background: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
 }
 
-.story-tab-btn {
+body.high-contrast .story-calendar-bar {
+  background: #000000;
+  border: 4px solid #ffe600;
+}
+
+.story-today-date {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #ffbe0b;
+}
+
+body.high-contrast .story-today-date {
+  color: #ffe600;
+}
+
+.story-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.story-subnav-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
-  border-radius: var(--radius-lg);
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
   border: 3px solid var(--border-subtle);
-  background: var(--bg-surface);
+  background: var(--bg-surface-2);
   color: var(--text-main);
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1rem;
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
 
-.story-tab-btn:hover {
+.story-subnav-btn:hover {
   transform: translateY(-2px);
   border-color: #ffbe0b;
 }
 
-.story-tab-btn.active {
+.story-subnav-btn.active {
   background: linear-gradient(135deg, #3a86ff 0%, #4361ee 100%);
   border-color: #ffffff;
   color: #ffffff;
 }
 
-.story-today-pill {
+body.high-contrast .story-subnav-btn {
+  background: #000000;
+  border: 3px solid #ffe600;
+  color: #ffe600;
+}
+
+body.high-contrast .story-subnav-btn.active {
+  background: #ffe600;
+  color: #000000;
+}
+
+/* Mriežka kalendára týždňa s veľkými boxami */
+.story-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 16px;
+}
+
+.calendar-day-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 255px;
+  padding: 18px 16px;
+  border-radius: var(--radius-xl);
+  border: 3px solid rgba(58, 134, 255, 0.45);
+  background: linear-gradient(155deg, #1d2d5c 0%, #162044 100%);
+  color: #ffffff;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.calendar-day-card:not(:disabled):hover {
+  transform: translateY(-4px) scale(1.015);
+  border-color: #ffbe0b;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+
+.calendar-day-card.is-today {
+  border: 4px solid #ffbe0b;
+  background: linear-gradient(155deg, #273e80 0%, #1c2856 100%);
+  box-shadow: 0 0 0 3px rgba(255, 190, 11, 0.25), var(--shadow-lg);
+}
+
+/* Zosvetlený / uzamknutý stav pre budúce dni (až do polnoci) */
+.calendar-day-card.is-locked {
+  cursor: not-allowed;
+  opacity: 0.62;
+  background: linear-gradient(155deg, #334168 0%, #2a3657 100%);
+  border: 3px dashed rgba(255, 255, 255, 0.32);
+  box-shadow: none;
+}
+
+.calendar-day-card.is-locked .cal-picture-box {
+  background: rgba(255, 255, 255, 0.22);
+  filter: grayscale(40%) brightness(1.22);
+}
+
+.calendar-day-card.is-locked .cal-picture-emojis {
+  opacity: 0.55;
+}
+
+.cal-day-top {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cal-day-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.cal-day-date {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-muted);
   padding: 2px 9px;
   border-radius: 999px;
-  background: #ffbe0b;
-  color: #10172a;
-  font-size: 0.78rem;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.cal-picture-box {
+  position: relative;
+  width: 100%;
+  min-height: 98px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px;
+}
+
+.cal-picture-emojis {
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: 0.08em;
+}
+
+.cal-lock-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 1.5rem;
+  background: rgba(16, 23, 42, 0.8);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-story-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #f8fafc;
+}
+
+.cal-day-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cal-status-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
   font-weight: 900;
 }
 
-body.high-contrast .story-tab-btn {
+.cal-pill-today {
+  background: #ffbe0b;
+  color: #10172a;
+}
+
+.cal-pill-past {
+  background: rgba(0, 245, 212, 0.2);
+  border: 2px solid #00f5d4;
+  color: #5eead4;
+}
+
+.cal-pill-locked {
+  background: rgba(255, 255, 255, 0.16);
+  color: #e2e8f0;
+}
+
+.cal-lock-note {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+body.high-contrast .calendar-day-card {
   background: #000000;
   border: 4px solid #ffe600;
   color: #ffe600;
 }
 
-body.high-contrast .story-tab-btn.active {
-  background: #ffe600;
-  color: #000000;
+body.high-contrast .calendar-day-card.is-today {
+  border: 5px solid #00ffff;
+}
+
+body.high-contrast .calendar-day-card.is-locked {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+/* Samostatný Archív rozprávok */
+.story-archive-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.story-archive-header {
+  padding: 4px 2px;
+}
+
+.story-archive-heading {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.story-archive-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.story-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.archive-story-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--radius-lg);
+  border: 3px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.archive-story-card:hover {
+  transform: translateY(-2px);
+  border-color: #ffbe0b;
+  background: var(--bg-surface-2);
+}
+
+.archive-pic {
+  flex-shrink: 0;
+  width: 78px;
+  height: 78px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.1rem;
+  letter-spacing: -0.04em;
+}
+
+.archive-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.archive-date {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #ffbe0b;
+  text-transform: capitalize;
+  margin-bottom: 2px;
+}
+
+.archive-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.archive-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.archive-play-pill {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(0, 245, 212, 0.18);
+  border: 2px solid #00f5d4;
+  color: #5eead4;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+body.high-contrast .archive-story-card {
+  background: #000000;
+  border: 4px solid #ffe600;
+  color: #ffe600;
+}
+
+.story-player-topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .story-card {

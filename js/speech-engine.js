@@ -164,6 +164,7 @@
       this.voiceAudio = typeof Audio !== 'undefined' ? new Audio() : null;
       this.isAudioPlaying = false;
       this.voiceManifest = {};
+      this.voiceManifestLoaded = false;
       this.hasLocalTtsApi = false;
       const ua = navigator.userAgent || '';
       this.isAndroid = /Android/i.test(ua);
@@ -194,7 +195,10 @@
         const res = await fetch(`voices/manifest.json?v=${Date.now()}`, { cache: 'no-store' });
         if (res.ok) {
           const data = await res.json();
-          if (data && data.files) this.voiceManifest = data.files;
+          if (data && data.files) {
+            this.voiceManifest = data.files;
+            this.voiceManifestLoaded = true;
+          }
         }
       } catch (_) {}
 
@@ -395,8 +399,14 @@
 
       const key = hashSpeechText(cleanText, this.language);
 
-      // A) Už máme túto vetu v manifeste predgenerovaných Cartesia MP3 hlasov (funguje na pocuvajko.sk aj na iPhone!)
-      if (!this.userPickedVoice && this.voiceManifest && this.voiceManifest[key]) {
+      // A) Skúsime prehrať predgenerovaný Cartesia MP3 hlas z priečinka voices/
+      // (Na file:// protokole fetch manifestu nefunguje kvôli CORS, ale <audio src="voices/..."> funguje priamo!)
+      const canTryDirectMp3 =
+        window.location.protocol === 'file:' ||
+        !this.voiceManifestLoaded ||
+        Boolean(this.voiceManifest && this.voiceManifest[key]);
+
+      if (!this.userPickedVoice && canTryDirectMp3) {
         const played = await this._playVoiceMp3(`voices/${key}.mp3`, mySeq);
         if (played || mySeq !== this._speakSeq) return played;
       }

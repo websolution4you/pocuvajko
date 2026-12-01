@@ -245,6 +245,9 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: 'Neplatný formát katalógu.' });
       }
       fs.writeFileSync(KATALOG_PATH, JSON.stringify(parsed, null, 2), 'utf8');
+      const soundsDataPath = path.join(__dirname, 'data', 'sounds-data.js');
+      const soundsJs = `/**\n * Počúvajko — Katalóg tém a zvukov (automaticky synchronizované z data/katalog.json)\n */\n(() => {\n  window.Pocuvajko = window.Pocuvajko || {};\n  window.Pocuvajko.THEMES = ${JSON.stringify(parsed.themes, null, 2)};\n  window.Pocuvajko.SOUNDS = ${JSON.stringify(parsed.sounds, null, 2)};\n})();\n`;
+      fs.writeFileSync(soundsDataPath, soundsJs, 'utf8');
       return sendJson(res, 200, { ok: true, themes: parsed.themes.length, sounds: parsed.sounds.length });
     } catch (err) {
       return sendJson(res, 400, { error: err.message });
@@ -290,7 +293,14 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught error:', err);
+});
+process.on('unhandledRejection', (err) => {
+  console.error('Unhandled rejection:', err);
+});
+
+server.listen(PORT, () => {
   const url = `http://localhost:${PORT}`;
   console.log(`Pocuvajko bezi na ${url}`);
   console.log(`Editor obsahu: ${url}/editor.html`);

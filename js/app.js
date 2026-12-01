@@ -27,6 +27,9 @@
     lastQuizIds: [],
     storyId: null,
     storyNodeId: null,
+    storySubView: 'calendar', // 'calendar' | 'archive' | 'player'
+    storySelectedDateLabel: null,
+    currentDateKey: StoriesData ? StoriesData.toDateKey() : '',
     actionId: 0
   };
 
@@ -97,7 +100,17 @@
     storyView: document.getElementById('story-view'),
     btnBackFromStory: document.getElementById('btn-back-from-story'),
     storyMainHeading: document.getElementById('story-main-heading'),
-    storySelector: document.getElementById('story-selector'),
+    storyTodayDate: document.getElementById('story-today-date'),
+    btnStoryTabCalendar: document.getElementById('btn-story-tab-calendar'),
+    btnStoryTabArchive: document.getElementById('btn-story-tab-archive'),
+    storyCalendarPanel: document.getElementById('story-calendar-panel'),
+    storyCalendarGrid: document.getElementById('story-calendar-grid'),
+    storyArchivePanel: document.getElementById('story-archive-panel'),
+    storyArchiveHeading: document.getElementById('story-archive-heading'),
+    storyArchiveSubtitle: document.getElementById('story-archive-subtitle'),
+    storyArchiveGrid: document.getElementById('story-archive-grid'),
+    storyCard: document.getElementById('story-card'),
+    btnStoryBackCalendar: document.getElementById('btn-story-back-calendar'),
     storyBadge: document.getElementById('story-badge'),
     storyChapter: document.getElementById('story-chapter'),
     storyTitle: document.getElementById('story-title'),
@@ -234,11 +247,23 @@
     el.btnQuizReveal.innerHTML = `<span aria-hidden="true">👀</span> ${ui.quizRevealBtn}`;
     el.btnQuizNext.innerHTML = `<span aria-hidden="true">➡️</span> ${ui.quizNextBtn}`;
 
-    // Rozprávka na každý deň
+    // Rozprávky na každý deň (Kalendár + Archív + Prehrávač)
     if (el.btnBackFromStory) {
       el.btnBackFromStory.innerHTML = `<span aria-hidden="true">⬅️</span><span>${ui.backToThemes}</span>`;
     }
     if (el.storyMainHeading) el.storyMainHeading.textContent = ui.storyMainHeading;
+    if (el.btnStoryTabCalendar) {
+      el.btnStoryTabCalendar.innerHTML = `<span aria-hidden="true">🗓️</span><span>${ui.storyCalendarTab}</span>`;
+    }
+    if (el.btnStoryTabArchive) {
+      el.btnStoryTabArchive.innerHTML = `<span aria-hidden="true">📚</span><span>${ui.storyArchiveTab}</span>`;
+    }
+    if (el.storyArchiveHeading) el.storyArchiveHeading.textContent = ui.storyArchiveHeading;
+    if (el.storyArchiveSubtitle) el.storyArchiveSubtitle.textContent = ui.storyArchiveSubtitle;
+    if (el.btnStoryBackCalendar) {
+      el.btnStoryBackCalendar.innerHTML = `<span aria-hidden="true">🗓️</span> ${ui.storyBackCalendarBtn}`;
+    }
+    updateStoryTodayDateLabel();
     if (el.storyQuestionLabel) el.storyQuestionLabel.textContent = ui.storyQuestionLabel;
     const kbTitleEl = el.storyKbBox ? el.storyKbBox.querySelector('.story-kb-title') : null;
     if (kbTitleEl) kbTitleEl.textContent = ui.storyKbTitle;
@@ -305,9 +330,12 @@
       if (locQ) state.quizCurrent = locQ;
       el.quizPrompt.textContent = t().quizPrompt;
       el.quizFeedback.textContent = t().quizFeedbackPrompt;
-    } else if (state.view === 'story' && state.storyId) {
-      renderStorySelector();
-      renderCurrentStoryNode(false);
+    } else if (state.view === 'story') {
+      renderStoryCalendar();
+      renderStoryArchive();
+      if (state.storySubView === 'player' && state.storyId) {
+        renderCurrentStoryNode(false);
+      }
     }
 
     if (announce && state.started) {
@@ -700,14 +728,57 @@
     }
   }
 
-  // ==================== ROZPRÁVKA NA KAŽDÝ DEŇ + RAG KNOWLEDGE BASE ====================
+  // ==================== ROZPRÁVKY NA KAŽDÝ DEŇ (KALENDÁR + ARCHÍV + PREHRÁVAČ) ====================
+
+  function formatTodayDate(lang = state.lang, now = new Date()) {
+    const locale = lang === 'en' ? 'en-GB' : 'sk-SK';
+    return now.toLocaleDateString(locale, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+  }
+
+  function updateStoryTodayDateLabel() {
+    if (!el.storyTodayDate) return;
+    el.storyTodayDate.textContent = t().storyTodayLabel(formatTodayDate(state.lang));
+  }
 
   function getActiveStoryObj() {
     const list = StoriesData ? StoriesData.getStories(state.lang) : [];
     return list.find((s) => s.id === state.storyId) || list[0] || null;
   }
 
-  async function openStoryView(speakIntro = true, theme = null) {
+  function setStorySubView(subView) {
+    state.storySubView = subView;
+    const isCal = subView === 'calendar';
+    const isArch = subView === 'archive';
+    const isPlayer = subView === 'player';
+
+    if (el.storyCalendarPanel) el.storyCalendarPanel.classList.toggle('hidden', !isCal);
+    if (el.storyArchivePanel) el.storyArchivePanel.classList.toggle('hidden', !isArch);
+    if (el.storyCard) el.storyCard.classList.toggle('hidden', !isPlayer);
+
+    if (el.btnStoryTabCalendar) {
+      el.btnStoryTabCalendar.classList.toggle('active', isCal);
+      el.btnStoryTabCalendar.setAttribute('aria-selected', String(isCal));
+    }
+    if (el.btnStoryTabArchive) {
+      el.btnStoryTabArchive.classList.toggle('active', isArch);
+      el.btnStoryTabArchive.setAttribute('aria-selected', String(isArch));
+    }
+
+    if (!isPlayer) {
+      nextActionId();
+      audio.stopAll();
+      speech.stopListening();
+      speech.stopSpeaking();
+      setMicUI(false);
+    }
+  }
+
+  async function openStoryView(speakIntro = true) {
     const token = nextActionId();
     state.view = 'story';
     el.themesWrapper.classList.add('hidden');
@@ -715,38 +786,119 @@
     el.quizView.classList.add('hidden');
     el.storyView.classList.remove('hidden');
 
-    const list = StoriesData.getStories(state.lang);
-    const todayIdx = StoriesData.getStoryOfTheDayIndex(state.lang);
-    const todayStory = list[todayIdx] || list[0];
+    updateStoryTodayDateLabel();
+    renderStoryCalendar();
+    renderStoryArchive();
+    setStorySubView('calendar');
 
-    if (!state.storyId) {
-      state.storyId = todayStory.id;
-    }
-    renderStorySelector();
-
-    if (speakIntro && theme && theme.intro) {
-      const ok = await say(theme.intro);
+    if (speakIntro) {
+      const introText = t().storyCalendarIntro(formatTodayDate(state.lang));
+      setStatus(introText);
+      const ok = await say(introText);
       if (!ok || token !== state.actionId || state.view !== 'story') return;
     }
-    await startStory(state.storyId);
   }
 
-  function renderStorySelector() {
-    if (!el.storySelector || !StoriesData) return;
-    const list = StoriesData.getStories(state.lang);
-    const todayIdx = StoriesData.getStoryOfTheDayIndex(state.lang);
-    el.storySelector.innerHTML = '';
+  function renderStoryCalendar() {
+    if (!el.storyCalendarGrid || !StoriesData) return;
+    const ui = t();
+    const days = StoriesData.getCurrentWeekCalendar(state.lang);
+    el.storyCalendarGrid.innerHTML = '';
 
-    list.forEach((st, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `story-tab-btn${st.id === state.storyId ? ' active' : ''}`;
-      const todayTag = idx === todayIdx
-        ? `<span class="story-today-pill">${t().storyTodayBadge}</span>`
+    days.forEach((day) => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      const statusClass = day.locked
+        ? (day.status === 'tomorrow' ? 'is-locked is-tomorrow' : 'is-locked')
+        : (day.status === 'today' ? 'is-today' : 'is-past');
+      card.className = `calendar-day-card ${statusClass}`;
+
+      const story = day.story;
+      const startNode = story && story.nodes ? story.nodes[story.startNode || 'uvod'] : null;
+      const pictureEmojis = (startNode && startNode.emojis) || (story && story.emoji) || '📖';
+
+      let badgeHtml = '';
+      if (day.status === 'today') {
+        badgeHtml = `<span class="cal-status-pill cal-pill-today">${ui.storyDayTodayTag}</span>`;
+      } else if (day.status === 'past') {
+        badgeHtml = `<span class="cal-status-pill cal-pill-past">${ui.storyDayPastTag}</span>`;
+      } else if (day.status === 'tomorrow') {
+        badgeHtml = `<span class="cal-status-pill cal-pill-locked">${ui.storyDayTomorrowTag}</span>`;
+      } else {
+        badgeHtml = `<span class="cal-status-pill cal-pill-locked">${ui.storyDayFutureTag}</span>`;
+      }
+
+      const lockOverlay = day.locked
+        ? `<div class="cal-lock-note">${day.status === 'tomorrow' ? ui.storyDayLockedHint : ui.storyDayFutureHint(day.shortDate)}</div>`
         : '';
-      btn.innerHTML = `<span>${st.emoji}</span><span>${st.title}</span>${todayTag}`;
-      btn.addEventListener('click', () => startStory(st.id));
-      el.storySelector.appendChild(btn);
+
+      card.innerHTML = `
+        <div class="cal-day-top">
+          <div class="cal-day-name">${day.dayName}</div>
+          <div class="cal-day-date">${day.shortDate}</div>
+        </div>
+        <div class="cal-picture-box" aria-hidden="true">
+          <span class="cal-picture-emojis">${pictureEmojis}</span>
+          ${day.locked ? '<span class="cal-lock-badge">🔒</span>' : ''}
+        </div>
+        <div class="cal-story-title">${story ? story.title : ''}</div>
+        <div class="cal-day-footer">
+          ${badgeHtml}
+          ${lockOverlay}
+        </div>
+      `;
+
+      if (day.locked) {
+        card.disabled = true;
+        card.setAttribute('aria-disabled', 'true');
+        card.setAttribute(
+          'aria-label',
+          `${day.dayName} ${day.shortDate}, ${story ? story.title : ''}. ${day.status === 'tomorrow' ? ui.storyDayLockedHint : ui.storyDayFutureHint(day.shortDate)}`
+        );
+      } else {
+        card.setAttribute('aria-label', `${day.dayName} ${day.shortDate}: ${story ? story.title : ''}`);
+        card.addEventListener('click', () => {
+          if (!story) return;
+          state.storySelectedDateLabel = day.status === 'today'
+            ? `${ui.storyTodayBadge} • ${day.dayName} (${day.shortDate})`
+            : `📅 ${day.dayName} (${day.shortDate})`;
+          startStory(story.id);
+        });
+      }
+
+      el.storyCalendarGrid.appendChild(card);
+    });
+  }
+
+  function renderStoryArchive() {
+    if (!el.storyArchiveGrid || !StoriesData) return;
+    const ui = t();
+    const pastItems = StoriesData.getPastStoriesArchive(state.lang, 10);
+    el.storyArchiveGrid.innerHTML = '';
+
+    pastItems.forEach((item) => {
+      const story = item.story;
+      const startNode = story && story.nodes ? story.nodes[story.startNode || 'uvod'] : null;
+      const pictureEmojis = (startNode && startNode.emojis) || (story && story.emoji) || '📖';
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'archive-story-card';
+      card.setAttribute('aria-label', `${item.dayName} ${item.shortDate}: ${story.title}`);
+      card.innerHTML = `
+        <div class="archive-pic" aria-hidden="true">${pictureEmojis}</div>
+        <div class="archive-info">
+          <div class="archive-date">📅 ${item.dayName}, ${item.shortDate}</div>
+          <div class="archive-title">${story.title}</div>
+          <div class="archive-sub">${story.subtitle || ''}</div>
+        </div>
+        <span class="archive-play-pill">${ui.storyPlayBtn}</span>
+      `;
+      card.addEventListener('click', () => {
+        state.storySelectedDateLabel = `📚 ${item.dayName} (${item.shortDate})`;
+        startStory(story.id);
+      });
+      el.storyArchiveGrid.appendChild(card);
     });
   }
 
@@ -762,7 +914,7 @@
     if (!story) return;
 
     state.storyNodeId = story.startNode || 'uvod';
-    renderStorySelector();
+    setStorySubView('player');
     await renderCurrentStoryNode(true);
   }
 
@@ -778,11 +930,7 @@
     const node = story.nodes[state.storyNodeId] || story.nodes[story.startNode];
     if (!node) return;
 
-    const list = StoriesData.getStories(state.lang);
-    const todayIdx = StoriesData.getStoryOfTheDayIndex(state.lang);
-    const isToday = list[todayIdx] && list[todayIdx].id === story.id;
-
-    el.storyBadge.textContent = isToday ? `${t().storyTodayBadge} • ${story.badge}` : story.badge;
+    el.storyBadge.textContent = state.storySelectedDateLabel || story.badge;
     el.storyChapter.textContent = node.chapter || '';
     el.storyTitle.textContent = `${story.emoji} ${story.title}`;
     el.storySceneEmojis.textContent = node.emojis || story.emoji;
@@ -1145,6 +1293,43 @@
     if (el.btnBackFromStory) el.btnBackFromStory.addEventListener('click', () => showHome(true));
     el.btnPrevThemes.addEventListener('click', () => changeThemePage(-1));
     el.btnNextThemes.addEventListener('click', () => changeThemePage(1));
+
+    if (el.btnStoryTabCalendar) {
+      el.btnStoryTabCalendar.addEventListener('click', () => {
+        audio.playClick();
+        updateStoryTodayDateLabel();
+        renderStoryCalendar();
+        setStorySubView('calendar');
+      });
+    }
+    if (el.btnStoryTabArchive) {
+      el.btnStoryTabArchive.addEventListener('click', () => {
+        audio.playClick();
+        updateStoryTodayDateLabel();
+        renderStoryArchive();
+        setStorySubView('archive');
+      });
+    }
+    if (el.btnStoryBackCalendar) {
+      el.btnStoryBackCalendar.addEventListener('click', () => {
+        audio.playClick();
+        updateStoryTodayDateLabel();
+        renderStoryCalendar();
+        setStorySubView('calendar');
+      });
+    }
+
+    // Automatická kontrola polnoci: po zmene kalendárneho dňa sa hneď odomkne nová rozprávka
+    setInterval(() => {
+      if (!StoriesData) return;
+      const nowKey = StoriesData.toDateKey();
+      if (nowKey !== state.currentDateKey) {
+        state.currentDateKey = nowKey;
+        updateStoryTodayDateLabel();
+        renderStoryCalendar();
+        renderStoryArchive();
+      }
+    }, 30000);
 
     if (el.btnStoryRepeat) {
       el.btnStoryRepeat.addEventListener('click', () => renderCurrentStoryNode(true));

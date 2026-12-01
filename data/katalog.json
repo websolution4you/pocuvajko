@@ -641,6 +641,38 @@
       "synthType": "",
       "fact": "To bol koník! Koník má krásnu dlhú hrivu, rýchlo cvála po lúke, kopýtkami klopká klop-klop a veľmi rád chrumká mrkvičku alebo jabĺčko.",
       "hint": "Je to veľké ušľachtilé zvieratko s dlhou hrivou, ktoré rýchlo cvála, klopká kopýtkami a erdží í-ha-há."
+    },
+    {
+      "id": "lod",
+      "theme": "around",
+      "name": "Loď",
+      "emoji": "🚢",
+      "onomatopoeia": "Túúú-túúú, špliech!",
+      "synonyms": [
+        "lod",
+        "loď",
+        "lodka",
+        "loďka",
+        "lodicka",
+        "lodička",
+        "parnik",
+        "parník",
+        "cln",
+        "čln",
+        "plachetnica",
+        "kapitan",
+        "kapitán",
+        "more",
+        "plava",
+        "pláva",
+        "tuuu",
+        "túúú"
+      ],
+      "audioFile": "freesound_community-ship-horn-distant-38390.mp3",
+      "audioUrls": [],
+      "synthType": "",
+      "fact": "To bola veľká loď! Loďka sa plaví po vode, riekach aj po šírom mori. Jej kapitán zatrúbi hlbokým hlasom túúú-túúú, keď vyráža na ďalekú plavbu.",
+      "hint": "Plaví sa po vode a po mori, má svojho kapitána a pred vyplávaním hlasno zatrúbi."
     }
   ]
 }
