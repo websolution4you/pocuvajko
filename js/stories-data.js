@@ -637,8 +637,17 @@
 
   /**
    * Vyhľadá odpoveď v Knowledge Base (RAG), ak sa dieťa počas rozprávky opýta zvedavú otázku.
+   * Deleguje na centrálny modul RagEngine.
    */
+  if (window.Pocuvajko.RagEngine) {
+    window.Pocuvajko.RagEngine.setFallbackData(KNOWLEDGE_BASE);
+  }
+
   function queryKnowledgeBase(alternatives, lang = 'sk', normalizeFn) {
+    if (window.Pocuvajko.RagEngine) {
+      const hit = window.Pocuvajko.RagEngine.query(alternatives, { lang, normalizeFn });
+      return hit ? hit.answer : null;
+    }
     const kb = KNOWLEDGE_BASE[lang] || KNOWLEDGE_BASE.sk;
     for (const raw of alternatives) {
       const clean = normalizeFn ? normalizeFn(raw) : String(raw).toLowerCase();

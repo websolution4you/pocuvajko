@@ -2,7 +2,7 @@
  * Počúvajko — Hlavná aplikačná logika
  */
 (() => {
-  const { AudioEngine, SpeechEngine, matchSoundFromTranscripts, matchVoiceCommand, normalizeText, I18N, StoriesData } = window.Pocuvajko;
+  const { AudioEngine, SpeechEngine, matchSoundFromTranscripts, matchVoiceCommand, normalizeText, I18N, StoriesData, RagEngine } = window.Pocuvajko;
 
   // Dynamický katalóg načítaný z data/katalog.json (so zálohou zo sounds-data.js)
   let THEMES = window.Pocuvajko.THEMES || [];
@@ -66,6 +66,10 @@
     statusMascot: document.getElementById('status-mascot'),
     statusMessage: document.getElementById('status-message'),
     heardTranscript: document.getElementById('heard-transcript'),
+    globalKbBox: document.getElementById('global-kb-box'),
+    globalKbTitle: document.getElementById('global-kb-title'),
+    globalKbText: document.getElementById('global-kb-text'),
+    btnCloseGlobalKb: document.getElementById('btn-close-global-kb'),
 
     themesWrapper: document.getElementById('themes-wrapper'),
     themesView: document.getElementById('themes-view'),
@@ -177,6 +181,9 @@
     }
 
     await loadCatalog();
+    if (RagEngine) {
+      await RagEngine.loadFromFile();
+    }
     applyLanguageUI();
     renderThemes();
     renderTeacherDictionary();
@@ -267,6 +274,7 @@
     if (el.storyQuestionLabel) el.storyQuestionLabel.textContent = ui.storyQuestionLabel;
     const kbTitleEl = el.storyKbBox ? el.storyKbBox.querySelector('.story-kb-title') : null;
     if (kbTitleEl) kbTitleEl.textContent = ui.storyKbTitle;
+    if (el.globalKbTitle) el.globalKbTitle.textContent = ui.storyKbTitle;
     if (el.btnStoryRepeat) el.btnStoryRepeat.innerHTML = `<span aria-hidden="true">🔁</span> ${ui.storyRepeatBtn}`;
     if (el.btnStoryMic) el.btnStoryMic.innerHTML = `<span aria-hidden="true">🎤</span> ${ui.storyMicBtn}`;
     if (el.btnStoryRestart) el.btnStoryRestart.innerHTML = `<span aria-hidden="true">🔄</span> ${ui.storyRestartBtn}`;
@@ -483,6 +491,7 @@
 
     state.view = 'themes';
     state.activeThemeId = null;
+    hideGlobalKbAnswer();
 
     el.themesWrapper.classList.remove('hidden');
     el.detailView.classList.add('hidden');
@@ -1193,15 +1202,44 @@
       return handleQuizAnswer(alternatives);
     }
 
+    // 2b. Ak dieťa položilo zvedavú otázku ("Prečo...", "Ako...", "Odkiaľ..."), skúsime RAG Knowledge Base
+    const isQuestion = RagEngine && RagEngine.isQuestionIntent(alternatives, state.lang, normalizeText);
+    const activeSoundId = state.view === 'detail' && state.activeSound ? state.activeSound.id : null;
+    if (isQuestion && RagEngine) {
+      const ragHit = await RagEngine.queryAsync(alternatives, {
+        lang: state.lang,
+        activeSoundId,
+        normalizeFn: normalizeText
+      });
+      if (ragHit) {
+        await presentGlobalKbAnswer(ragHit);
+        return;
+      }
+    }
+
     // 3. Nájdeme zhodu medzi všetkými zvukmi (uprednostníme aktuálnu tému)
     const matched = matchSoundFromTranscripts(alternatives, locSounds, state.activeThemeId);
 
     if (matched) {
+      hideGlobalKbAnswer();
       if (state.view !== 'detail' || state.activeThemeId !== matched.theme) {
         openTheme(matched.theme, false);
       }
       await playAndExplainSound(matched);
       return;
+    }
+
+    // 3b. Záložný RAG pokus, aj keď otázka nezačínala opytovacím zámenom (napr. "bacily na rukách")
+    if (RagEngine) {
+      const ragFallback = await RagEngine.queryAsync(alternatives, {
+        lang: state.lang,
+        activeSoundId,
+        normalizeFn: normalizeText
+      });
+      if (ragFallback) {
+        await presentGlobalKbAnswer(ragFallback);
+        return;
+      }
     }
 
     // 4. Nerozumel — priateľsky ponúkneme príklady z aktuálnej témy
@@ -1214,6 +1252,31 @@
   }
 
   // ==================== POMOCNÉ UI FUNKCIE ====================
+
+  function hideGlobalKbAnswer() {
+    if (el.globalKbBox) el.globalKbBox.classList.add('hidden');
+  }
+
+  async function presentGlobalKbAnswer(ragHit) {
+    if (!ragHit || !ragHit.answer) return;
+    const token = nextActionId();
+    audio.stopAll();
+    speech.stopListening();
+    speech.stopSpeaking();
+    setMicUI(false);
+
+    if (el.globalKbTitle) {
+      el.globalKbTitle.textContent = ragHit.title
+        ? `💡 ${ragHit.title}`
+        : t().storyKbTitle;
+    }
+    if (el.globalKbText) el.globalKbText.textContent = ragHit.answer;
+    if (el.globalKbBox) el.globalKbBox.classList.remove('hidden');
+
+    audio.playClick();
+    const ok = await say(ragHit.answer);
+    if (!ok || token !== state.actionId) return;
+  }
 
   async function say(text) {
     setStatus(text);
@@ -1287,6 +1350,7 @@
     el.btnTeacher.addEventListener('click', openDrawer);
     el.btnCloseDrawer.addEventListener('click', closeDrawer);
     el.drawerBackdrop.addEventListener('click', closeDrawer);
+    if (el.btnCloseGlobalKb) el.btnCloseGlobalKb.addEventListener('click', hideGlobalKbAnswer);
 
     el.btnBackThemes.addEventListener('click', () => showHome(true));
     el.btnBackFromQuiz.addEventListener('click', () => showHome(true));

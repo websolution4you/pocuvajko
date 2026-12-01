@@ -1,0 +1,303 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-01",
+  "sk": [
+    {
+      "id": "kb_ruky",
+      "category": "hygiena",
+      "soundIds": ["sprcha"],
+      "title": "Prečo si umývame ruky a zúbky",
+      "questions": [
+        "preco si musime umyvat ruky",
+        "preco sa umyvame mydlom",
+        "co su to bacily"
+      ],
+      "keywords": ["ruky", "rucky", "umyvat", "mydlo", "bacily", "bakterie", "hygiena", "zubky", "zuby", "spinave"],
+      "answer": "To je múdra otázka! Na rúčkach sa pri hre schovávajú malinké neviditeľné bacily. Keď si rúčky umyjeme teplou vodou a mydlom, bacily odplávajú preč a bruško nás nebude bolieť."
+    },
+    {
+      "id": "kb_sprcha",
+      "category": "hygiena",
+      "soundIds": ["sprcha"],
+      "title": "Prečo sa sprchujeme teplou vodou",
+      "questions": [
+        "preco sa sprchujeme",
+        "naco je sprcha",
+        "preco tecie tepla voda"
+      ],
+      "keywords": ["sprcha", "sprchovat", "kupat", "kupelna", "pena", "sampon", "cisty"],
+      "answer": "Sprcha nás po celom dni plnom hier krásne osvieži a umyje. Teplá vodička s mydlom zmyje prach aj pot, aby naša pokožka bola zdravá a voňavá."
+    },
+    {
+      "id": "kb_lod",
+      "category": "doprava",
+      "soundIds": ["lod"],
+      "title": "Prečo sa loď nepotopí",
+      "questions": [
+        "preco sa lod nepotopi",
+        "ako plava lod na vode",
+        "preco lod trubi"
+      ],
+      "keywords": ["lod", "lodka", "parnik", "potopi", "nepotopi", "plava", "more", "kapitan"],
+      "answer": "Skvelá otázka! Loď má vo svojom brušku veľa vzduchu a špeciálny tvar, preto ju voda nadnáša ako nafukovacie koleso. A hlbokým trúbením pozdravuje ostatné lode v prístave!"
+    },
+    {
+      "id": "kb_smiech",
+      "category": "emocie",
+      "soundIds": ["smiech"],
+      "title": "Prečo sa smejeme",
+      "questions": [
+        "preco sa smejeme",
+        "naco je smiech",
+        "preco mame dobru naladu"
+      ],
+      "keywords": ["smiech", "smiat", "smeje", "radosť", "radost", "vesely", "stastny", "nalada"],
+      "answer": "Smiech je ako slniečko pre naše srdiečko! Keď sa smejeme, náš mozog uvoľní látky radosti, cítime sa spokojní a hneď rozveselíme aj kamarátov okolo seba."
+    },
+    {
+      "id": "kb_jezko",
+      "category": "zvierata",
+      "soundIds": [],
+      "title": "Prečo má ježko pichliače",
+      "questions": [
+        "preco ma jezko pichliace",
+        "preco picha jezko"
+      ],
+      "keywords": ["jezko", "pichliace", "picha", "bodliaky", "ihlicky", "chranit"],
+      "answer": "Zaujímavá otázka! Ježko má pichľavý kabátik preto, aby sa ochránil. Keď sa zľakne, schúli sa do pichľavej guľôčky a žiadna líška sa k nemu nedostane."
+    },
+    {
+      "id": "kb_sova",
+      "category": "zvierata",
+      "soundIds": ["sova"],
+      "title": "Prečo sova nespí v noci",
+      "questions": [
+        "preco sova nespi v noci",
+        "ako vidi sova potme",
+        "preco ma sova velke oci"
+      ],
+      "keywords": ["sova", "sovicka", "v noci", "potme", "oci", "spi cez den", "tma"],
+      "answer": "Dobrá otázka! Sovička má obrovské očká a výborné ušká, vďaka ktorým vidí a počuje aj v tme. Preto cez deň oddychuje v strome a v noci stráži les."
+    },
+    {
+      "id": "kb_pes_chvost",
+      "category": "zvierata",
+      "soundIds": ["pes"],
+      "title": "Prečo psík vrtí chvostom a ňuchá",
+      "questions": [
+        "preco psik vrti chvostom",
+        "preco pes steka",
+        "preco ma pes mokry nos"
+      ],
+      "keywords": ["vrti", "chvost", "chvostik", "steka", "njucha", "nuchac", "nos", "pes", "psik"],
+      "answer": "Vedel si, že keď psík vrtí chvostíkom, ukazuje nám tým, že sa veľmi teší? A svojím mokrým ňufáčikom dokáže vyňuchať cestu domov aj na veľkú diaľku!"
+    },
+    {
+      "id": "kb_macka",
+      "category": "zvierata",
+      "soundIds": ["macka"],
+      "title": "Prečo mačička pradie",
+      "questions": [
+        "preco macka pradie",
+        "naco ma macka fuzy"
+      ],
+      "keywords": ["macka", "macicka", "pradie", "fuzy", "fuziky", "mnauka", "mnau"],
+      "answer": "Mačička pradie vtedy, keď je veľmi spokojná, v teple a cíti sa v bezpečí. A jej dlhé fúziky jej pomáhajú vnímať prekážky okolo seba aj v šere!"
+    },
+    {
+      "id": "kb_med",
+      "category": "priroda",
+      "soundIds": ["vcielka"],
+      "title": "Odkiaľ pochádza medík",
+      "questions": [
+        "odkial je med",
+        "ako vcielky robia med"
+      ],
+      "keywords": ["med", "medik", "vyraba", "pel", "ul", "vcielky", "vcela", "nektar"],
+      "answer": "Včielky zbierajú z kvietkov sladkú šťavu — nektár. Odnesú ju do svojho domčeka, ktorý sa volá úľ, a tam z nej vyrobia sladký a zdravý medík."
+    },
+    {
+      "id": "kb_mlieko",
+      "category": "zvierata",
+      "soundIds": ["krava", "ovecka"],
+      "title": "Odkiaľ máme mlieko",
+      "questions": [
+        "odkial je mlieko",
+        "co sa robi z mlieka"
+      ],
+      "keywords": ["mlieko", "mliecko", "syr", "maslo", "tvaroh", "krava", "ovecka"],
+      "answer": "Biele mliečko nám dáva kravička alebo ovečka, ktoré sa pasú na zelenej trávičke. Z mliečka sa potom vyrába aj chutný syr, maslo a jogurt."
+    },
+    {
+      "id": "kb_dazd",
+      "category": "priroda",
+      "soundIds": ["dazd"],
+      "title": "Prečo prší a ako vzniká dúha",
+      "questions": [
+        "preco prsi",
+        "odkial je dazd",
+        "ako vznika duha"
+      ],
+      "keywords": ["prsi", "dazd", "dazdik", "oblak", "mrak", "duha"],
+      "answer": "Slniečko zohrieva vodu v riekach a moriach a tá stúpa hore do obláčikov. Keď je obláčik plný a ťažký, pustí kvapky späť na zem ako dáždik. A keď cez dážď zasvieti slnko, vznikne krásna dúha!"
+    },
+    {
+      "id": "kb_hrom",
+      "category": "priroda",
+      "soundIds": ["dazd"],
+      "title": "Prečo pri búrke hrmí",
+      "questions": [
+        "preco hrmi",
+        "co je to blesk",
+        "bojim sa burky"
+      ],
+      "keywords": ["hrmi", "hrom", "blesk", "burka", "burky", "bojim"],
+      "answer": "Hromu sa nemusíš báť! Keď sa v búrkovom oblaku stretnú kvapky, zablysne sa svetielko a vzduch urobí hlasné bum. Doma v izbičke sme v úplnom bezpečí."
+    },
+    {
+      "id": "kb_zachranari",
+      "category": "bezpecnost",
+      "soundIds": ["sanitka", "hasici"],
+      "title": "Prečo sanitka a hasiči húkajú a číslo 112",
+      "questions": [
+        "preco sanitka huka",
+        "preco hasici hukaju",
+        "ake je cislo na pomoc"
+      ],
+      "keywords": ["112", "155", "150", "pomoc", "majak", "huka", "hukaju", "sanitka", "hasici"],
+      "answer": "Sanitka a hasiči húkajú a blikajú modrým majáčikom preto, aby im všetky autá uvoľnili cestu. Keď niekto potrebuje veľkú pomoc, dospelí volajú tiesňové číslo 112."
+    },
+    {
+      "id": "kb_zaba",
+      "category": "zvierata",
+      "soundIds": ["zaba"],
+      "title": "Prečo žabka vysoko skáče",
+      "questions": [
+        "preco zaba skace",
+        "kde byva zabka"
+      ],
+      "keywords": ["zaba", "zabka", "skace", "rybnik", "lekno", "plava"],
+      "answer": "Žabka má dlhé a silné zadné nôžky ako pružinky! Vďaka nim vie vysoko skákať a výborne plávať vo vode."
+    },
+    {
+      "id": "kb_sliepka",
+      "category": "zvierata",
+      "soundIds": ["sliepocka", "kohut"],
+      "title": "Prečo sliepočka znáša vajíčka",
+      "questions": [
+        "odkial su vajicka",
+        "preco kohut kikirika"
+      ],
+      "keywords": ["vajicko", "vajicka", "sliepka", "sliepocka", "kohut", "kikirika", "kurin"],
+      "answer": "Sliepočka býva na dvore, ďobe zrniečka a znáša zdravé vajíčka, z ktorých môžeme upiecť koláčik alebo sa z nich vyliahnu malé žlté kuriatka. A kohútik ráno kikiríkaním zobúdza celý dvor!"
+    },
+    {
+      "id": "kb_konik",
+      "category": "zvierata",
+      "soundIds": ["konik"],
+      "title": "Prečo má koník podkovy",
+      "questions": [
+        "preco ma kon podkovy",
+        "co papa konik"
+      ],
+      "keywords": ["kon", "konik", "podkova", "podkovy", "kopyta", "kopytka", "hriva", "mrkva"],
+      "answer": "Koník má tvrdé kopýtka, ktoré robia pri behu klop-klop. Železné podkovičky chránia jeho kopýtka pred opotrebovaním, tak ako nás chránia topánočky!"
+    },
+    {
+      "id": "kb_lietadlo",
+      "category": "doprava",
+      "soundIds": ["lietadlo"],
+      "title": "Ako dokáže lietadlo lietať",
+      "questions": [
+        "ako lieta lietadlo",
+        "preco nespadne lietadlo"
+      ],
+      "keywords": ["lietadlo", "lieta", "kridla", "oblaky", "pilot", "letisko"],
+      "answer": "Lietadlo má silné motory, ktoré ho tlačia dopredu, a veľké krídla tvarované tak, že ho prúdiaci vzduch drží vysoko medzi obláčikmi."
+    },
+    {
+      "id": "kb_vlak",
+      "category": "doprava",
+      "soundIds": ["vlak"],
+      "title": "Prečo vlak jazdí po koľajniciach",
+      "questions": [
+        "preco ide vlak po kolajniciach",
+        "co je to rusen"
+      ],
+      "keywords": ["vlak", "vlacik", "kolajnice", "vagony", "rusen", "stanica"],
+      "answer": "Vlak ťahá za sebou veľa ťažkých vagónov naraz. Po hladkých železných koľajniciach sa mu ide ľahko a bezpečne a kolesá mu pritom spievajú tu-du, tu-du!"
+    },
+    {
+      "id": "kb_hudba",
+      "category": "hudba",
+      "soundIds": ["klavir", "bubon", "gitara", "trubka", "flauta", "xylofon"],
+      "title": "Ako vzniká hudba a zvuk",
+      "questions": [
+        "ako vznika zvuk",
+        "preco bubon duni",
+        "preco hra gitara"
+      ],
+      "keywords": ["hudba", "zvuk", "struny", "klavir", "bubon", "gitara", "flauta", "xylofon", "tony"],
+      "answer": "Každý zvuk vznikne tak, že sa niečo jemne rozochveje! Na gitare sa chvejú struny, na bubne koža a vo flaute sa rozochveje vzduch, keď do nej fúkneme."
+    },
+    {
+      "id": "kb_tyflo_sluch",
+      "category": "orientacia",
+      "soundIds": [],
+      "title": "Ako nám ušká pomáhajú orientovať sa v priestore",
+      "questions": [
+        "ako pocujeme odkial ide zvuk",
+        "preco mame dve uska"
+      ],
+      "keywords": ["uska", "usi", "sluch", "orientacia", "priestor", "nevidi", "slepy", "slepci", "palica"],
+      "answer": "Máme dve ušká preto, aby sme hneď vedeli, či zvuk prichádza sprava, zľava alebo zozadu! Pozorné počúvanie nám pomáha bezpečne sa zorientovať v miestnosti aj na ulici."
+    }
+  ],
+  "en": [
+    {
+      "id": "kb_ruky",
+      "category": "hygiene",
+      "soundIds": ["sprcha"],
+      "title": "Why we wash our hands",
+      "questions": ["why wash hands", "what are germs"],
+      "keywords": ["wash", "hands", "dirty", "germs", "soap", "teeth", "shower"],
+      "answer": "Great question! Tiny invisible germs hide on our hands when we play. Washing with warm water and soap washes them away so our tummy stays healthy."
+    },
+    {
+      "id": "kb_lod",
+      "category": "transport",
+      "soundIds": ["lod"],
+      "title": "Why a big ship floats on water",
+      "questions": ["why does a ship float", "why does a boat not sink"],
+      "keywords": ["ship", "boat", "float", "sink", "water", "sea", "captain"],
+      "answer": "Awesome question! A ship is shaped like a huge bowl filled with air inside, so the water pushes it up and keeps it floating safely!"
+    },
+    {
+      "id": "kb_sova",
+      "category": "animals",
+      "soundIds": ["sova"],
+      "title": "Why owls stay awake at night",
+      "questions": ["why are owls awake at night", "how do owls see in the dark"],
+      "keywords": ["owl", "night", "dark", "eyes", "sleep"],
+      "answer": "Good question! An owl has huge eyes and sharp ears that help it see and hear in the dark. So it sleeps during the day and watches the forest at night."
+    },
+    {
+      "id": "kb_dazd",
+      "category": "nature",
+      "soundIds": ["dazd"],
+      "title": "Why it rains and how rainbows appear",
+      "questions": ["why does it rain", "where does rain come from", "how is a rainbow made"],
+      "keywords": ["rain", "clouds", "rainbow", "thunder", "storm"],
+      "answer": "The warm sun lifts tiny drops of water up into the clouds. When a cloud gets full and heavy, the drops fall back down as rain to water the flowers!"
+    },
+    {
+      "id": "kb_zachranari",
+      "category": "safety",
+      "soundIds": ["sanitka", "hasici"],
+      "title": "Why ambulances and fire trucks use sirens",
+      "questions": ["why do ambulances have sirens", "what is emergency number"],
+      "keywords": ["emergency", "siren", "ambulance", "fire", "lights", "112", "911"],
+      "answer": "Ambulances and fire trucks use loud sirens and flashing lights so all cars move aside and let them hurry to help people in need."
+    }
+  ]
+}

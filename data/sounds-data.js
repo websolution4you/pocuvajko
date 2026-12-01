@@ -676,6 +676,54 @@
     "synthType": "",
     "fact": "To bola veľká loď! Loďka sa plaví po vode, riekach aj po šírom mori. Jej kapitán zatrúbi hlbokým hlasom túúú-túúú, keď vyráža na ďalekú plavbu.",
     "hint": "Plaví sa po vode a po mori, má svojho kapitána a pred vyplávaním hlasno zatrúbi."
+  },
+  {
+    "id": "sprcha",
+    "theme": "around",
+    "name": "sprcha",
+    "emoji": "🚿",
+    "onomatopoeia": "Šššš-čľup!",
+    "synonyms": [
+      "sprcha",
+      "sprchovanie",
+      "sprchovať",
+      "voda",
+      "kúpeľňa",
+      "umývať",
+      "umývanie",
+      "mydlo",
+      "pena",
+      "čľup"
+    ],
+    "audioFile": "nokono-water-in-the-shower-397390.mp3",
+    "audioUrls": [],
+    "synthType": "",
+    "fact": "To bola sprcha v kúpeľni! Teplá vodička zo sprchy nás pekne umyje mydielkom od hlavy až po päty, aby sme boli čistí, voňaví a zdraví.",
+    "hint": "Stojí v kúpeľni, tečie z nej teplá vodička ako jemný dáždik a umývame sa pod ňou mydlom."
+  },
+  {
+    "id": "smiech",
+    "theme": "around",
+    "name": "Smiech",
+    "emoji": "😂",
+    "onomatopoeia": "Ha-ha-ha, chi-chi!",
+    "synonyms": [
+      "smiech",
+      "smiať",
+      "smeje",
+      "zasmiať",
+      "chichot",
+      "radosť",
+      "veselý",
+      "veselo",
+      "haha",
+      "chichi"
+    ],
+    "audioFile": "freesound_community-aukward-smile-38707.mp3",
+    "audioUrls": [],
+    "synthType": "",
+    "fact": "To bol veselý smiech! Keď máme dobrú náladu, hráme sa s kamarátmi alebo počujeme niečo vtipné, smejeme sa ha-ha-ha a hneď je okolo nás veselšie.",
+    "hint": "Ozýva sa vtedy, keď sa veľmi tešíme, máme radosť alebo počujeme niečo veselé a vtipné."
   }
 ];
 })();

@@ -196,6 +196,15 @@
       </div>
     </section>
 
+    <!-- Globálna múdra odpoveď z RAG Knowledge Base (pre otázky na hlavnej ploche aj pri zvukoch) -->
+    <section id="global-kb-box" class="story-kb-box global-kb-box hidden" aria-live="polite">
+      <div class="global-kb-head">
+        <div class="story-kb-title" id="global-kb-title">💡 Múdra odpoveď Počúvajka:</div>
+        <button id="btn-close-global-kb" class="global-kb-close" type="button" aria-label="Zavrieť odpoveď">✕</button>
+      </div>
+      <p id="global-kb-text"></p>
+    </section>
+
     <!-- POHĽAD 1: 4 veľké témy na stranu (2×2 mriežka + stránkovanie pre neobmedzený počet tém) -->
     <section id="themes-wrapper" class="themes-wrapper" aria-label="Výber témy">
       <div id="themes-view" class="themes-grid">
@@ -449,12 +458,13 @@
     </div>
   </aside>
 
-  <script defer src="data/sounds-data.js?v=11"></script>
-  <script defer src="js/i18n.js?v=11"></script>
-  <script defer src="js/stories-data.js?v=11"></script>
-  <script defer src="js/audio-engine.js?v=11"></script>
-  <script defer src="js/speech-engine.js?v=11"></script>
-  <script defer src="js/app.js?v=11"></script>
+  <script defer src="data/sounds-data.js?v=12"></script>
+  <script defer src="js/i18n.js?v=12"></script>
+  <script defer src="js/rag-engine.js?v=12"></script>
+  <script defer src="js/stories-data.js?v=12"></script>
+  <script defer src="js/audio-engine.js?v=12"></script>
+  <script defer src="js/speech-engine.js?v=12"></script>
+  <script defer src="js/app.js?v=12"></script>
 </body>
 
 </html>

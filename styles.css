@@ -1413,6 +1413,35 @@ body.high-contrast .story-text {
   margin-bottom: 4px;
 }
 
+.global-kb-box {
+  max-width: 100%;
+  margin: 0 auto 6px;
+}
+
+.global-kb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.global-kb-close {
+  background: rgba(255, 255, 255, 0.14);
+  border: 2px solid rgba(255, 190, 11, 0.65);
+  color: #ffbe0b;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-weight: 900;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+body.high-contrast .global-kb-box {
+  background: #000000;
+  border: 4px solid #ffe600;
+}
+
 .story-question-box {
   width: 100%;
   max-width: 780px;
