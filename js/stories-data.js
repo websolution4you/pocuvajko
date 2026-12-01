@@ -146,7 +146,7 @@
             choices: [
               {
                 label: '🐝 Usilovná včielka',
-                keywords: ['včela', 'včielka', 'bzz', 'med', 'cmeliak', 'prvá', 'jedna'],
+                keywords: ['včela', 'včielka', 'šielka', 'šiela', 'siela', 'bzz', 'med', 'cmeliak', 'prvá', 'jedna'],
                 reaction: 'Áno, uhádol si! Usilovná včielka zabzučala a priviedla Bobíka rovno k záhradke pri jeho domčeku.',
                 nextNode: 'pri_dome'
               },
