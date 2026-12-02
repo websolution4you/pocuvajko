@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190">
+  <defs>
+    <linearGradient id="skyK" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4facfe"/>
+      <stop offset="100%" stop-color="#d9f4ff"/>
+    </linearGradient>
+    <linearGradient id="dropG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#80d8ff"/>
+      <stop offset="55%" stop-color="#29b6f6"/>
+      <stop offset="100%" stop-color="#0277bd"/>
+    </linearGradient>
+    <linearGradient id="pondG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4dd0e1"/>
+      <stop offset="100%" stop-color="#0288d1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Obloha -->
+  <rect width="320" height="190" fill="url(#skyK)"/>
+
+  <!-- Farebná dúha -->
+  <g fill="none" stroke-width="6" opacity="0.88">
+    <path d="M36 146 A128 128 0 0 1 292 146" stroke="#ff5252"/>
+    <path d="M42 146 A122 122 0 0 1 286 146" stroke="#ffa726"/>
+    <path d="M48 146 A116 116 0 0 1 280 146" stroke="#ffee58"/>
+    <path d="M54 146 A110 110 0 0 1 274 146" stroke="#66bb6a"/>
+    <path d="M60 146 A104 104 0 0 1 268 146" stroke="#29b6f6"/>
+    <path d="M66 146 A98 98 0 0 1 262 146" stroke="#7e57c2"/>
+  </g>
+
+  <!-- Slniečko a mäkký obláčik hore -->
+  <circle cx="252" cy="40" r="21" fill="#ffd54f"/>
+  <g fill="#ffffff">
+    <ellipse cx="146" cy="36" rx="34" ry="16"/>
+    <ellipse cx="174" cy="34" rx="24" ry="15"/>
+    <ellipse cx="118" cy="38" rx="22" ry="13"/>
+  </g>
+
+  <!-- Zelený breh a jazierko -->
+  <path d="M0 128 Q160 114 320 128 L320 190 L0 190 Z" fill="#66bb6a"/>
+  <ellipse cx="222" cy="164" rx="86" ry="22" fill="url(#pondG)"/>
+  <ellipse cx="204" cy="166" rx="18" ry="6" fill="#43a047"/>
+
+  <!-- Veselá zelená žabka na lekne -->
+  <g transform="translate(190, 140)">
+    <ellipse cx="14" cy="20" rx="11" ry="8" fill="#7cb342" stroke="#33691e" stroke-width="1.5"/>
+    <circle cx="9" cy="11" r="4" fill="#7cb342" stroke="#33691e" stroke-width="1.3"/>
+    <circle cx="19" cy="11" r="4" fill="#7cb342" stroke="#33691e" stroke-width="1.3"/>
+    <circle cx="9" cy="11" r="1.7" fill="#212121"/>
+    <circle cx="19" cy="11" r="1.7" fill="#212121"/>
+    <path d="M9 19 Q14 23 19 19" fill="none" stroke="#1b5e20" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Farebné tulipány vľavo -->
+  <g transform="translate(38, 108)">
+    <line x1="12" y1="18" x2="12" y2="54" stroke="#2e7d32" stroke-width="3.2"/>
+    <path d="M12 42 Q2 34 4 28 Q12 32 12 42" fill="#43a047"/>
+    <path d="M3 18 Q3 6 12 6 Q21 6 21 18 Q16 24 12 24 Q8 24 3 18 Z" fill="#ef5350"/>
+
+    <line x1="40" y1="24" x2="40" y2="58" stroke="#2e7d32" stroke-width="3.2"/>
+    <path d="M40 46 Q50 38 48 32 Q40 36 40 46" fill="#43a047"/>
+    <path d="M31 24 Q31 12 40 12 Q49 12 49 24 Q44 30 40 30 Q36 30 31 24 Z" fill="#ffca28"/>
+  </g>
+
+  <!-- Usmievavá dažďová kvapka Perlička v strede -->
+  <g transform="translate(124, 52)">
+    <path d="M26 4 C26 4, 4 36, 4 54 A22 22 0 1 0 48 54 C48 36, 26 4, 26 4 Z" fill="url(#dropG)" stroke="#01579b" stroke-width="2"/>
+    <!-- Lesk na kvapke -->
+    <ellipse cx="16" cy="44" rx="4.5" ry="9" transform="rotate(18 16 44)" fill="#ffffff" opacity="0.65"/>
+    <!-- Očká, líčka a úsmev -->
+    <circle cx="19" cy="54" r="3.2" fill="#0d253f"/>
+    <circle cx="33" cy="54" r="3.2" fill="#0d253f"/>
+    <circle cx="20" cy="52.8" r="1.2" fill="#ffffff"/>
+    <circle cx="34" cy="52.8" r="1.2" fill="#ffffff"/>
+    <ellipse cx="14" cy="60" rx="3.5" ry="2" fill="#ff8a80" opacity="0.7"/>
+    <ellipse cx="38" cy="60" rx="3.5" ry="2" fill="#ff8a80" opacity="0.7"/>
+    <path d="M20 61 Q26 67 32 61" fill="none" stroke="#0d253f" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

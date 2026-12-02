@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190">
+  <defs>
+    <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ec6ff"/>
+      <stop offset="60%" stop-color="#bfe9ff"/>
+      <stop offset="100%" stop-color="#fff3c4"/>
+    </linearGradient>
+    <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6abf69"/>
+      <stop offset="100%" stop-color="#388e3c"/>
+    </linearGradient>
+    <linearGradient id="hillFront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8be26b"/>
+      <stop offset="100%" stop-color="#4caf50"/>
+    </linearGradient>
+    <linearGradient id="pathG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe0a3"/>
+      <stop offset="100%" stop-color="#e6b566"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff9c4" stop-opacity="1"/>
+      <stop offset="55%" stop-color="#ffd54f" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ffd54f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Obloha a slniečko -->
+  <rect width="320" height="190" fill="url(#skyB)"/>
+  <circle cx="268" cy="36" r="36" fill="url(#sunGlow)"/>
+  <circle cx="268" cy="36" r="16" fill="#ffdf5d"/>
+
+  <!-- Obláčiky -->
+  <g fill="#ffffff" opacity="0.92">
+    <ellipse cx="75" cy="34" rx="22" ry="11"/>
+    <ellipse cx="92" cy="31" rx="16" ry="12"/>
+    <ellipse cx="58" cy="36" rx="14" ry="9"/>
+    <ellipse cx="185" cy="26" rx="18" ry="9"/>
+    <ellipse cx="200" cy="28" rx="13" ry="7"/>
+  </g>
+
+  <!-- Zadný kopec a lesík vľavo -->
+  <path d="M0 122 Q85 82 185 114 T320 108 L320 190 L0 190 Z" fill="url(#hillBack)"/>
+  <g>
+    <rect x="24" y="88" width="7" height="24" fill="#6d4c41"/>
+    <polygon points="27.5,42 8,92 47,92" fill="#2e7d32"/>
+    <polygon points="27.5,56 11,98 44,98" fill="#388e3c"/>
+
+    <rect x="56" y="92" width="6" height="22" fill="#6d4c41"/>
+    <polygon points="59,54 42,96 76,96" fill="#1b5e20"/>
+    <polygon points="59,66 45,102 73,102" fill="#2e7d32"/>
+  </g>
+
+  <!-- Domček v diaľke vpravo -->
+  <g transform="translate(232, 68)">
+    <rect x="38" y="2" width="8" height="16" rx="1" fill="#8d6e63"/>
+    <circle cx="44" cy="-4" r="4" fill="#ffffff" opacity="0.7"/>
+    <circle cx="49" cy="-10" r="5" fill="#ffffff" opacity="0.5"/>
+    <rect x="6" y="20" width="46" height="34" rx="3" fill="#fff8e7" stroke="#d7ccc8" stroke-width="1.5"/>
+    <polygon points="0,22 29,2 58,22" fill="#e53935" stroke="#b71c1c" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="23" y="34" width="12" height="20" rx="2" fill="#8d6e63"/>
+    <circle cx="32" cy="44" r="1.3" fill="#ffd54f"/>
+    <rect x="10" y="27" width="9" height="9" rx="1.5" fill="#ffe082" stroke="#8d6e63" stroke-width="1.2"/>
+    <rect x="39" y="27" width="9" height="9" rx="1.5" fill="#ffe082" stroke="#8d6e63" stroke-width="1.2"/>
+  </g>
+
+  <!-- Predná slnečná lúka a chodníček -->
+  <path d="M0 132 Q115 106 225 124 T320 120 L320 190 L0 190 Z" fill="url(#hillFront)"/>
+  <path d="M261 122 C245 142, 195 148, 175 190 L118 190 C148 148, 218 138, 248 121 Z" fill="url(#pathG)"/>
+
+  <!-- Kvietky na lúke -->
+  <g>
+    <circle cx="42" cy="156" r="5" fill="#ff7043"/><circle cx="42" cy="156" r="2.2" fill="#fff176"/>
+    <circle cx="68" cy="168" r="4.5" fill="#ba68c8"/><circle cx="68" cy="168" r="2" fill="#fff176"/>
+    <circle cx="272" cy="154" r="5" fill="#ffca28"/><circle cx="272" cy="154" r="2" fill="#ffffff"/>
+    <circle cx="294" cy="168" r="4.5" fill="#f06292"/><circle cx="294" cy="168" r="2" fill="#fff176"/>
+  </g>
+
+  <!-- Roztomilý psík Bobík v popredí -->
+  <g transform="translate(96, 82)">
+    <!-- Tieň pod psíkom -->
+    <ellipse cx="42" cy="88" rx="34" ry="8" fill="#2e7d32" opacity="0.35"/>
+    <!-- Chvostík -->
+    <path d="M16 58 Q2 44 8 32 Q14 36 22 52" fill="#d98a3c" stroke="#8d4f17" stroke-width="2" stroke-linecap="round"/>
+    <!-- Telíčko -->
+    <ellipse cx="38" cy="64" rx="25" ry="20" fill="#e59a4c" stroke="#8d4f17" stroke-width="2"/>
+    <ellipse cx="44" cy="67" rx="13" ry="13" fill="#ffe0b2"/>
+    <!-- Zadná a predné labky -->
+    <ellipse cx="22" cy="82" rx="9" ry="6" fill="#d98a3c" stroke="#8d4f17" stroke-width="1.8"/>
+    <rect x="35" y="68" width="10" height="18" rx="5" fill="#e59a4c" stroke="#8d4f17" stroke-width="1.8"/>
+    <rect x="49" y="68" width="10" height="18" rx="5" fill="#e59a4c" stroke="#8d4f17" stroke-width="1.8"/>
+    <!-- Červený obojok so známkou -->
+    <path d="M27 48 Q43 55 56 47" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="45" cy="54" r="3.8" fill="#ffd54f" stroke="#b28704" stroke-width="1"/>
+    <!-- Hlavička -->
+    <g transform="rotate(-6 44 32)">
+      <ellipse cx="24" cy="30" rx="9" ry="16" transform="rotate(18 24 30)" fill="#9c571c" stroke="#6d3b10" stroke-width="1.8"/>
+      <ellipse cx="63" cy="30" rx="9" ry="16" transform="rotate(-18 63 30)" fill="#9c571c" stroke="#6d3b10" stroke-width="1.8"/>
+      <circle cx="44" cy="28" r="21" fill="#eba358" stroke="#8d4f17" stroke-width="2"/>
+      <!-- Bielko a očká -->
+      <circle cx="37" cy="25" r="4.2" fill="#212121"/>
+      <circle cx="52" cy="25" r="4.2" fill="#212121"/>
+      <circle cx="38.4" cy="23.5" r="1.5" fill="#ffffff"/>
+      <circle cx="53.4" cy="23.5" r="1.5" fill="#ffffff"/>
+      <!-- Ňufáčik a úsmev -->
+      <ellipse cx="45" cy="35" rx="11" ry="8" fill="#ffe0b2"/>
+      <ellipse cx="45" cy="32" rx="5" ry="3.6" fill="#3e2723"/>
+      <ellipse cx="43.8" cy="31" rx="1.6" ry="0.9" fill="#ffffff" opacity="0.6"/>
+      <path d="M39 38 Q45 43 51 38" fill="none" stroke="#5d4037" stroke-width="2" stroke-linecap="round"/>
+      <path d="M43 40 Q45 46 48 40" fill="#ff8a80"/>
+    </g>
+  </g>
+
+  <!-- Farebný motýlik, za ktorým sa Bobík obzerá -->
+  <g transform="translate(184, 66) rotate(-14)">
+    <ellipse cx="-7" cy="-5" rx="9" ry="7" fill="#ff758f" stroke="#ad1457" stroke-width="1.2"/>
+    <ellipse cx="7" cy="-5" rx="9" ry="7" fill="#ff758f" stroke="#ad1457" stroke-width="1.2"/>
+    <ellipse cx="-5" cy="5" rx="6.5" ry="5" fill="#ffd166" stroke="#e65100" stroke-width="1.2"/>
+    <ellipse cx="5" cy="5" rx="6.5" ry="5" fill="#ffd166" stroke="#e65100" stroke-width="1.2"/>
+    <rect x="-1.5" y="-9" width="3" height="17" rx="1.5" fill="#3e2723"/>
+  </g>
+</svg>

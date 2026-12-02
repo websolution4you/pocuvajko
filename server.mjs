@@ -29,7 +29,10 @@ const MIME = {
   '.wav': 'audio/wav',
   '.m4a': 'audio/mp4',
   '.svg': 'image/svg+xml',
-  '.png': 'image/png'
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp'
 };
 
 /**

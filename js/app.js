@@ -825,6 +825,9 @@
       const story = day.story;
       const startNode = story && story.nodes ? story.nodes[story.startNode || 'uvod'] : null;
       const pictureEmojis = (startNode && startNode.emojis) || (story && story.emoji) || '📖';
+      const coverVisual = story && story.image
+        ? `<img src="${story.image}" alt="" class="story-cover-img" loading="lazy" />`
+        : `<span class="cal-picture-emojis">${pictureEmojis}</span>`;
 
       let badgeHtml = '';
       if (day.status === 'today') {
@@ -843,11 +846,11 @@
 
       card.innerHTML = `
         <div class="cal-day-top">
-          <div class="cal-day-name">${day.dayName}</div>
-          <div class="cal-day-date">${day.shortDate}</div>
+          <span class="cal-day-name">${day.dayName}</span>
+          <span class="cal-day-date">${day.shortDate}</span>
         </div>
         <div class="cal-picture-box" aria-hidden="true">
-          <span class="cal-picture-emojis">${pictureEmojis}</span>
+          ${coverVisual}
           ${day.locked ? '<span class="cal-lock-badge">🔒</span>' : ''}
         </div>
         <div class="cal-story-title">${story ? story.title : ''}</div>
@@ -889,19 +892,26 @@
       const story = item.story;
       const startNode = story && story.nodes ? story.nodes[story.startNode || 'uvod'] : null;
       const pictureEmojis = (startNode && startNode.emojis) || (story && story.emoji) || '📖';
+      const coverVisual = story && story.image
+        ? `<img src="${story.image}" alt="" class="story-cover-img" loading="lazy" />`
+        : `<span class="archive-fallback-emojis">${pictureEmojis}</span>`;
 
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'archive-story-card';
       card.setAttribute('aria-label', `${item.dayName} ${item.shortDate}: ${story.title}`);
       card.innerHTML = `
-        <div class="archive-pic" aria-hidden="true">${pictureEmojis}</div>
-        <div class="archive-info">
-          <div class="archive-date">📅 ${item.dayName}, ${item.shortDate}</div>
+        <div class="archive-cover-wrap" aria-hidden="true">
+          ${coverVisual}
+          <span class="archive-date-badge">📅 ${item.dayName} • ${item.shortDate}</span>
+        </div>
+        <div class="archive-body">
           <div class="archive-title">${story.title}</div>
           <div class="archive-sub">${story.subtitle || ''}</div>
+          <div class="archive-footer">
+            <span class="archive-play-pill">${ui.storyPlayBtn}</span>
+          </div>
         </div>
-        <span class="archive-play-pill">${ui.storyPlayBtn}</span>
       `;
       card.addEventListener('click', () => {
         state.storySelectedDateLabel = `📚 ${item.dayName} (${item.shortDate})`;
