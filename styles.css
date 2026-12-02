@@ -1080,11 +1080,13 @@ body.high-contrast .story-subnav-btn.active {
   user-select: none;
   opacity: 0.78;
   background:
-    repeating-linear-gradient(-45deg,
+    repeating-linear-gradient(
+      -45deg,
       rgba(15, 23, 42, 0.36) 0px,
       rgba(15, 23, 42, 0.36) 9px,
       rgba(148, 163, 184, 0.12) 9px,
-      rgba(148, 163, 184, 0.12) 18px),
+      rgba(148, 163, 184, 0.12) 18px
+    ),
     linear-gradient(155deg, #2b3758 0%, #202a45 100%);
   border: 2.5px dashed rgba(255, 255, 255, 0.34);
   box-shadow: none;
@@ -1102,11 +1104,13 @@ body.high-contrast .story-subnav-btn.active {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(-45deg,
-      rgba(15, 23, 42, 0.44) 0px,
-      rgba(15, 23, 42, 0.44) 7px,
-      rgba(255, 255, 255, 0.14) 7px,
-      rgba(255, 255, 255, 0.14) 14px);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(15, 23, 42, 0.44) 0px,
+    rgba(15, 23, 42, 0.44) 7px,
+    rgba(255, 255, 255, 0.14) 7px,
+    rgba(255, 255, 255, 0.14) 14px
+  );
 }
 
 .cal-day-top {
