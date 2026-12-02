@@ -512,7 +512,7 @@
       "struny",
       "brnk"
     ],
-    "audioFile": "",
+    "audioFile": "u_xg7ssi08yr-acoustic-guitar-363627.mp3",
     "audioUrls": [],
     "synthType": "guitar",
     "fact": "To hrala gitara! Gitara je z dreva, má napnuté struny a keď na ne brnkáme, hrá jemné akordy k pesničkám.",
@@ -740,7 +740,7 @@
       "rev",
       "kral zvierat"
     ],
-    "audioFile": "",
+    "audioFile": "soundzee-lion-snarl-growl-354324.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/lion_roar.ogg"
     ],
@@ -762,7 +762,7 @@
       "chobot",
       "kly"
     ],
-    "audioFile": "",
+    "audioFile": "dragon-studio-elephant-trumpeting-494313.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/elephant_trumpeting.ogg"
     ],
@@ -785,9 +785,9 @@
       "káčer",
       "kaciatko",
       "kac",
-      "kvak"
+      "káč"
     ],
-    "audioFile": "",
+    "audioFile": "magiaz-duck-405695.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/duck_quack.ogg"
     ],
@@ -810,7 +810,7 @@
       "kvik",
       "rypacik"
     ],
-    "audioFile": "",
+    "audioFile": "jimbrunt-chatty-pigs-224472.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/pig_oink.ogg"
     ],
@@ -834,7 +834,7 @@
       "mee",
       "meee"
     ],
-    "audioFile": "",
+    "audioFile": "freesound_community-happy-goat-6463.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/goat_bleat.ogg"
     ],
@@ -856,7 +856,7 @@
       "auuu",
       "vyje"
     ],
-    "audioFile": "",
+    "audioFile": "universfield-wolf-howl-140235.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/wolf_howl.ogg"
     ],
@@ -879,7 +879,7 @@
       "vtacik",
       "vtáčik"
     ],
-    "audioFile": "",
+    "audioFile": "freesound_community-cuckoo-9-94258.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/cuckoo_clock_cuckoo.ogg"
     ],
@@ -902,7 +902,7 @@
       "brum",
       "brumbum"
     ],
-    "audioFile": "",
+    "audioFile": "universfield-bear-growl-191995.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/bear_growl.ogg"
     ],
@@ -925,7 +925,7 @@
       "banán",
       "dzungla"
     ],
-    "audioFile": "",
+    "audioFile": "freesound_community-monkey-scream-6407.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/monkey_chatter.ogg"
     ],
@@ -947,7 +947,7 @@
       "ryba",
       "skace"
     ],
-    "audioFile": "",
+    "audioFile": "freesound_community-dolphin-noise-6968.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/animals/dolphin_chirp.ogg"
     ],
@@ -970,7 +970,7 @@
       "majak",
       "158"
     ],
-    "audioFile": "",
+    "audioFile": "dragon-studio-police-siren-397963.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/emergency/police_siren.ogg"
     ],
@@ -991,7 +991,7 @@
       "vroom",
       "prilba"
     ],
-    "audioFile": "",
+    "audioFile": "vadim_makes_sound-motorcycle-rev-hype-alert-641368.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/transportation/motorcycle_rev.ogg"
     ],
@@ -1013,7 +1013,7 @@
       "zvoncek na bicykli",
       "cing"
     ],
-    "audioFile": "",
+    "audioFile": "freesound_community-bicycle-ring-bell-70138.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/alarms/bicycle_bell.ogg"
     ],
@@ -1034,7 +1034,7 @@
       "helikoptéra",
       "vrtula"
     ],
-    "audioFile": "",
+    "audioFile": "soundreality-helicopter-129052.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/transportation/helicopter_hover.ogg"
     ],
@@ -1058,7 +1058,7 @@
       "fuci",
       "fučí"
     ],
-    "audioFile": "",
+    "audioFile": "dragon-studio-winter-wind-402331.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/weather/wind_howling.ogg"
     ],
@@ -1082,7 +1082,7 @@
       "zblnk",
       "žblnk"
     ],
-    "audioFile": "",
+    "audioFile": "freesound_community-babbling_brook_01-70691.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/water/stream_babbling.ogg"
     ],
@@ -1105,7 +1105,7 @@
       "cas",
       "čas"
     ],
-    "audioFile": "",
+    "audioFile": "patolenin-electronic-cuckoo-clock-sound-562195.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/alarms/grandfather_clock_chime.ogg"
     ],
@@ -1128,7 +1128,7 @@
       "navsteva",
       "návšteva"
     ],
-    "audioFile": "",
+    "audioFile": "tanweraman-door-knock-505136.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/doors/wood_knock.ogg"
     ],
@@ -1150,7 +1150,7 @@
       "bravo",
       "pochvala"
     ],
-    "audioFile": "",
+    "audioFile": "pwlpl-applause-sound-effect-521104.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/crowds/applause.ogg"
     ],
@@ -1172,7 +1172,7 @@
       "upratovanie",
       "koberec"
     ],
-    "audioFile": "",
+    "audioFile": "freesound_community-vacuum-cleaner-76618.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/household/vacuum_cleaner.ogg"
     ],
