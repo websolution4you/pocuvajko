@@ -395,6 +395,146 @@
       fact: 'That was cheerful laughter! When we are in a great mood, play with friends, or hear a funny joke, we laugh ha-ha-ha.',
       hint: 'You hear this happy sound when we feel joyful or hear something really funny.'
     },
+    lev: {
+      name: 'Lion',
+      onomatopoeia: 'Roar-grrr!',
+      synonyms: ['lion', 'roar', 'king', 'mane'],
+      fact: 'That was a lion, the king of animals! A lion has a big golden mane and a loud roar.',
+      hint: 'It is the king of animals with a big golden mane that roars loudly.'
+    },
+    slon: {
+      name: 'Elephant',
+      onomatopoeia: 'Pawoo-toot!',
+      synonyms: ['elephant', 'trunk', 'tusks'],
+      fact: 'That was a big elephant! An elephant uses its long trunk to drink water and trumpet loudly.',
+      hint: 'It is the largest land animal with a long trunk and big ears.'
+    },
+    kacka: {
+      name: 'Duck',
+      onomatopoeia: 'Quack-quack!',
+      synonyms: ['duck', 'duckling', 'quack', 'pond'],
+      fact: 'That was a little duck! Ducks love swimming in ponds and calling their ducklings quack-quack.',
+      hint: 'It swims on the pond, has an orange bill, and says quack-quack.'
+    },
+    prasiatko: {
+      name: 'Piggy',
+      onomatopoeia: 'Oink-oink!',
+      synonyms: ['pig', 'piggy', 'piglet', 'oink', 'snout'],
+      fact: 'That was a pink piggy! A piggy has a curly tail and a round snout and says oink-oink.',
+      hint: 'It is pink, has a curly tail and round snout, and says oink-oink.'
+    },
+    koza: {
+      name: 'Goat',
+      onomatopoeia: 'Maaa-baaa!',
+      synonyms: ['goat', 'kid', 'bleat', 'horns'],
+      fact: 'That was a goat! Goats love climbing hills and give us healthy milk.',
+      hint: 'It has small horns and a beard, loves jumping, and bleats.'
+    },
+    vlk: {
+      name: 'Wolf',
+      onomatopoeia: 'Awoooo!',
+      synonyms: ['wolf', 'howl', 'forest', 'moon'],
+      fact: 'That was a forest wolf! Wolves live in packs and howl at night to talk to each other.',
+      hint: 'It looks like a big wild dog in the forest and howls at the moon.'
+    },
+    kukulienka: {
+      name: 'Cuckoo',
+      onomatopoeia: 'Cuckoo-cuckoo!',
+      synonyms: ['cuckoo', 'bird', 'spring'],
+      fact: 'That was a cuckoo bird! In spring, its cheerful cuckoo call tells us warm days have arrived.',
+      hint: 'It is a forest bird that sings cuckoo-cuckoo in spring.'
+    },
+    macko: {
+      name: 'Bear',
+      onomatopoeia: 'Grrr-brum!',
+      synonyms: ['bear', 'teddy', 'honey', 'forest'],
+      fact: 'That was a brown bear! Bears love sweet honey and berries and sleep through the winter.',
+      hint: 'It is big and furry, loves honey and berries, and sleeps all winter.'
+    },
+    opica: {
+      name: 'Monkey',
+      onomatopoeia: 'Ooh-ooh-aah-aah!',
+      synonyms: ['monkey', 'ape', 'banana', 'jungle'],
+      fact: 'That was a playful monkey! Monkeys swing from tree to tree and love eating bananas.',
+      hint: 'It swings in jungle trees, has a long tail, and loves yellow bananas.'
+    },
+    delfin: {
+      name: 'Dolphin',
+      onomatopoeia: 'Click-chirp, splash!',
+      synonyms: ['dolphin', 'sea', 'ocean', 'jump'],
+      fact: 'That was a friendly dolphin! Dolphins live in the sea, leap over waves, and whistle to each other.',
+      hint: 'It lives in the sea, jumps high over waves, and whistles cheerfully.'
+    },
+    policia: {
+      name: 'Police Car',
+      onomatopoeia: 'Nee-naw, nee-naw!',
+      synonyms: ['police', 'cop', 'siren', 'car'],
+      fact: 'That was a police car! Police officers keep our streets and neighborhoods safe.',
+      hint: 'It has flashing blue and red lights and keeps people safe in the city.'
+    },
+    motorka: {
+      name: 'Motorcycle',
+      onomatopoeia: 'Vroom-vroom!',
+      synonyms: ['motorcycle', 'motorbike', 'bike', 'vroom', 'helmet'],
+      fact: 'That was a fast motorcycle! Riders always wear a strong helmet for safety.',
+      hint: 'It has two wheels, a fast engine, and the rider wears a helmet.'
+    },
+    bicykel: {
+      name: 'Bicycle',
+      onomatopoeia: 'Ring-ring!',
+      synonyms: ['bicycle', 'bike', 'bell', 'ring', 'pedal'],
+      fact: 'That was a bicycle bell! Cyclists ring their bell to let people know they are passing by.',
+      hint: 'It has two wheels, pedals, and a little metal bell on the handlebars.'
+    },
+    helikoptera: {
+      name: 'Helicopter',
+      onomatopoeia: 'Whop-whop-whop!',
+      synonyms: ['helicopter', 'chopper', 'rotor', 'fly'],
+      fact: 'That was a helicopter! Its spinning blades let it lift straight up into the sky.',
+      hint: 'It flies in the sky with big spinning blades on top.'
+    },
+    vietor: {
+      name: 'Wind',
+      onomatopoeia: 'Whoooosh!',
+      synonyms: ['wind', 'breeze', 'blow', 'kite', 'weather'],
+      fact: 'That was the blowing wind! Wind moves tree leaves, pushes clouds, and lifts kites in autumn.',
+      hint: 'We cannot see it, but we feel it on our cheeks and it lifts kites.'
+    },
+    potok: {
+      name: 'Stream',
+      onomatopoeia: 'Babble-splash!',
+      synonyms: ['stream', 'brook', 'creek', 'river', 'water'],
+      fact: 'That was a clear forest stream! Water dances over smooth pebbles where animals come to drink.',
+      hint: 'It flows over pebbles in the forest and animals drink from it.'
+    },
+    hodiny: {
+      name: 'Cuckoo Clock',
+      onomatopoeia: 'Tick-tock, cuckoo!',
+      synonyms: ['clock', 'cuckoo clock', 'tick', 'tock', 'chime'],
+      fact: 'That was a cuckoo clock on the wall! Every hour a tiny wooden bird pops out.',
+      hint: 'It hangs on the wall, goes tick-tock, and a little bird pops out every hour.'
+    },
+    dvere: {
+      name: 'Door Knock',
+      onomatopoeia: 'Knock-knock!',
+      synonyms: ['door', 'knock', 'knocking', 'tap'],
+      fact: 'Someone knocked on the door: knock-knock! We always knock politely before entering a room.',
+      hint: 'You hear knock-knock when someone politely asks to come inside.'
+    },
+    potlesk: {
+      name: 'Applause',
+      onomatopoeia: 'Clap-clap-clap!',
+      synonyms: ['applause', 'clap', 'clapping', 'bravo'],
+      fact: 'That was big applause! We clap our hands when we enjoy a song or want to praise someone.',
+      hint: 'We do this with our hands to praise someone for a great song or show.'
+    },
+    vysavac: {
+      name: 'Vacuum Cleaner',
+      onomatopoeia: 'Vrrrr-shhh!',
+      synonyms: ['vacuum', 'cleaner', 'clean', 'carpet'],
+      fact: 'That was a vacuum cleaner! It helps us clean crumbs and dust from the carpet at home.',
+      hint: 'It hums loudly at home while cleaning dust from the carpet.'
+    },
     klavir: {
       name: 'Piano',
       onomatopoeia: 'Plink-plank!',

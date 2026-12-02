@@ -724,6 +724,461 @@
     "synthType": "",
     "fact": "To bol veselý smiech! Keď máme dobrú náladu, hráme sa s kamarátmi alebo počujeme niečo vtipné, smejeme sa ha-ha-ha a hneď je okolo nás veselšie.",
     "hint": "Ozýva sa vtedy, keď sa veľmi tešíme, máme radosť alebo počujeme niečo veselé a vtipné."
+  },
+  {
+    "id": "lev",
+    "theme": "animals",
+    "name": "Lev",
+    "emoji": "🦁",
+    "onomatopoeia": "Rrr-grrr!",
+    "synonyms": [
+      "lev",
+      "levik",
+      "levík",
+      "levica",
+      "levica",
+      "rev",
+      "kral zvierat"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/lion_roar.ogg"
+    ],
+    "synthType": "dog",
+    "fact": "To bol kráľ zvierat — lev! Lev má veľkú zlatú hrivu okolo hlavy a jeho silný rev je počuť ďaleko po celej savane.",
+    "hint": "Je to kráľ zvierat s veľkou zlatou hrivou, ktorý hlasno reve."
+  },
+  {
+    "id": "slon",
+    "theme": "animals",
+    "name": "Slon",
+    "emoji": "🐘",
+    "onomatopoeia": "Túúú-fúú!",
+    "synonyms": [
+      "slon",
+      "slonik",
+      "sloník",
+      "slonica",
+      "chobot",
+      "kly"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/elephant_trumpeting.ogg"
+    ],
+    "synthType": "trumpet",
+    "fact": "To bol veľký slon! Sloník má dlhý šikovný chobot, ktorým si podáva jedlo, pije vodu a vie cezeň veselo zatrúbiť.",
+    "hint": "Je to najväčšie suchozemské zvieratko s dlhým chobotom a veľkými ušami."
+  },
+  {
+    "id": "kacka",
+    "theme": "animals",
+    "name": "Kačička",
+    "emoji": "🦆",
+    "onomatopoeia": "Kač-kač!",
+    "synonyms": [
+      "kacka",
+      "kačka",
+      "kacicka",
+      "kačička",
+      "kacer",
+      "káčer",
+      "kaciatko",
+      "kac",
+      "kvak"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/duck_quack.ogg"
+    ],
+    "synthType": "frog",
+    "fact": "To bola kačička! Kačička rada pláva na rybníku, má plochý oranžový zobáčik a volá na svoje malé káčatká kač-kač.",
+    "hint": "Pláva na rybníku, má oranžový zobáčik a robí kač-kač."
+  },
+  {
+    "id": "prasiatko",
+    "theme": "animals",
+    "name": "Prasiatko",
+    "emoji": "🐷",
+    "onomatopoeia": "Kro-kro, kvík!",
+    "synonyms": [
+      "prasiatko",
+      "prasa",
+      "svinka",
+      "kroch",
+      "krokro",
+      "kvik",
+      "rypacik"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/pig_oink.ogg"
+    ],
+    "synthType": "frog",
+    "fact": "To bolo ružové prasiatko! Prasiatko má zatočený chvostík ako vývrtku, guľatý rypáčik a rado sa váľa v chládku.",
+    "hint": "Je ružové, má guľatý rypáčik, zatočený chvostík a krochká kro-kro."
+  },
+  {
+    "id": "koza",
+    "theme": "animals",
+    "name": "Kozička",
+    "emoji": "🐐",
+    "onomatopoeia": "Mééé!",
+    "synonyms": [
+      "koza",
+      "kozicka",
+      "kozička",
+      "kozliatko",
+      "cap",
+      "capko",
+      "mee",
+      "meee"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/goat_bleat.ogg"
+    ],
+    "synthType": "sheep",
+    "fact": "To bola kozička! Kozička má malé rožky, krátku briadku, rada skáče po kopcoch a dáva nám zdravé kozie mliečko.",
+    "hint": "Má malé rožky a briadku, rada skáče a mečí mééé."
+  },
+  {
+    "id": "vlk",
+    "theme": "animals",
+    "name": "Vĺčik",
+    "emoji": "🐺",
+    "onomatopoeia": "Aúúú!",
+    "synonyms": [
+      "vlk",
+      "vlcik",
+      "vĺčik",
+      "auu",
+      "auuu",
+      "vyje"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/wolf_howl.ogg"
+    ],
+    "synthType": "owl",
+    "fact": "To bol lesný vĺčik! Vĺčik žije vo svorke so svojou rodinou a večer zavýjaním aúúú dáva ostatným vlkom vedieť, kde je.",
+    "hint": "Podobá sa na veľkého psíka z lesa a v noci na mesiac zavýja aúúú."
+  },
+  {
+    "id": "kukulienka",
+    "theme": "animals",
+    "name": "Kukučka",
+    "emoji": "🐦",
+    "onomatopoeia": "Ku-kú, ku-kú!",
+    "synonyms": [
+      "kukulienka",
+      "kukucka",
+      "kukučka",
+      "kuku",
+      "kukú",
+      "vtacik",
+      "vtáčik"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/cuckoo_clock_cuckoo.ogg"
+    ],
+    "synthType": "flute",
+    "fact": "To bola jarná kukučka! Keď na jar v lese zakuká ku-kú, všetci vedia, že zima je preč a prichádza teplé slniečko.",
+    "hint": "Je to lesný vtáčik, ktorý na jar veselo volá ku-kú, ku-kú."
+  },
+  {
+    "id": "macko",
+    "theme": "animals",
+    "name": "Medveď",
+    "emoji": "🐻",
+    "onomatopoeia": "Brum-brum!",
+    "synonyms": [
+      "medved",
+      "medveď",
+      "macko",
+      "medvedik",
+      "medvedík",
+      "brum",
+      "brumbum"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/bear_growl.ogg"
+    ],
+    "synthType": "dog",
+    "fact": "To bol veľký hnedý medveď! Macko má rád sladký medík, lesné maliny a celú zimu prespí v teplom brlôžku.",
+    "hint": "Je veľký a chlpatý, miluje medík a maliny a v zime spí v brlohu."
+  },
+  {
+    "id": "opica",
+    "theme": "animals",
+    "name": "Opička",
+    "emoji": "🐒",
+    "onomatopoeia": "Ú-ú-á-á!",
+    "synonyms": [
+      "opica",
+      "opicka",
+      "opička",
+      "makak",
+      "banan",
+      "banán",
+      "dzungla"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/monkey_chatter.ogg"
+    ],
+    "synthType": "bird",
+    "fact": "To bola veselá opička! Opička sa šikovne húpe z konára na konár pomocou rúk aj dlhého chvostíka a veľmi rada papá banány.",
+    "hint": "Šplhá sa po stromoch v džungli, má dlhý chvostík a miluje žlté banány."
+  },
+  {
+    "id": "delfin",
+    "theme": "animals",
+    "name": "Delfín",
+    "emoji": "🐬",
+    "onomatopoeia": "Pí-pí, čľup!",
+    "synonyms": [
+      "delfin",
+      "delfín",
+      "delfinik",
+      "more",
+      "ryba",
+      "skace"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/animals/dolphin_chirp.ogg"
+    ],
+    "synthType": "flute",
+    "fact": "To bol šikovný delfín! Delfíny žijú v mori, vysoko skáču nad vlny a rozprávajú sa spolu veselým pískaním.",
+    "hint": "Žije v mori, vysoko skáče nad vlny a priateľsky píska."
+  },
+  {
+    "id": "policia",
+    "theme": "around",
+    "name": "Polícia",
+    "emoji": "🚓",
+    "onomatopoeia": "Hú-há, hú-há!",
+    "synonyms": [
+      "policia",
+      "polícia",
+      "policajt",
+      "policajti",
+      "policajne auto",
+      "majak",
+      "158"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/emergency/police_siren.ogg"
+    ],
+    "synthType": "siren",
+    "fact": "To bolo policajné auto! Pani policajtka a pán policajt strážia poriadok na cestách aj v meste a pomáhajú ľuďom v núdzi.",
+    "hint": "Je to auto s modro-červeným majáčikom, ktoré stráži poriadok a bezpečnosť v meste."
+  },
+  {
+    "id": "motorka",
+    "theme": "around",
+    "name": "Motorka",
+    "emoji": "🏍️",
+    "onomatopoeia": "Vrrr-brm!",
+    "synonyms": [
+      "motorka",
+      "motocykel",
+      "brm",
+      "vroom",
+      "prilba"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/transportation/motorcycle_rev.ogg"
+    ],
+    "synthType": "car",
+    "fact": "To bola rýchla motorka! Motorka má dve kolesá a každý motorkár si musí pre bezpečnosť nasadiť pevnú prilbu na hlavu.",
+    "hint": "Má dve kolesá, rýchly motor a šofér na nej nosí na hlave prilbu."
+  },
+  {
+    "id": "bicykel",
+    "theme": "around",
+    "name": "Bicykel",
+    "emoji": "🚲",
+    "onomatopoeia": "Cing-cing!",
+    "synonyms": [
+      "bicykel",
+      "bicyklik",
+      "bicyklík",
+      "koleso",
+      "zvoncek na bicykli",
+      "cing"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/alarms/bicycle_bell.ogg"
+    ],
+    "synthType": "doorbell",
+    "fact": "To bol zvonček na bicykli! Keď sa bicyklujeme po chodníku alebo cyklotrase, cinknutím dáme ostatným vedieť, že prichádzame.",
+    "hint": "Má dve kolesá, pedále a na riadidlách malý kovový zvonček."
+  },
+  {
+    "id": "helikoptera",
+    "theme": "around",
+    "name": "Vrtuľník",
+    "emoji": "🚁",
+    "onomatopoeia": "Ťap-ťap-ťap!",
+    "synonyms": [
+      "vrtulnik",
+      "vrtuľník",
+      "helikoptera",
+      "helikoptéra",
+      "vrtula"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/transportation/helicopter_hover.ogg"
+    ],
+    "synthType": "airplane",
+    "fact": "To bol vrtuľník! Vrtuľník má nad kabínou veľkú točiacu sa vrtuľu, vďaka ktorej dokáže vzlietnuť priamo hore aj z malej lúky.",
+    "hint": "Lieta na oblohe a nad kabínou sa mu rýchlo točí veľká vrtuľa."
+  },
+  {
+    "id": "vietor",
+    "theme": "around",
+    "name": "Vietor",
+    "emoji": "🌬️",
+    "onomatopoeia": "Fúúú-ššš!",
+    "synonyms": [
+      "vietor",
+      "vietrik",
+      "vetrik",
+      "vetrík",
+      "fuka",
+      "fúka",
+      "fuci",
+      "fučí"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/weather/wind_howling.ogg"
+    ],
+    "synthType": "rain",
+    "fact": "To zafúkal silný vietor! Vietor hýbe listami na stromoch, ženie obláčiky po oblohe a na jeseň nám pomáha púšťať šarkana.",
+    "hint": "Nevidíme ho, ale cítime ho na líčkach, hýbe stromami a na jeseň dvíha šarkana."
+  },
+  {
+    "id": "potok",
+    "theme": "around",
+    "name": "Potôčik",
+    "emoji": "🏞️",
+    "onomatopoeia": "Žblnk-žblnk!",
+    "synonyms": [
+      "potok",
+      "potocik",
+      "potôčik",
+      "rieka",
+      "riecka",
+      "voda",
+      "zblnk",
+      "žblnk"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/water/stream_babbling.ogg"
+    ],
+    "synthType": "rain",
+    "fact": "To žblnkal čistý lesný potôčik! Voda v potôčiku skáče cez hladké kamienky a zvieratká sa doň chodia napiť.",
+    "hint": "Tečie lesom cez kamienky, príjemne žblnká a chodia sa k nemu napiť zvieratká."
+  },
+  {
+    "id": "hodiny",
+    "theme": "around",
+    "name": "Kukučkové hodiny",
+    "emoji": "🕰️",
+    "onomatopoeia": "Tik-tak, ku-kú!",
+    "synonyms": [
+      "hodiny",
+      "kukuckove",
+      "kukučkové",
+      "tik tak",
+      "tiktak",
+      "cas",
+      "čas"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/alarms/grandfather_clock_chime.ogg"
+    ],
+    "synthType": "clock",
+    "fact": "To boli kukučkové hodiny na stene! Celý deň tichučko tikajú tik-tak a každú celú hodinu z nich vykukne drevená kukučka.",
+    "hint": "Visia na stene, robia tik-tak a každú hodinu z nich vykukne malý vtáčik."
+  },
+  {
+    "id": "dvere",
+    "theme": "around",
+    "name": "Klopanie na dvere",
+    "emoji": "🚪",
+    "onomatopoeia": "Ťuk-ťuk, klop-klop!",
+    "synonyms": [
+      "dvere",
+      "klopanie",
+      "klop",
+      "tuk",
+      "ťuk",
+      "navsteva",
+      "návšteva"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/doors/wood_knock.ogg"
+    ],
+    "synthType": "drum",
+    "fact": "Niekto zaklopal na dvere: ťuk-ťuk! Keď chceme vstúpiť do izbičky alebo do triedy, vždy najprv slušne zaklopeme.",
+    "hint": "Ozve sa ťuk-ťuk, keď niekto slušne prosí o otvorenie pred vstupom do izby."
+  },
+  {
+    "id": "potlesk",
+    "theme": "around",
+    "name": "Potlesk",
+    "emoji": "👏",
+    "onomatopoeia": "Tlesk-tlesk!",
+    "synonyms": [
+      "potlesk",
+      "tlieskat",
+      "tlieskanie",
+      "tlesk",
+      "bravo",
+      "pochvala"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/crowds/applause.ogg"
+    ],
+    "synthType": "drum",
+    "fact": "To bol veľký potlesk! Tlieskame rukami vtedy, keď sa nám niečo veľmi páči, napríklad divadielko, pesnička alebo keď niekoho pochválime.",
+    "hint": "Robíme to dlaňami, keď chceme niekoho pochváliť za krásnu pesničku alebo výkon."
+  },
+  {
+    "id": "vysavac",
+    "theme": "around",
+    "name": "Vysávač",
+    "emoji": "🧹",
+    "onomatopoeia": "Vrrrr-ššš!",
+    "synonyms": [
+      "vysavac",
+      "vysávač",
+      "vysavat",
+      "vysávať",
+      "upratovanie",
+      "koberec"
+    ],
+    "audioFile": "",
+    "audioUrls": [
+      "https://actions.google.com/sounds/v1/household/vacuum_cleaner.ogg"
+    ],
+    "synthType": "airplane",
+    "fact": "To hučal vysávač! Vysávač nám doma pomáha povysávať omrvinky a prach z koberca, aby sme mali v izbičke čisto.",
+    "hint": "Pomáha nám doma upratovať koberec tým, že hlasno hučí a vysáva prach."
   }
 ];
 })();
