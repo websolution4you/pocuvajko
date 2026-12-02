@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190">
+  <defs>
+    <linearGradient id="skySea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a7bd5"/>
+      <stop offset="65%" stop-color="#76c4ff"/>
+      <stop offset="100%" stop-color="#ffe29f"/>
+    </linearGradient>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#009ffd"/>
+      <stop offset="100%" stop-color="#023e8a"/>
+    </linearGradient>
+    <linearGradient id="beamG" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#fff59d" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#fff59d" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="190" fill="url(#skySea)"/>
+
+  <!-- Svetelný lúč z majáka -->
+  <polygon points="256,42 70,12 70,76" fill="url(#beamG)"/>
+
+  <!-- Ostrovček a červeno-biely maják vpravo -->
+  <path d="M212 132 Q256 106 312 132 Z" fill="#558b2f"/>
+  <g transform="translate(242, 24)">
+    <polygon points="8,92 13,22 27,22 32,92" fill="#ffffff" stroke="#b0bec5" stroke-width="1.5"/>
+    <polygon points="9.5,72 10.8,54 29.2,54 30.5,72" fill="#e53935"/>
+    <polygon points="11.8,38 13,22 27,22 28.2,38" fill="#e53935"/>
+    <rect x="10" y="18" width="20" height="5" rx="2" fill="#37474f"/>
+    <rect x="13" y="8" width="14" height="10" fill="#fff59d" stroke="#37474f" stroke-width="1.5"/>
+    <polygon points="10,8 20,0 30,8" fill="#d32f2f"/>
+  </g>
+
+  <!-- More -->
+  <rect x="0" y="126" width="320" height="64" fill="url(#seaG)"/>
+
+  <!-- Veselá loďka s komínom vľavo/strede -->
+  <g transform="translate(56, 74)">
+    <!-- Obláčiky pary -->
+    <circle cx="48" cy="-4" r="5" fill="#ffffff" opacity="0.8"/>
+    <circle cx="38" cy="-10" r="6.5" fill="#ffffff" opacity="0.65"/>
+    <!-- Komín -->
+    <rect x="44" y="6" width="14" height="20" rx="2" fill="#ff7043" stroke="#bf360c" stroke-width="1.5"/>
+    <rect x="44" y="9" width="14" height="5" fill="#263238"/>
+    <!-- Kabína -->
+    <rect x="26" y="24" width="52" height="22" rx="4" fill="#ffffff" stroke="#90a4ae" stroke-width="1.8"/>
+    <circle cx="40" cy="35" r="4.5" fill="#4fc3f7" stroke="#0288d1" stroke-width="1.5"/>
+    <circle cx="54" cy="35" r="4.5" fill="#4fc3f7" stroke="#0288d1" stroke-width="1.5"/>
+    <circle cx="68" cy="35" r="4.5" fill="#4fc3f7" stroke="#0288d1" stroke-width="1.5"/>
+    <!-- Trup lode -->
+    <path d="M8 44 L104 44 L90 68 L20 68 Z" fill="#e53935" stroke="#8e0000" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="14" y1="52" x2="98" y2="52" stroke="#ffd54f" stroke-width="3.5"/>
+    <circle cx="84" cy="59" r="5" fill="#ffffff" stroke="#d32f2f" stroke-width="2.5"/>
+  </g>
+
+  <!-- Morské vlnky v popredí -->
+  <path d="M0 146 Q20 138 40 146 T80 146 T120 146 T160 146 T200 146 T240 146 T280 146 T320 146" fill="none" stroke="#80d8ff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 168 Q36 160 56 168 T96 168 T136 168 T176 168 T216 168 T256 168 T296 168" fill="none" stroke="#4fc3f7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

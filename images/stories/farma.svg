@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190">
+  <defs>
+    <linearGradient id="skyF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64b5f6"/>
+      <stop offset="100%" stop-color="#fff8e1"/>
+    </linearGradient>
+    <linearGradient id="meadowF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8bc34a"/>
+      <stop offset="100%" stop-color="#558b2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="190" fill="url(#skyF)"/>
+  <circle cx="52" cy="34" r="19" fill="#ffd54f"/>
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="145" cy="28" rx="22" ry="10"/>
+    <ellipse cx="162" cy="26" rx="15" ry="11"/>
+  </g>
+
+  <!-- Stodola / kurín vľavo -->
+  <g transform="translate(18, 54)">
+    <rect x="8" y="28" width="64" height="52" rx="3" fill="#d32f2f" stroke="#8e0000" stroke-width="1.8"/>
+    <polygon points="2,30 40,4 78,30" fill="#b71c1c" stroke="#7f0000" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="26" y="48" width="28" height="32" rx="3" fill="#5d4037" stroke="#ffffff" stroke-width="2"/>
+    <line x1="26" y1="48" x2="54" y2="80" stroke="#ffffff" stroke-width="1.6"/>
+    <line x1="54" y1="48" x2="26" y2="80" stroke="#ffffff" stroke-width="1.6"/>
+  </g>
+
+  <!-- Drevený plot -->
+  <g fill="#ffe0b2" stroke="#a1887f" stroke-width="1.3">
+    <rect x="96" y="102" width="210" height="6" rx="2"/>
+    <rect x="96" y="116" width="210" height="6" rx="2"/>
+    <rect x="108" y="92" width="8" height="40" rx="2"/>
+    <rect x="148" y="92" width="8" height="40" rx="2"/>
+    <rect x="188" y="92" width="8" height="40" rx="2"/>
+    <rect x="228" y="92" width="8" height="40" rx="2"/>
+    <rect x="268" y="92" width="8" height="40" rx="2"/>
+  </g>
+
+  <!-- Hnedý koník nakúkajúci spoza plota vpravo -->
+  <g transform="translate(232, 46)">
+    <path d="M18 56 L22 24 Q24 12 36 14 L46 26 Q50 32 42 38 L34 36 L34 56 Z" fill="#8d5524" stroke="#4e2c0e" stroke-width="1.8" stroke-linejoin="round"/>
+    <polygon points="24,18 22,6 29,14" fill="#8d5524" stroke="#4e2c0e" stroke-width="1.4"/>
+    <polygon points="31,16 33,5 37,15" fill="#8d5524" stroke="#4e2c0e" stroke-width="1.4"/>
+    <path d="M21 20 Q12 30 14 48" fill="none" stroke="#3e2009" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="34" cy="23" r="2.3" fill="#1b1b1b"/>
+    <circle cx="34.8" cy="22.3" r="0.8" fill="#ffffff"/>
+    <ellipse cx="43" cy="32" rx="4.5" ry="3.5" fill="#c68642"/>
+  </g>
+
+  <!-- Zelený dvor -->
+  <path d="M0 124 Q160 112 320 126 L320 190 L0 190 Z" fill="url(#meadowF)"/>
+
+  <!-- Biela sliepočka v strede -->
+  <g transform="translate(106, 98)">
+    <ellipse cx="32" cy="64" rx="24" ry="6" fill="#33691e" opacity="0.3"/>
+    <line x1="26" y1="50" x2="24" y2="62" stroke="#ff9800" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="36" y1="50" x2="38" y2="62" stroke="#ff9800" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Chvostík -->
+    <path d="M12 34 Q0 22 6 16 Q14 18 18 28" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.8"/>
+    <!-- Telíčko -->
+    <ellipse cx="32" cy="38" rx="22" ry="17" fill="#ffffff" stroke="#cfd8dc" stroke-width="2"/>
+    <ellipse cx="30" cy="39" rx="11" ry="8" fill="#eceff1"/>
+    <!-- Hlavička a červený hrebienok -->
+    <circle cx="46" cy="22" r="12" fill="#ffffff" stroke="#cfd8dc" stroke-width="1.8"/>
+    <path d="M40 12 C40 5, 46 5, 47 10 C49 4, 55 6, 53 12" fill="#e53935"/>
+    <polygon points="57,21 66,24 57,27" fill="#ffb300" stroke="#ef6c00" stroke-width="1"/>
+    <ellipse cx="55" cy="30" rx="2.8" ry="3.8" fill="#e53935"/>
+    <circle cx="49" cy="20" r="2.2" fill="#212121"/>
+    <circle cx="49.7" cy="19.3" r="0.8" fill="#ffffff"/>
+  </g>
+
+  <!-- Zlatisté hniezdo zo slamy s bielym vajíčkom -->
+  <g transform="translate(186, 134)">
+    <ellipse cx="26" cy="24" rx="24" ry="9" fill="#fbc02d" stroke="#f57f17" stroke-width="1.8"/>
+    <ellipse cx="26" cy="15" rx="9" ry="12" fill="#fffdf7" stroke="#d7ccc8" stroke-width="1.6"/>
+    <ellipse cx="23" cy="11" rx="2.5" ry="4" fill="#ffffff"/>
+  </g>
+</svg>

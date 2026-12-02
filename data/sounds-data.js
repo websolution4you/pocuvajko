@@ -181,12 +181,13 @@
     "onomatopoeia": "Kikirikí!",
     "synonyms": [
       "kohut",
-      "kohút",
       "kohutik",
-      "kohútik",
-      "kohuticek",
       "kikiriki",
-      "kikirikí"
+      "sliepka",
+      "kurca",
+      "kuriatko",
+      "pipi",
+      "kotkodak"
     ],
     "audioFile": "dragon-studio-rooster-crowing-364473.mp3",
     "audioUrls": [],
@@ -363,7 +364,7 @@
       "vrtulnik",
       "obloha"
     ],
-    "audioFile": "",
+    "audioFile": "tanweraman-big-plane-sound-effect-247601.mp3",
     "audioUrls": [
       "https://actions.google.com/sounds/v1/transportation/airplane_in_flight.ogg"
     ],
@@ -433,7 +434,7 @@
       "cink",
       "zvoni"
     ],
-    "audioFile": "",
+    "audioFile": "freesound_community-door-bell-sound-99933.mp3",
     "audioUrls": [],
     "synthType": "doorbell",
     "fact": "To bol zvonček pri dverách! Keď príde návšteva alebo poštár, stlačí zvonček a ozve sa príjemné ding-dong.",
@@ -605,22 +606,10 @@
     "onomatopoeia": "kvok-kvok",
     "synonyms": [
       "sliepka",
-      "sliepocka",
       "sliepočka",
-      "slepicka",
-      "slepička",
-      "sliepky",
       "kura",
-      "kurca",
-      "kurča",
-      "kuriatko",
-      "kurcatko",
-      "kvok",
-      "kotkodak",
-      "kotkodák",
-      "pipi",
-      "vajicko",
-      "vajicka"
+      "slepička",
+      "kuriatko"
     ],
     "audioFile": "ribhavagrawal-chicken-cluking-type-1-293315.mp3",
     "audioUrls": [],

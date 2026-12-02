@@ -852,7 +852,7 @@
         </div>
         <div class="cal-picture-box" aria-hidden="true">
           ${coverVisual}
-          ${day.locked ? '<span class="cal-lock-badge">🔒</span>' : ''}
+          ${day.locked ? '<div class="cal-hatch-overlay"></div><span class="cal-lock-badge">🔒</span>' : ''}
         </div>
         <div class="cal-story-title">${story ? story.title : ''}</div>
         <div class="cal-day-footer">
@@ -923,17 +923,21 @@
   }
 
   async function startStory(storyId) {
+    const list = StoriesData ? StoriesData.getStories(state.lang) : [];
+    const target = list.find((s) => s.id === storyId);
+    // Bezpečnostná poistka: budúca rozprávka sa nedá spustiť pred jej kalendárnym dňom
+    if (!target || (StoriesData.isStoryUnlocked && !StoriesData.isStoryUnlocked(target))) {
+      return;
+    }
+
     nextActionId();
     audio.stopAll();
     speech.stopListening();
     speech.stopSpeaking();
     setMicUI(false);
 
-    state.storyId = storyId;
-    const story = getActiveStoryObj();
-    if (!story) return;
-
-    state.storyNodeId = story.startNode || 'uvod';
+    state.storyId = target.id;
+    state.storyNodeId = target.startNode || 'uvod';
     setStorySubView('player');
     await renderCurrentStoryNode(true);
   }
@@ -953,8 +957,40 @@
     el.storyBadge.textContent = state.storySelectedDateLabel || story.badge;
     el.storyChapter.textContent = node.chapter || '';
     el.storyTitle.textContent = `${story.emoji} ${story.title}`;
-    el.storySceneEmojis.textContent = node.emojis || story.emoji;
-    el.storyText.textContent = node.text;
+
+    if (story.image) {
+      el.storySceneEmojis.innerHTML = `
+        <div class="story-player-illust-wrap">
+          <img src="${story.image}" alt="" class="story-player-illust" />
+          <span class="story-player-emojis-pill">${node.emojis || story.emoji}</span>
+        </div>
+      `;
+    } else {
+      el.storySceneEmojis.textContent = node.emojis || story.emoji;
+    }
+
+    const segments = Array.isArray(node.segments) && node.segments.length
+      ? node.segments
+      : [{ text: node.text || '', soundAfter: node.soundId || null }];
+
+    // Vykreslíme súvislý text kapitoly s jemnou ikonkou reproduktora na miestach, kde zaznie zvuk
+    el.storyText.innerHTML = '';
+    const segEls = [];
+    segments.forEach((seg, idx) => {
+      const span = document.createElement('span');
+      span.className = 'story-seg';
+      span.textContent = seg.text + (idx < segments.length - 1 ? ' ' : '');
+      if (seg.soundAfter) {
+        const sfxBadge = document.createElement('span');
+        sfxBadge.className = 'story-inline-sfx';
+        sfxBadge.setAttribute('aria-hidden', 'true');
+        sfxBadge.textContent = ' 🔊 ';
+        span.appendChild(sfxBadge);
+      }
+      el.storyText.appendChild(span);
+      segEls.push(span);
+    });
+
     el.storyQuestion.textContent = node.question || '';
     el.storyKbBox.classList.add('hidden');
 
@@ -972,21 +1008,40 @@
 
     if (!narrate) return;
 
-    // 1. Ak má kapitola priradený zvuk z katalógu, prehráme ho na úvod scény
-    if (node.soundId) {
-      const soundItem = getSounds().find((s) => s.id === node.soundId);
-      if (soundItem) {
-        await audio.playSoundItem(soundItem);
-        if (token !== state.actionId || state.view !== 'story') return;
-        await new Promise((r) => setTimeout(r, 180));
-        if (token !== state.actionId || state.view !== 'story') return;
+    const allSounds = getSounds();
+
+    // 1. Prečítame kapitolu po úsekoch — hneď za daným slovom v príbehu zaznie reálny zvuk!
+    for (let i = 0; i < segments.length; i++) {
+      const seg = segments[i];
+      const segEl = segEls[i];
+      if (segEl) segEl.classList.add('is-speaking');
+
+      if (seg.text) {
+        const okSeg = await say(seg.text);
+        if (segEl) segEl.classList.remove('is-speaking');
+        if (!okSeg || token !== state.actionId || state.view !== 'story') return;
+      } else if (segEl) {
+        segEl.classList.remove('is-speaking');
+      }
+
+      if (seg.soundAfter) {
+        const soundItem = allSounds.find((s) => s.id === seg.soundAfter);
+        if (soundItem) {
+          if (segEl) segEl.classList.add('is-playing-sfx');
+          await audio.playSoundItem(soundItem);
+          if (segEl) segEl.classList.remove('is-playing-sfx');
+          if (token !== state.actionId || state.view !== 'story') return;
+          await new Promise((r) => setTimeout(r, 150));
+          if (token !== state.actionId || state.view !== 'story') return;
+        }
       }
     }
 
-    // 2. Prečítame text kapitoly a otázku pre dieťa
-    const fullNarration = node.question ? `${node.text} ${node.question}` : node.text;
-    const ok = await say(fullNarration);
-    if (!ok || token !== state.actionId || state.view !== 'story') return;
+    // 2. Po dočítaní príbehu prečítame otázku pre dieťa
+    if (node.question) {
+      const okQ = await say(node.question);
+      if (!okQ || token !== state.actionId || state.view !== 'story') return;
+    }
 
     // 3. Mikrofón sa zapne AŽ PO ÚPLNOM DOČÍTANÍ kapitoly a otázky, keď je na rade dieťa!
     if (state.autoListen && speech.sttSupported && state.view === 'story') {
@@ -1020,12 +1075,16 @@
     if (!node) return;
     const token = nextActionId();
 
-    // 1. Ak sme na konci rozprávky, povel „ďalšia“ alebo „áno“ spustí nasledujúcu rozprávku
+    // 1. Ak sme na konci rozprávky, povel „ďalšia“ alebo „áno“ spustí nasledujúcu ODOMKNUTÚ rozprávku
     const cmd = matchVoiceCommand(alternatives, getThemes());
     if (node.isEnd && cmd && (cmd.type === 'next' || cmd.type === 'yes')) {
-      const list = StoriesData.getStories(state.lang);
-      const curIdx = list.findIndex((s) => s.id === story.id);
-      const nextStory = list[(curIdx + 1) % list.length];
+      const unlockedList = StoriesData.getStories(state.lang).filter((s) =>
+        StoriesData.isStoryUnlocked ? StoriesData.isStoryUnlocked(s) : true
+      );
+      if (!unlockedList.length) return;
+      const curIdx = unlockedList.findIndex((s) => s.id === story.id);
+      const nextStory = unlockedList[(curIdx + 1) % unlockedList.length];
+      state.storySelectedDateLabel = nextStory.badge;
       return startStory(nextStory.id);
     }
 
