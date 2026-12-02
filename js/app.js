@@ -701,7 +701,8 @@
     const token = nextActionId();
 
     const ui = t();
-    const matched = matchSoundFromTranscripts(alternatives, getSounds());
+    const directQuizMatch = matchSoundFromTranscripts(alternatives, [state.quizCurrent]);
+    const matched = directQuizMatch || matchSoundFromTranscripts(alternatives, getSounds());
     if (matched && matched.id === state.quizCurrent.id) {
       // Správna odpoveď!
       state.quizSolved = true;

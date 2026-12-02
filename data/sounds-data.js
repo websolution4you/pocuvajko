@@ -181,13 +181,12 @@
     "onomatopoeia": "Kikirikí!",
     "synonyms": [
       "kohut",
+      "kohút",
       "kohutik",
+      "kohútik",
+      "kohuticek",
       "kikiriki",
-      "sliepka",
-      "kurca",
-      "kuriatko",
-      "pipi",
-      "kotkodak"
+      "kikirikí"
     ],
     "audioFile": "dragon-studio-rooster-crowing-364473.mp3",
     "audioUrls": [],
@@ -606,10 +605,22 @@
     "onomatopoeia": "kvok-kvok",
     "synonyms": [
       "sliepka",
+      "sliepocka",
       "sliepočka",
-      "kura",
+      "slepicka",
       "slepička",
-      "kuriatko"
+      "sliepky",
+      "kura",
+      "kurca",
+      "kurča",
+      "kuriatko",
+      "kurcatko",
+      "kvok",
+      "kotkodak",
+      "kotkodák",
+      "pipi",
+      "vajicko",
+      "vajicka"
     ],
     "audioFile": "ribhavagrawal-chicken-cluking-type-1-293315.mp3",
     "audioUrls": [],

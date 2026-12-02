@@ -381,6 +381,20 @@
       fact: 'That was a big ship! A ship sails across rivers and the wide blue sea, and its captain blows a deep horn before setting sail.',
       hint: 'It sails on rivers and the sea, has a captain, and blows a loud deep horn.'
     },
+    sprcha: {
+      name: 'Shower',
+      onomatopoeia: 'Shhhh-splash!',
+      synonyms: ['shower', 'bath', 'bathroom', 'wash', 'soap', 'bubbles', 'water'],
+      fact: 'That was a shower in the bathroom! Warm water from the shower washes us with soap from head to toe so we stay clean and healthy.',
+      hint: 'It is in the bathroom, warm water flows from it like gentle rain, and we wash under it with soap.'
+    },
+    smiech: {
+      name: 'Laughter',
+      onomatopoeia: 'Ha-ha-ha, hee-hee!',
+      synonyms: ['laugh', 'laughter', 'laughing', 'giggle', 'happy', 'smile', 'funny', 'haha'],
+      fact: 'That was cheerful laughter! When we are in a great mood, play with friends, or hear a funny joke, we laugh ha-ha-ha.',
+      hint: 'You hear this happy sound when we feel joyful or hear something really funny.'
+    },
     klavir: {
       name: 'Piano',
       onomatopoeia: 'Plink-plank!',
