@@ -973,20 +973,21 @@
       ? node.segments
       : [{ text: node.text || '', soundAfter: node.soundId || null }];
 
-    // Vykreslíme súvislý text kapitoly s jemnou ikonkou reproduktora na miestach, kde zaznie zvuk
+    // Vykreslíme súvislý text kapitoly s jemnou ikonkou reproduktora pred úsekom, kde zaznie zvuk
     el.storyText.innerHTML = '';
     const segEls = [];
     segments.forEach((seg, idx) => {
       const span = document.createElement('span');
       span.className = 'story-seg';
-      span.textContent = seg.text + (idx < segments.length - 1 ? ' ' : '');
-      if (seg.soundAfter) {
+      const sfxId = seg.soundBefore || seg.soundAfter;
+      if (sfxId) {
         const sfxBadge = document.createElement('span');
         sfxBadge.className = 'story-inline-sfx';
         sfxBadge.setAttribute('aria-hidden', 'true');
-        sfxBadge.textContent = ' 🔊 ';
+        sfxBadge.textContent = '🔊 ';
         span.appendChild(sfxBadge);
       }
+      span.appendChild(document.createTextNode(seg.text + (idx < segments.length - 1 ? ' ' : '')));
       el.storyText.appendChild(span);
       segEls.push(span);
     });
@@ -1010,22 +1011,14 @@
 
     const allSounds = getSounds();
 
-    // 1. Prečítame kapitolu po úsekoch — hneď za daným slovom v príbehu zaznie reálny zvuk!
+    // 1. Prečítame kapitolu po úsekoch — zvuk zaznie PRED príslušným slovom/vetou!
     for (let i = 0; i < segments.length; i++) {
       const seg = segments[i];
       const segEl = segEls[i];
-      if (segEl) segEl.classList.add('is-speaking');
+      const sfxId = seg.soundBefore || seg.soundAfter;
 
-      if (seg.text) {
-        const okSeg = await say(seg.text);
-        if (segEl) segEl.classList.remove('is-speaking');
-        if (!okSeg || token !== state.actionId || state.view !== 'story') return;
-      } else if (segEl) {
-        segEl.classList.remove('is-speaking');
-      }
-
-      if (seg.soundAfter) {
-        const soundItem = allSounds.find((s) => s.id === seg.soundAfter);
+      if (sfxId) {
+        const soundItem = allSounds.find((s) => s.id === sfxId);
         if (soundItem) {
           if (segEl) segEl.classList.add('is-playing-sfx');
           await audio.playSoundItem(soundItem);
@@ -1034,6 +1027,15 @@
           await new Promise((r) => setTimeout(r, 150));
           if (token !== state.actionId || state.view !== 'story') return;
         }
+      }
+
+      if (segEl) segEl.classList.add('is-speaking');
+      if (seg.text) {
+        const okSeg = await say(seg.text);
+        if (segEl) segEl.classList.remove('is-speaking');
+        if (!okSeg || token !== state.actionId || state.view !== 'story') return;
+      } else if (segEl) {
+        segEl.classList.remove('is-speaking');
       }
     }
 

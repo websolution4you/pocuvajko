@@ -504,8 +504,7 @@
             isEnd: true,
             segments: [
               { text: 'V mäkkom sene pri senníku ležalo vajíčko úplne celé a v bezpečí! Sliepočka', soundAfter: 'sliepocka' },
-              { text: 'ho radostne zohriala pod krídlom a celý dvor sa rozosmial od radosti.', soundAfter: 'smiech' },
-              { text: 'Poučenie: Dobrí priatelia si v ťažkej chvíli vždy pomôžu a slušné slovíčko „prosím“ otvára všetky srdiečka!' }
+              { text: 'ho radostne zohriala pod krídlom a celý dvor sa rozosmial od radosti. Poučenie: Dobrí priatelia si v ťažkej chvíli vždy pomôžu a slušné slovíčko „prosím“ otvára všetky srdiečka!' }
             ],
             question: 'Páčila sa ti rozprávka zo zvieracieho dvora? Povedz „ďalšia rozprávka“ alebo „domov“.'
           }
