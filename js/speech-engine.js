@@ -51,35 +51,55 @@
       const words = clean.split(' ');
 
       for (const item of soundsList) {
+        const normName = normalizeText(item.name);
         const keywords = [item.name, ...(item.synonyms || [])].map(normalizeText);
         let itemScore = 0;
+        let hitCount = 0;
+
+        // 0. Presná zhoda s celým názvom zvuku má najvyššiu prioritu (porazí akékoľvek vedľajšie synonymum)
+        if (normName && (clean === normName || (normName.includes(' ') && clean.includes(normName)))) {
+          itemScore = Math.max(itemScore, 130);
+          hitCount += 2;
+        } else if (normName && words.includes(normName)) {
+          itemScore = Math.max(itemScore, 115);
+          hitCount += 1;
+        }
 
         for (const kw of keywords) {
           if (!kw) continue;
+          let kwScore = 0;
 
           // 1. Presná zhoda celej vety alebo samostatného slova
           if (clean === kw || words.includes(kw)) {
-            itemScore = Math.max(itemScore, 100);
+            kwScore = 100;
           }
           // 2. Kľúčové slovo je obsiahnuté v texte (napr. "chcem pocut psika")
           else if (kw.length >= 3 && clean.includes(kw)) {
-            itemScore = Math.max(itemScore, 85);
+            kwScore = 85;
           }
-          // 3. Približná zhoda pre jednotlivé slová (tolerancia na detskú výslovnosť a zdrobneniny ako "budíček")
+          // 3. Približná zhoda pre jednotlivé slová (tolerancia na detskú výslovnosť a preklepy STT ako "kolopanie")
           else {
             for (const w of words) {
               if (w.length < 3 || kw.length < 3) continue;
               const dist = levenshtein(w, kw);
               const maxAllowed = Math.max(w.length, kw.length) >= 5 ? 2 : 1;
               if (dist <= maxAllowed) {
-                const fuzzyScore = 78 - dist * 10;
-                itemScore = Math.max(itemScore, fuzzyScore);
+                kwScore = Math.max(kwScore, 78 - dist * 10);
               } else if (w.length >= 4 && kw.length >= 4 && w.slice(0, 4) === kw.slice(0, 4)) {
-                // Rovnaký koreň slova (napr. budi-k / budi-cek, sanit-ka / sanit-kou)
-                itemScore = Math.max(itemScore, 68);
+                kwScore = Math.max(kwScore, 68);
               }
             }
           }
+
+          if (kwScore > 0) {
+            hitCount += 1;
+            itemScore = Math.max(itemScore, kwScore);
+          }
+        }
+
+        // Bonus za viacero zhodných slov (napr. "kolopanie" + "dvere" porazí len jedno slovo)
+        if (itemScore > 0 && hitCount > 1) {
+          itemScore += Math.min(25, (hitCount - 1) * 10);
         }
 
         // Mierne zvýhodnenie položky z práve vybranej témy pri rovnosti bodov
