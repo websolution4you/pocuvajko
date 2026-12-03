@@ -182,7 +182,12 @@
     "synonyms": [
       "kohut",
       "kohutik",
-      "kikiriki"
+      "kikiriki",
+      "sliepka",
+      "kurca",
+      "kuriatko",
+      "pipi",
+      "kotkodak"
     ],
     "audioFile": "dragon-studio-rooster-crowing-364473.mp3",
     "audioUrls": [],
@@ -246,6 +251,7 @@
       "hu",
       "huu",
       "huhu",
+      "vtacik",
       "vtak"
     ],
     "audioFile": "",
@@ -289,6 +295,7 @@
       "hasic",
       "poziarnici",
       "sirena",
+      "policia",
       "huha",
       "huka",
       "poziar"
@@ -354,6 +361,7 @@
       "lietadielko",
       "eroplan",
       "lieta",
+      "vrtulnik",
       "obloha"
     ],
     "audioFile": "tanweraman-big-plane-sound-effect-247601.mp3",
@@ -377,6 +385,7 @@
       "hrom",
       "blesk",
       "prsi",
+      "voda",
       "kvapky",
       "pocasie"
     ],
@@ -394,9 +403,12 @@
     "onomatopoeia": "Tik-tak, cŕŕŕn!",
     "synonyms": [
       "budik",
+      "hodiny",
       "hodinky",
       "tik",
       "tak",
+      "tiktak",
+      "cas",
       "zvonenie"
     ],
     "audioFile": "",
@@ -418,6 +430,8 @@
       "zvon",
       "ding",
       "dong",
+      "dvere",
+      "cink",
       "zvoni"
     ],
     "audioFile": "freesound_community-door-bell-sound-99933.mp3",
@@ -514,6 +528,7 @@
       "trubka",
       "trubicka",
       "fanfara",
+      "trubi",
       "trubenie"
     ],
     "audioFile": "",
@@ -534,7 +549,8 @@
       "flauta",
       "flauticka",
       "pistalka",
-      "pistala"
+      "pistala",
+      "fuka"
     ],
     "audioFile": "freesound_community-flauta-de-amolador-002-94755.mp3",
     "audioUrls": [],
@@ -593,11 +609,7 @@
       "sliepočka",
       "kura",
       "slepička",
-      "kuriatko",
-      "kurca",
-      "kvok",
-      "kotkodak",
-      "pipi"
+      "kuriatko"
     ],
     "audioFile": "ribhavagrawal-chicken-cluking-type-1-293315.mp3",
     "audioUrls": [],
@@ -622,6 +634,7 @@
       "zriebatko",
       "ihaha",
       "íhahá",
+      "klop",
       "kopytka",
       "ponik",
       "poník"
@@ -930,6 +943,7 @@
       "delfin",
       "delfín",
       "delfinik",
+      "more",
       "ryba",
       "skace"
     ],
@@ -973,6 +987,7 @@
     "synonyms": [
       "motorka",
       "motocykel",
+      "brm",
       "vroom",
       "prilba"
     ],
@@ -1063,6 +1078,7 @@
       "potôčik",
       "rieka",
       "riecka",
+      "voda",
       "zblnk",
       "žblnk"
     ],
@@ -1110,11 +1126,7 @@
       "tuk",
       "ťuk",
       "navsteva",
-      "návšteva",
-      "klopanie na dvere",
-      "klopat",
-      "tuk tuk",
-      "klop klop"
+      "návšteva"
     ],
     "audioFile": "tanweraman-door-knock-505136.mp3",
     "audioUrls": [
@@ -1167,6 +1179,26 @@
     "synthType": "airplane",
     "fact": "To hučal vysávač! Vysávač nám doma pomáha povysávať omrvinky a prach z koberca, aby sme mali v izbičke čisto.",
     "hint": "Pomáha nám doma upratovať koberec tým, že hlasno hučí a vysáva prach."
+  },
+  {
+    "id": "organ",
+    "theme": "instruments",
+    "name": "Organ",
+    "emoji": "🎹",
+    "onomatopoeia": "láa",
+    "synonyms": [
+      "organ",
+      "orgán",
+      "kostolný organ",
+      "píšťaly",
+      "kostol",
+      "varhany"
+    ],
+    "audioFile": "freesound_community-cathedral-organ-64646.mp3",
+    "audioUrls": [],
+    "synthType": "",
+    "fact": "To bol mohutný organ! Organ je najväčší hudobný nástroj s množstvom dlhých píšťal, cez ktoré prúdi vzduch, a jeho slávnostné tóny často počujeme v kostole alebo v koncertnej sále.",
+    "hint": "Je to obrovský hudobný nástroj s dlhými píšťalami, ktorý hrá slávnostne v kostole alebo v koncertnej sále."
   }
 ];
 })();
