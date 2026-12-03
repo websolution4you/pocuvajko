@@ -85,7 +85,7 @@
       // Panel pre učiteľku
       teacherTitle: '👩‍🏫 Panel pre učiteľku',
       voiceHeading: 'Hlas a tempo reči (TTS)',
-      voiceLabel: 'Hlas prehliadača (SK + EN):',
+      voiceLabel: 'Výber hlasu (SK + EN):',
       rateLabel: 'Rýchlosť rozprávania:',
       autoListenLabel: 'Automaticky zapnúť mikrofón po výbere témy a v hádanke',
       testTtsBtn: '🔊 Otestovať hlas',
@@ -178,7 +178,7 @@
       // Teacher panel
       teacherTitle: '👩‍🏫 Teacher Panel',
       voiceHeading: 'Voice & Speech Rate (TTS)',
-      voiceLabel: 'Browser voice (SK + EN):',
+      voiceLabel: 'Select voice (SK + EN):',
       rateLabel: 'Speaking speed:',
       autoListenLabel: 'Automatically turn on microphone after picking a topic or riddle',
       testTtsBtn: '🔊 Test voice',

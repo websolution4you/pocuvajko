@@ -220,7 +220,7 @@
             this.voiceManifestLoaded = true;
           }
         }
-      } catch (_) {}
+      } catch (_) { }
 
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         try {
@@ -229,7 +229,7 @@
             const info = await ping.json();
             this.hasLocalTtsApi = Boolean(info && info.localServer);
           }
-        } catch (_) {}
+        } catch (_) { }
       }
     }
 
@@ -315,6 +315,11 @@
     }
 
     setVoice(voiceURI) {
+      if (!voiceURI || voiceURI === '__cartesia_kamil__') {
+        this.userPickedVoice = false;
+        this.selectedVoiceURI = this.selectedVoiceByLang[this.language] || null;
+        return;
+      }
       this.selectedVoiceURI = voiceURI;
       this.selectedVoiceByLang[this.language] = voiceURI;
       this.userPickedVoice = true;
@@ -334,7 +339,7 @@
         try {
           this.voiceAudio.pause();
           this.voiceAudio.currentTime = 0;
-        } catch (_) {}
+        } catch (_) { }
         this.isAudioPlaying = false;
       }
       if (this.currentUtterance) {
@@ -404,7 +409,7 @@
         try {
           this.voiceAudio.pause();
           this.voiceAudio.currentTime = 0;
-        } catch (_) {}
+        } catch (_) { }
         this.isAudioPlaying = false;
       }
       if (this.currentUtterance) {
@@ -448,7 +453,7 @@
               if (played || mySeq !== this._speakSeq) return played;
             }
           }
-        } catch (_) {}
+        } catch (_) { }
       }
 
       // C) Záloha: Web Speech API prehliadača (Lukáš / Laura)

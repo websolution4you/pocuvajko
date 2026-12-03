@@ -192,9 +192,7 @@
     speech.onVoicesUpdated = () => {
       populateVoicesDropdown();
     };
-    if (speech.voices.length) {
-      populateVoicesDropdown();
-    }
+    populateVoicesDropdown();
 
     bindEvents();
   }
@@ -431,20 +429,28 @@
 
   function populateVoicesDropdown() {
     el.selectVoice.innerHTML = '';
-    const filtered = speech.getFilteredVoices();
-    if (!filtered.length) {
-      const opt = document.createElement('option');
-      opt.textContent = state.lang === 'en' ? 'System default voice' : 'Predvolený hlas systému';
-      el.selectVoice.appendChild(opt);
-      return;
-    }
 
+    // 1. Predvolený štúdiový hlas Kamila Bartka (Cartesia MP3) ako prvá možnosť
+    const kamilOpt = document.createElement('option');
+    kamilOpt.value = '__cartesia_kamil__';
+    kamilOpt.textContent = state.lang === 'en'
+      ? '🎙️ Kamil Bartko — Studio Voice (Default SK)'
+      : '🎙️ Kamil Bartko (predvolený hlas)';
+    if (state.lang === 'sk' && !speech.userPickedVoice) {
+      kamilOpt.selected = true;
+    }
+    el.selectVoice.appendChild(kamilOpt);
+
+    // 2. Ostatné hlasy z prehliadača (Microsoft Lukáš, Viktoria, anglické hlasy...)
+    const filtered = speech.getFilteredVoices();
     for (const v of filtered) {
       const opt = document.createElement('option');
       opt.value = v.voiceURI;
       const flag = v.lang.toLowerCase().startsWith('sk') ? '🇸🇰' : '🇬🇧';
       opt.textContent = `${flag} ${v.name} (${v.lang})`;
-      if (v.voiceURI === speech.selectedVoiceURI) opt.selected = true;
+      if ((speech.userPickedVoice || state.lang === 'en') && v.voiceURI === speech.selectedVoiceURI) {
+        opt.selected = true;
+      }
       el.selectVoice.appendChild(opt);
     }
   }
