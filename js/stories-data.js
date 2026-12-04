@@ -148,8 +148,8 @@
             chapter: '2. kapitola — Na lúke',
             emojis: '🌻🐮🐝',
             segments: [
-              { text: 'Na slnečnej lúke sa pod stromom pásla dobrá kravička Malina.', soundAfter: 'krava' },
-              { text: 'Okolo kvietkov tam usilovne lietal malý pruhovaný chrobáčik, ktorý zbiera sladký nektár.', soundAfter: 'vcielka' }
+              { soundBefore: 'krava', text: 'Na slnečnej lúke sa pod stromom pásla dobrá kravička Malina.' },
+              { soundBefore: 'vcielka', text: 'Okolo kvietkov tam usilovne lietala malá pruhovaná včielka, ktorá zbiera sladký nektár.' }
             ],
             question: 'Hádaj, kto to zabzučal z kvietka na kvietok a ukazuje Bobíkovi cestu domov? Včielka, alebo sovička?',
             choices: [
@@ -195,9 +195,8 @@
             emojis: '🐶🥣⭐',
             isEnd: true,
             segments: [
-              { text: 'Bobík si v kúpeľni pustil teplú sprchu,', soundAfter: 'sprcha' },
-              { text: 'čisto si umyl labky, chutne sa napapal a pri nežných tónoch klavíra', soundAfter: 'klavir' },
-              { text: 'spokojne zaspinkal. Poučenie: Keď sa stratíme, nebojíme sa poprosiť o pomoc, a pred jedlom dbáme na čisté rúčky!' }
+              { soundBefore: 'sprcha', text: 'Bobík si v kúpeľni pustil teplú sprchu, čisto si umyl labky a chutne sa napapal.' },
+              { soundBefore: 'klavir', text: 'Pri nežných tónoch klavíra potom spokojne zaspinkal. Poučenie: Keď sa stratíme, nebojíme sa poprosiť o pomoc, a pred jedlom dbáme na čisté rúčky!' }
             ],
             question: 'Páčila sa ti rozprávka o Bobíkovi? Povedz „ďalšia rozprávka“ pre iný odomknutý príbeh, alebo „domov“ pre návrat na témy.'
           }
@@ -242,9 +241,8 @@
             chapter: '2. kapitola — Cesta hasičov',
             emojis: '🚒🚗🛣️',
             segments: [
-              { text: 'Veľké hasičské auto zaplo modrý majáčik a hlasnú sirénu.', soundAfter: 'hasici' },
-              { text: 'Pred nimi na ceste išlo osobné autíčko,', soundAfter: 'auto' },
-              { text: 'ktoré hneď počulo, že sa blížia záchranári.' }
+              { soundBefore: 'hasici', text: 'Veľké hasičské auto zaplo modrý majáčik a hlasnú sirénu.' },
+              { soundBefore: 'auto', text: 'Pred nimi na ceste išlo osobné autíčko, ktoré hneď počulo, že sa blížia záchranári.' }
             ],
             question: 'Čo musí urobiť šofér v autíčku, keď počuje húkať hasičov? Bezpečne uhnúť na kraj cesty, alebo zostať stáť v strede?',
             choices: [
@@ -266,9 +264,8 @@
             chapter: '2. kapitola — Cesta sanitky',
             emojis: '🚑🚗🛣️',
             segments: [
-              { text: 'Biela sanitka sa rozbehla ulicou a pustila prenikavé húkanie.', soundAfter: 'sanitka' },
-              { text: 'Pred ňou išlo malé autíčko,', soundAfter: 'auto' },
-              { text: 'ktorého vodič hneď začul záchranársku sirénu.' }
+              { soundBefore: 'sanitka', text: 'Biela sanitka sa rozbehla ulicou a pustila prenikavé húkanie.' },
+              { soundBefore: 'auto', text: 'Pred ňou išlo malé autíčko, ktorého vodič hneď začul záchranársku sirénu.' }
             ],
             question: 'Čo má urobiť vodič, keď počuje húkať sanitku? Uvoľniť jej cestu na kraji vozovky, alebo ju nepustiť?',
             choices: [
@@ -360,8 +357,7 @@
             chapter: '2. kapitola — V záhradke',
             emojis: '🌷🌞🐝',
             segments: [
-              { text: 'Kvietok mal od tepla zvesené lístky, no len čo sa napil čerstvej vody, vystrel sa k oblohe. Hneď k nemu priletela usilovná včielka', soundAfter: 'vcielka' },
-              { text: 'a radostne okolo kvietka zatancovala.' }
+              { soundBefore: 'vcielka', text: 'Kvietok sa napil čerstvej vody, vystrel sa k oblohe a hneď k nemu priletela usilovná včielka, ktorá okolo neho radostne zatancovala.' }
             ],
             question: 'Čo potrebuje každý kvietok a stromček, aby mohol rásť? Čistú vodu a slniečko, alebo cukríky a čokoládu?',
             choices: [
@@ -383,8 +379,8 @@
             chapter: '2. kapitola — Pri jazierku',
             emojis: '🐸🌊🌿',
             segments: [
-              { text: 'Pri lesnom jazierku sedela malá zelená žabka', soundAfter: 'zaba' },
-              { text: 'a z osviežujúceho dažďa sa veľmi tešila. Vyskočila na veľký list lekna a zaspievala veselú pesničku.' }
+              { soundBefore: 'zaba', text: 'Pri lesnom jazierku sedela malá zelená žabka a z osviežujúceho dažďa sa veľmi tešila.' },
+              { text: 'Vyskočila na veľký list lekna a zaspievala veselú pesničku.' }
             ],
             question: 'Čo si musíme obliecť a zobrať my deti, keď ideme von do dažďa, aby sme nezmokli? Pršiplášť, gumáky a dáždnik, alebo letné plavky?',
             choices: [
@@ -431,9 +427,8 @@
             chapter: '1. kapitola',
             emojis: '🐓🐔🥚',
             segments: [
-              { text: 'Skoro ráno vyskočil na drevený plot pyšný kohútik', soundAfter: 'kohut' },
-              { text: 'a zobudil celý gazdovský dvor. Biela sliepočka', soundAfter: 'sliepocka' },
-              { text: 'však bola smutná, lebo sa jej zo slameného hniezda zakotúľalo biele vajíčko.' }
+              { soundBefore: 'kohut', text: 'Skoro ráno vyskočil na drevený plot pyšný kohútik a zobudil celý gazdovský dvor.' },
+              { soundBefore: 'sliepocka', text: 'Biela sliepočka však bola smutná, lebo sa jej zo slameného hniezda zakotúľalo biele vajíčko.' }
             ],
             question: 'Koho sa sliepočka opýta na vajíčko ako prvého? Rýchleho koníka pri ohrade, alebo kučeravú ovečku na pažiti?',
             choices: [
@@ -455,8 +450,8 @@
             chapter: '2. kapitola — Pri ohrade',
             emojis: '🐴🐮🌾',
             segments: [
-              { text: 'Pri ohrade stál ušľachtilý hnedý koník,', soundAfter: 'konik' },
-              { text: 'ktorý prikývol hrivou a povedal: „Videl som biele vajíčko kotúľať sa k senníku, kde odpočíva teta kravička.“', soundAfter: 'krava' }
+              { soundBefore: 'konik', text: 'Pri ohrade stál ušľachtilý hnedý koník a priateľsky prikývol hrivou.' },
+              { soundBefore: 'krava', text: 'Povedal: „Videl som biele vajíčko kotúľať sa k senníku, kde odpočíva teta kravička.“' }
             ],
             question: 'Ako sa slušne opýtame tety kravičky, či nevidela vajíčko? S úsmevom poprosíme „Prosím ťa, pomôžeš nám?“, alebo na ňu budeme kričať?',
             choices: [
@@ -478,9 +473,8 @@
             chapter: '2. kapitola — Na pažiti',
             emojis: '🐑🐶🌾',
             segments: [
-              { text: 'Na zelenej pažiti sa pásla mäkučká biela ovečka.', soundAfter: 'ovecka' },
-              { text: 'Hneď privolala verného strážneho psíka,', soundAfter: 'pes' },
-              { text: 'ktorý svojím šikovným ňufáčikom vyňuchal stopu až k teplému senníku!' }
+              { soundBefore: 'ovecka', text: 'Na zelenej pažiti sa pásla mäkučká biela ovečka.' },
+              { soundBefore: 'pes', text: 'Hneď privolala verného strážneho psíka, ktorý svojím šikovným ňufáčikom vyňuchal stopu až k teplému senníku!' }
             ],
             question: 'Čo urobíme, keď nám kamaráti takto ochotne pomáhajú hľadať? Pôjdeme k senníku všetci spolu, alebo sa budeme hádať?',
             choices: [
@@ -503,8 +497,8 @@
             emojis: '🐔🐣💛',
             isEnd: true,
             segments: [
-              { text: 'V mäkkom sene pri senníku ležalo vajíčko úplne celé a v bezpečí! Sliepočka', soundAfter: 'sliepocka' },
-              { text: 'ho radostne zohriala pod krídlom a celý dvor sa rozosmial od radosti. Poučenie: Dobrí priatelia si v ťažkej chvíli vždy pomôžu a slušné slovíčko „prosím“ otvára všetky srdiečka!' }
+              { soundBefore: 'sliepocka', text: 'V mäkkom sene pri senníku ležalo vajíčko úplne celé a v bezpečí a sliepočka ho radostne zohriala pod krídlom.' },
+              { text: 'Poučenie: Dobrí priatelia si v ťažkej chvíli vždy pomôžu a slušné slovíčko „prosím“ otvára všetky srdiečka!' }
             ],
             question: 'Páčila sa ti rozprávka zo zvieracieho dvora? Povedz „ďalšia rozprávka“ alebo „domov“.'
           }
@@ -527,9 +521,8 @@
             chapter: '1. kapitola',
             emojis: '🚂🚢⚓',
             segments: [
-              { text: 'Malý námorník Kubko pricestoval do prístavu ranným vláčikom.', soundAfter: 'vlak' },
-              { text: 'V prístave už na neho čakala veľká červeno-biela loď,', soundAfter: 'lod' },
-              { text: 'ktorá mala odviezť darčeky deťom na blízky ostrovček.' }
+              { soundBefore: 'vlak', text: 'Malý námorník Kubko pricestoval do prístavu ranným vláčikom.' },
+              { soundBefore: 'lod', text: 'V prístave už na neho čakala veľká červeno-biela loď, ktorá mala odviezť darčeky deťom na blízky ostrovček.' }
             ],
             question: 'Čo si musí Kubko pred plavbou na lodi obliecť pre bezpečnosť? Záchrannú plávaciu vestu, alebo ťažký zimný kožuch?',
             choices: [
@@ -551,8 +544,8 @@
             chapter: '2. kapitola — Hmla na mori',
             emojis: '🌫️✈️🔔',
             segments: [
-              { text: 'Vysoko nad oblakmi preletelo rýchle lietadlo,', soundAfter: 'lietadlo' },
-              { text: 'no dolu nad hladinou sa zrazu rozprestrela biela hmla. Z ostrova sa však cez hmlu ozýval jasný zvonček na majáku!', soundAfter: 'zvoncek' }
+              { soundBefore: 'lietadlo', text: 'Vysoko nad oblakmi preletelo rýchle lietadlo, no dolu nad hladinou sa zrazu rozprestrela biela hmla.' },
+              { soundBefore: 'zvoncek', text: 'Z ostrova sa však cez hmlu ozýval jasný zvonček na majáku!' }
             ],
             question: 'Ako Kubko v hmle bezpečne nájde prístav na ostrove? Bude trpezlivo a ticho počúvať zvuk zvončeka z majáka, alebo bude bezhlavo krútiť kormidlom?',
             choices: [
@@ -575,9 +568,8 @@
             emojis: '🚢🏝️🎁',
             isEnd: true,
             segments: [
-              { text: 'Hmla sa rozplynula a veľká loď', soundAfter: 'lod' },
-              { text: 'šťastne zakotvila pri ostrove! Deti na móle vítali Kubka radostným smiechom.', soundAfter: 'smiech' },
-              { text: 'Poučenie: Keď sme trpezliví, rozvážni a pozorne počúvame svoje okolie, zvládneme každú prekážku!' }
+              { soundBefore: 'lod', text: 'Hmla sa rozplynula a veľká loď šťastne zakotvila pri ostrove!' },
+              { soundBefore: 'smiech', text: 'Deti na móle vítali Kubka radostným smiechom. Poučenie: Keď sme trpezliví, rozvážni a pozorne počúvame svoje okolie, zvládneme každú prekážku!' }
             ],
             question: 'Páčila sa ti plavba malého námorníka? Povedz „ďalšia rozprávka“ alebo „domov“.'
           }
@@ -600,9 +592,9 @@
             chapter: '1. kapitola',
             emojis: '🦉🥁🎸',
             segments: [
-              { text: 'Keď sa nad lesnou čistinkou rozsvietili prvé hviezdičky, múdra sovička', soundAfter: 'sova' },
-              { text: 'pozvala zvieratká na večerný koncert. Medveď priniesol veľký bubon', soundAfter: 'bubon' },
-              { text: 'a veverička drevenú gitaru.', soundAfter: 'gitara' }
+              { soundBefore: 'sova', text: 'Keď sa nad lesnou čistinkou rozsvietili prvé hviezdičky, múdra sovička pozvala zvieratká na večerný koncert.' },
+              { soundBefore: 'bubon', text: 'Medveď priniesol veľký bubon a začal veselo vybubnovávať rytmus.' },
+              { soundBefore: 'gitara', text: 'Veverička si sadla na pník a rozozvučala drevenú gitaru.' }
             ],
             question: 'Na začiatku však každý hral príliš nahlas sám pre seba a vznikol lomoz! Čo musia hudobníci urobiť, aby pesnička znela krásne? Počúvať jeden druhého a hrať spolu do rytmu, alebo sa prekrikovať?',
             choices: [
@@ -624,9 +616,8 @@
             chapter: '2. kapitola — Plachý ježko',
             emojis: '🦔🪈🎹',
             segments: [
-              { text: 'Pod kríčkom sedel malý plachý ježko a v labkách držal jemnú flautu.', soundAfter: 'flauta' },
-              { text: 'Hanbil sa pridať ku klavíru,', soundAfter: 'klavir' },
-              { text: 'lebo si myslel, že je príliš maličký.' }
+              { soundBefore: 'flauta', text: 'Pod kríčkom sedel malý plachý ježko a v labkách držal jemnú flautu.' },
+              { soundBefore: 'klavir', text: 'Hanbil sa pridať ku klavíru, lebo si myslel, že je príliš maličký.' }
             ],
             question: 'Ako zvieratká podporia hanblivého ježka? Milo ho povzbudia a dajú mu priestor zahrať, alebo sa mu vysmejú?',
             choices: [
@@ -649,8 +640,8 @@
             emojis: '🌟🎼🦉',
             isEnd: true,
             segments: [
-              { text: 'Keď sa spojila flauta, gitara, klavír aj zvonivý xylofón,', soundAfter: 'xylofon' },
-              { text: 'lesom sa niesla tá najkrajšia melódia pod hviezdami! Poučenie: Každý z nás je dôležitý a keď sa navzájom počúvame a povzbudzujeme, dokážeme spolu veľké veci!' }
+              { soundBefore: 'xylofon', text: 'Keď sa spojila flauta, gitara, klavír aj zvonivý xylofón, lesom sa niesla tá najkrajšia melódia pod hviezdami!' },
+              { text: 'Poučenie: Každý z nás je dôležitý a keď sa navzájom počúvame a povzbudzujeme, dokážeme spolu veľké veci!' }
             ],
             question: 'Páčil sa ti lesný koncert? Povedz „ďalšia rozprávka“ alebo „domov“.'
           }
@@ -673,8 +664,8 @@
             chapter: '1. kapitola',
             emojis: '⏰🧸🛏️',
             segments: [
-              { text: 'Za oknom sa zotmelo a malý večerný budík', soundAfter: 'budik' },
-              { text: 'jemne zacengal, že sa blíži čas ísť do postieľky. Na koberci v detskej izbičke však ostali rozhádzané kocky a autíčka.' }
+              { soundBefore: 'budik', text: 'Za oknom sa zotmelo a malý večerný budík jemne zacengal, že sa blíži čas ísť do postieľky.' },
+              { text: 'Na koberci v detskej izbičke však ostali rozhádzané kocky a autíčka.' }
             ],
             question: 'Čo urobí šikovné dieťatko so svojimi hračkami pred spaním? Pekne ich uprace na miesto do poličky, alebo ich nechá rozhádzané na zemi?',
             choices: [
@@ -696,8 +687,8 @@
             chapter: '2. kapitola — V kúpeľni',
             emojis: '🚿🪥✨',
             segments: [
-              { text: 'V kúpeľni zašumela príjemná teplá sprcha,', soundAfter: 'sprcha' },
-              { text: 'ktorá zmyla celodennú únavu. Na umývadle už čakala mäkká zubná kefka s voňavou pastou.' }
+              { soundBefore: 'sprcha', text: 'V kúpeľni zašumela príjemná teplá sprcha, ktorá zmyla celodennú únavu.' },
+              { text: 'Na umývadle už čakala mäkká zubná kefka s voňavou pastou.' }
             ],
             question: 'Prečo si musíme každý večer pred spaním vyčistiť zúbky? Aby boli biele, zdravé a bez kazov, alebo si ich vôbec nemusíme čistiť?',
             choices: [
@@ -720,9 +711,8 @@
             emojis: '🐱🌙💤',
             isEnd: true,
             segments: [
-              { text: 'V mäkkej perinke sa pritúlila pradiaca mačička', soundAfter: 'macka' },
-              { text: 'a z diaľky zaznela tichá večerná uspávanka na flaute.', soundAfter: 'flauta' },
-              { text: 'Poučenie: Keď si pred spaním upraceme hračky, umyjeme sa a vyčistíme si zúbky, čakajú nás tie najsladšie sny a krásny nový týždeň!' }
+              { soundBefore: 'macka', text: 'V mäkkej perinke sa pritúlila pradiaca mačička.' },
+              { soundBefore: 'flauta', text: 'Z diaľky zaznela tichá večerná uspávanka na flaute. Poučenie: Keď si pred spaním upraceme hračky, umyjeme sa a vyčistíme si zúbky, čakajú nás tie najsladšie sny!' }
             ],
             question: 'Dobrú noc, kamarát! Povedz „ďalšia rozprávka“, ak chceš počuť iný príbeh, alebo „domov“.'
           }
