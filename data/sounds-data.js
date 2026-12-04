@@ -182,12 +182,7 @@
     "synonyms": [
       "kohut",
       "kohutik",
-      "kikiriki",
-      "sliepka",
-      "kurca",
-      "kuriatko",
-      "pipi",
-      "kotkodak"
+      "kikiriki"
     ],
     "audioFile": "dragon-studio-rooster-crowing-364473.mp3",
     "audioUrls": [],
@@ -251,7 +246,6 @@
       "hu",
       "huu",
       "huhu",
-      "vtacik",
       "vtak"
     ],
     "audioFile": "",
@@ -295,7 +289,6 @@
       "hasic",
       "poziarnici",
       "sirena",
-      "policia",
       "huha",
       "huka",
       "poziar"
@@ -361,7 +354,6 @@
       "lietadielko",
       "eroplan",
       "lieta",
-      "vrtulnik",
       "obloha"
     ],
     "audioFile": "tanweraman-big-plane-sound-effect-247601.mp3",
@@ -385,7 +377,6 @@
       "hrom",
       "blesk",
       "prsi",
-      "voda",
       "kvapky",
       "pocasie"
     ],
@@ -403,12 +394,9 @@
     "onomatopoeia": "Tik-tak, cŕŕŕn!",
     "synonyms": [
       "budik",
-      "hodiny",
       "hodinky",
       "tik",
       "tak",
-      "tiktak",
-      "cas",
       "zvonenie"
     ],
     "audioFile": "",
@@ -430,8 +418,6 @@
       "zvon",
       "ding",
       "dong",
-      "dvere",
-      "cink",
       "zvoni"
     ],
     "audioFile": "freesound_community-door-bell-sound-99933.mp3",
@@ -528,7 +514,6 @@
       "trubka",
       "trubicka",
       "fanfara",
-      "trubi",
       "trubenie"
     ],
     "audioFile": "",
@@ -549,8 +534,7 @@
       "flauta",
       "flauticka",
       "pistalka",
-      "pistala",
-      "fuka"
+      "pistala"
     ],
     "audioFile": "freesound_community-flauta-de-amolador-002-94755.mp3",
     "audioUrls": [],
@@ -609,7 +593,11 @@
       "sliepočka",
       "kura",
       "slepička",
-      "kuriatko"
+      "kuriatko",
+      "kurca",
+      "kvok",
+      "kotkodak",
+      "pipi"
     ],
     "audioFile": "ribhavagrawal-chicken-cluking-type-1-293315.mp3",
     "audioUrls": [],
@@ -634,7 +622,6 @@
       "zriebatko",
       "ihaha",
       "íhahá",
-      "klop",
       "kopytka",
       "ponik",
       "poník"
@@ -680,7 +667,7 @@
   {
     "id": "sprcha",
     "theme": "around",
-    "name": "sprcha",
+    "name": "Sprcha",
     "emoji": "🚿",
     "onomatopoeia": "Šššš-čľup!",
     "synonyms": [
@@ -735,7 +722,6 @@
       "lev",
       "levik",
       "levík",
-      "levica",
       "levica",
       "rev",
       "kral zvierat"
@@ -943,7 +929,6 @@
       "delfin",
       "delfín",
       "delfinik",
-      "more",
       "ryba",
       "skace"
     ],
@@ -987,7 +972,6 @@
     "synonyms": [
       "motorka",
       "motocykel",
-      "brm",
       "vroom",
       "prilba"
     ],
@@ -1078,7 +1062,6 @@
       "potôčik",
       "rieka",
       "riecka",
-      "voda",
       "zblnk",
       "žblnk"
     ],
@@ -1126,7 +1109,11 @@
       "tuk",
       "ťuk",
       "navsteva",
-      "návšteva"
+      "návšteva",
+      "klopanie na dvere",
+      "klopat",
+      "tuk tuk",
+      "klop klop"
     ],
     "audioFile": "tanweraman-door-knock-505136.mp3",
     "audioUrls": [

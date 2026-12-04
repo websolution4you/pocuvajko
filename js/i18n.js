@@ -576,6 +576,13 @@
       synonyms: ['xylophone', 'chimes', 'bars'],
       fact: 'That was a xylophone! A xylophone has colorful bars from big to small that chime when tapped with a mallet.',
       hint: 'It has colorful bars you tap with a small stick to make a cheerful chime.'
+    },
+    organ: {
+      name: 'Pipe Organ',
+      onomatopoeia: 'Laaa, grand!',
+      synonyms: ['organ', 'pipe organ', 'pipes', 'church', 'cathedral'],
+      fact: 'That was a grand pipe organ! The organ is the largest musical instrument with tall pipes through which air flows, playing solemn music in churches and concert halls.',
+      hint: 'It is a giant musical instrument with tall pipes that plays grand music in a church or concert hall.'
     }
   };
 
