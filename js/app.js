@@ -443,7 +443,8 @@
       btn.dataset.themeId = theme.id;
 
       const isAskTile = Boolean(theme.isAsk || theme.id === 'ask');
-      btn.setAttribute('aria-label', ui.themeLabel(keyNum, theme.title, isAskTile ? ui.askTileHint : (theme.subtitle || '')));
+      const tileHint = (ui.themeTileHints && ui.themeTileHints[theme.id]) || (isAskTile ? ui.askTileHint : (theme.intro || ''));
+      btn.setAttribute('aria-label', ui.themeLabel(keyNum, theme.title, tileHint || theme.subtitle || ''));
 
       if (isAskTile) {
         btn.innerHTML = `
@@ -451,7 +452,7 @@
           <div class="theme-pocuvajko-avatar" aria-hidden="true">${getListeningPocuvajkoSvg()}</div>
           <span class="theme-title">${theme.title}</span>
           <span class="theme-subtitle">${theme.subtitle || ''}</span>
-          <span class="theme-hover-desc">${ui.askTileHint}</span>
+          ${tileHint ? `<span class="theme-hover-desc">${tileHint}</span>` : ''}
         `;
         let hoverTimer = null;
         btn.addEventListener('mouseenter', () => {
@@ -480,6 +481,7 @@
           <span class="theme-emoji" aria-hidden="true">${theme.emoji || '🔊'}</span>
           <span class="theme-title">${theme.title}</span>
           <span class="theme-subtitle">${theme.subtitle || ''}</span>
+          ${tileHint ? `<span class="theme-hover-desc">${tileHint}</span>` : ''}
         `;
         btn.addEventListener('click', () => openTheme(theme.id));
       }

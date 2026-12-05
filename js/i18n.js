@@ -65,6 +65,14 @@
       storyFallbackPrompt: (opts) => `Skús povedať napríklad: ${opts}.`,
       askMainHeading: '👂✨ Opýtaj sa Počúvajka',
       askTileHint: 'Kľudne sa ma opýtaj na všetko, čo ťa zaujíma — napríklad prečo má zebra pásy alebo prečo z nebíčka sneží!',
+      themeTileHints: {
+        animals: 'Vypočuj si, ako šteká psík, mňauká mačička, reve lev alebo kikiríka kohútik!',
+        around: 'Spoznávaj zvuky hasičov, vláčika, lietadla, búrky, zvončeka či hodín!',
+        instruments: 'Počúvaj krásne tóny klavíra, gitary, flauty, trúbky, bubna aj organu!',
+        quiz: 'Pozorne počúvaj tajomný zvuk, uhádni hlasom čo to bolo a zbieraj hviezdičky!',
+        stories: 'Každý deň ťa čaká nová hovorená rozprávka, v ktorej sám rozhodneš, ako pokračuje!',
+        ask: 'Kľudne sa ma opýtaj na všetko, čo ťa zaujíma — napríklad prečo má zebra pásy alebo prečo z nebíčka sneží!'
+      },
       askStageTitle: 'Opýtaj sa ma na čokoľvek!',
       askIntroText: 'Kľudne sa ma opýtaj na všetko, čo ťa zaujíma! Napríklad prečo má zebra pásy, alebo prečo z nebíčka sneží.',
       askMicBtn: 'Opýtať sa hlasom',
@@ -176,6 +184,14 @@
       storyFallbackPrompt: (opts) => `Try saying for example: ${opts}.`,
       askMainHeading: '👂✨ Ask Počúvajko',
       askTileHint: 'Feel free to ask me anything you are curious about — for example why a zebra has stripes or why it snows!',
+      themeTileHints: {
+        animals: 'Listen to how a puppy barks, a kitten meows, a lion roars, or a rooster crows!',
+        around: 'Explore the sounds of fire trucks, trains, airplanes, storms, doorbells, and clocks!',
+        instruments: 'Enjoy the lovely sounds of the piano, guitar, flute, trumpet, drum, and pipe organ!',
+        quiz: 'Listen closely to the mystery sound, guess what made it, and collect stars!',
+        stories: 'Every day brings a new spoken fairy tale where you decide what happens next!',
+        ask: 'Feel free to ask me anything you are curious about — for example why a zebra has stripes or why it snows!'
+      },
       askStageTitle: 'Ask me anything!',
       askIntroText: 'Feel free to ask me anything you are curious about! For example, why a zebra has stripes, or why it snows from the sky.',
       askMicBtn: 'Ask by voice',
