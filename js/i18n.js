@@ -107,6 +107,7 @@
       homeSpeech: (names) => `Sme na hlavnej obrazovke. Máme tu témy: ${names}.`,
       pageSpeech: (p, t, names) => `Strana ${p} z ${t}. Sú tu témy: ${names}.`,
       themeLabel: (k, title, sub) => `Téma ${k}: ${title}. ${sub}`,
+      themeHoverSpeech: (title, hint) => `${title}! ${hint}`,
       langSwitchedSpeech: 'Prepínam Počúvajka do slovenčiny!',
       // Panel pre učiteľku
       teacherTitle: '👩‍🏫 Panel pre učiteľku',
@@ -226,6 +227,7 @@
       homeSpeech: (names) => `We are on the home screen. Topics are: ${names}.`,
       pageSpeech: (p, t, names) => `Page ${p} of ${t}. Topics are: ${names}.`,
       themeLabel: (k, title, sub) => `Topic ${k}: ${title}. ${sub}`,
+      themeHoverSpeech: (title, hint) => `${title}! ${hint}`,
       langSwitchedSpeech: 'Hello! Let us practice English sounds together!',
       // Teacher panel
       teacherTitle: '👩‍🏫 Teacher Panel',

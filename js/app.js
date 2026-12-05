@@ -33,7 +33,9 @@
     lastAskQuestion: '',
     lastAskTitle: '',
     lastAskAnswer: '',
-    lastHoverAskTime: 0,
+    isHoverSpeaking: false,
+    lastHoverThemeId: null,
+    lastHoverThemeTime: 0,
     actionId: 0
   };
 
@@ -454,27 +456,6 @@
           <span class="theme-subtitle">${theme.subtitle || ''}</span>
           ${tileHint ? `<span class="theme-hover-desc">${tileHint}</span>` : ''}
         `;
-        let hoverTimer = null;
-        btn.addEventListener('mouseenter', () => {
-          clearTimeout(hoverTimer);
-          hoverTimer = setTimeout(() => {
-            if (
-              state.started &&
-              state.view === 'themes' &&
-              !speech.isSpeaking() &&
-              !speech.isListening &&
-              Date.now() - state.lastHoverAskTime > 15000
-            ) {
-              state.lastHoverAskTime = Date.now();
-              say(theme.intro || ui.askIntroText);
-            }
-          }, 380);
-        });
-        btn.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
-        btn.addEventListener('click', () => {
-          clearTimeout(hoverTimer);
-          openTheme(theme.id);
-        });
       } else {
         btn.innerHTML = `
           <span class="theme-key-badge" aria-hidden="true">${keyNum}</span>
@@ -483,8 +464,43 @@
           <span class="theme-subtitle">${theme.subtitle || ''}</span>
           ${tileHint ? `<span class="theme-hover-desc">${tileHint}</span>` : ''}
         `;
-        btn.addEventListener('click', () => openTheme(theme.id));
       }
+
+      let hoverTimer = null;
+      const triggerHoverPreview = () => {
+        if (!state.started || state.view !== 'themes' || speech.isListening) return;
+        // Neprerušuj úvodné privítanie ani čítanie zoznamu tém; preruš len predchádzajúci hover náhľad
+        if (speech.isSpeaking() && !state.isHoverSpeaking) return;
+        const now = Date.now();
+        if (state.lastHoverThemeId === theme.id && now - state.lastHoverThemeTime < 4000) return;
+
+        state.lastHoverThemeId = theme.id;
+        state.lastHoverThemeTime = now;
+        const hoverText = ui.themeHoverSpeech
+          ? ui.themeHoverSpeech(theme.title, tileHint || theme.subtitle || '')
+          : `${theme.title}! ${tileHint || theme.subtitle || ''}`;
+        sayHover(hoverText);
+      };
+
+      btn.addEventListener('mouseenter', () => {
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(triggerHoverPreview, 340);
+      });
+      btn.addEventListener('mouseleave', () => {
+        clearTimeout(hoverTimer);
+      });
+      btn.addEventListener('focus', () => {
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(triggerHoverPreview, 340);
+      });
+      btn.addEventListener('blur', () => {
+        clearTimeout(hoverTimer);
+      });
+      btn.addEventListener('click', () => {
+        clearTimeout(hoverTimer);
+        state.isHoverSpeaking = false;
+        openTheme(theme.id);
+      });
 
       el.themesView.appendChild(btn);
     });
@@ -1640,12 +1656,23 @@
   }
 
   async function say(text) {
+    state.isHoverSpeaking = false;
     setStatus(text);
     el.statusMascot.classList.add('talking');
     if (el.askMascot) el.askMascot.classList.add('talking');
     const completed = await speech.speak(text);
     el.statusMascot.classList.remove('talking');
     if (el.askMascot) el.askMascot.classList.remove('talking');
+    return completed;
+  }
+
+  async function sayHover(text) {
+    state.isHoverSpeaking = true;
+    setStatus(text);
+    el.statusMascot.classList.add('talking');
+    const completed = await speech.speak(text);
+    el.statusMascot.classList.remove('talking');
+    if (state.isHoverSpeaking) state.isHoverSpeaking = false;
     return completed;
   }
 
