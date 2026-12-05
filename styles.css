@@ -626,6 +626,62 @@ body.high-contrast .theme-tile:focus-visible {
   color: #000000;
 }
 
+/* Špeciálna karta „Opýtaj sa Počúvajka“ s ilustrovaným načúvajúcim Počúvajkom */
+.theme-pocuvajko-avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #2b3a67 0%, #141c35 100%);
+  border: 3px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-tile:hover .theme-pocuvajko-avatar,
+.theme-tile:focus-visible .theme-pocuvajko-avatar {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.25);
+}
+
+.theme-tile:hover .theme-pocuvajko-avatar .ear-wave,
+.theme-tile:focus-visible .theme-pocuvajko-avatar .ear-wave {
+  animation: pulseGlow 0.9s ease-in-out infinite alternate;
+}
+
+.theme-hover-desc {
+  max-width: 94%;
+  margin-top: 2px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(15, 23, 42, 0.26);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: #f8fafc;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.theme-tile:hover .theme-hover-desc,
+.theme-tile:focus-visible .theme-hover-desc {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: #ffbe0b;
+  transform: translateY(-1px);
+}
+
+body.high-contrast .theme-hover-desc {
+  background: #000000;
+  border: 2px solid #ffe600;
+  color: #ffe600;
+}
+
+body.high-contrast .theme-tile:hover .theme-hover-desc,
+body.high-contrast .theme-tile:focus-visible .theme-hover-desc {
+  background: #000000;
+  color: #ffe600;
+}
+
 body.high-contrast .theme-key-badge {
   background: #000000;
   color: #ffffff;
@@ -1988,7 +2044,8 @@ kbd {
 
   .detail-view,
   .quiz-view,
-  .story-view {
+  .story-view,
+  .ask-view {
     gap: 20px;
   }
 
@@ -2068,4 +2125,193 @@ kbd {
     font-size: 0.78rem;
     padding: 0 6px;
   }
+}
+
+/* ==================== POHĽAD: OPÝTAJ SA POČÚVAJKA ==================== */
+.ask-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ask-stage-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 28px 26px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(30, 41, 74, 0.96) 55%, rgba(20, 29, 54, 0.98) 100%);
+  border: 3px solid rgba(16, 185, 129, 0.65);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+body.high-contrast .ask-stage-card {
+  background: #000000;
+  border: 4px solid #ffe600;
+}
+
+.ask-mascot-wrap.boy-avatar {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #2b3a67 0%, #141c35 100%);
+  border: 4px solid #10b981;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.ask-mascot-wrap.talking {
+  animation: bob 0.55s ease-in-out infinite alternate;
+  border-color: #ffbe0b;
+  box-shadow: 0 0 0 8px rgba(255, 190, 11, 0.26);
+}
+
+.ask-mascot-wrap.listening {
+  border-color: #00f5d4;
+  box-shadow: 0 0 0 8px rgba(0, 245, 212, 0.28);
+}
+
+.ask-mascot-wrap.listening .ear-wave,
+.ask-mascot-wrap.talking .ear-wave {
+  animation: pulseGlow 0.75s ease-in-out infinite alternate;
+}
+
+body.high-contrast .ask-mascot-wrap.boy-avatar {
+  background: #000000;
+  border: 4px solid #ffe600;
+}
+
+.ask-stage-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.ask-intro-text {
+  max-width: 700px;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 700;
+  color: #d1fae5;
+  line-height: 1.5;
+}
+
+body.high-contrast .ask-intro-text {
+  color: #ffe600;
+}
+
+.ask-answer-card {
+  width: 100%;
+  max-width: 780px;
+  text-align: left;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 190, 11, 0.14);
+  border: 3px solid rgba(255, 190, 11, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body.high-contrast .ask-answer-card {
+  background: #000000;
+  border: 4px solid #ffe600;
+}
+
+.ask-question-asked {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #5eead4;
+}
+
+body.high-contrast .ask-question-asked {
+  color: #ffffff;
+}
+
+.ask-answer-text {
+  font-size: clamp(1.12rem, 2vw, 1.32rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.ask-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.ask-suggestions-panel {
+  background: var(--bg-surface);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+body.high-contrast .ask-suggestions-panel {
+  background: #000000;
+  border: 4px solid #ffe600;
+}
+
+.ask-suggestions-heading {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffbe0b;
+}
+
+.ask-suggestions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 12px;
+}
+
+.ask-suggestion-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: var(--radius-lg);
+  border: 2.5px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.ask-suggestion-chip:hover {
+  transform: translateY(-2px);
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.ask-suggestion-emoji {
+  font-size: 1.65rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+body.high-contrast .ask-suggestion-chip {
+  background: #000000;
+  border: 3px solid #ffe600;
+  color: #ffe600;
+}
+
+body.high-contrast .ask-suggestion-chip:hover,
+body.high-contrast .ask-suggestion-chip:focus-visible {
+  background: #ffe600;
+  color: #000000;
 }

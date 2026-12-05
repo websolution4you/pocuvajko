@@ -11,7 +11,7 @@
     sk: [
       {
         id: 'kb_ruky',
-        keywords: ['preco umyvat', 'spinave ruky', 'bakterie', 'bacily', 'mydlo', 'hygiena', 'zubky', 'zuby'],
+        keywords: ['preco umyvat', 'spinave ruky', 'bakterie', 'bacily', 'mydlo', 'hygiena'],
         answer: 'To je múdra otázka! Na rúčkach sa pri hre schovávajú malinké neviditeľné bacily. Keď si rúčky umyjeme teplou vodou a mydlom, bacily odplávajú preč a bruško nás nebude bolieť.'
       },
       {
@@ -63,7 +63,7 @@
     en: [
       {
         id: 'kb_ruky',
-        keywords: ['why wash', 'dirty hands', 'germs', 'soap', 'teeth'],
+        keywords: ['why wash', 'dirty hands', 'germs', 'soap'],
         answer: 'Great question! Tiny invisible germs hide on our hands when we play. Washing with warm water and soap washes them away so our tummy stays healthy.'
       },
       {

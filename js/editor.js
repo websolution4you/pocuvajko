@@ -208,7 +208,7 @@
     el.sfTheme.innerHTML = '';
 
     for (const t of catalog.themes) {
-      if (t.isQuiz || t.id === 'quiz') continue;
+      if (t.isQuiz || t.isStory || t.isAsk || ['quiz', 'stories', 'ask'].includes(t.id)) continue;
       const opt1 = document.createElement('option');
       opt1.value = t.id;
       opt1.textContent = `${t.emoji} ${t.title}`;

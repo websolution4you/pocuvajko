@@ -69,23 +69,24 @@
           if (!kw) continue;
           let kwScore = 0;
 
-          // 1. Presná zhoda celej vety alebo samostatného slova
-          if (clean === kw || words.includes(kw)) {
+          // 1. Presná zhoda celej vety alebo samostatného slova (alebo viacslovnej frázy)
+          if (clean === kw || words.includes(kw) || (kw.includes(' ') && clean.includes(kw))) {
             kwScore = 100;
           }
-          // 2. Kľúčové slovo je obsiahnuté v texte (napr. "chcem pocut psika")
-          else if (kw.length >= 3 && clean.includes(kw)) {
+          // 2. Skloňovanie/zdrobnenina na začiatku slova (napr. "chcem pocut psika" pre kw="psik"), nie uprostred cudzieho slova
+          else if (!kw.includes(' ') && kw.length >= 4 && words.some((w) => w.startsWith(kw))) {
             kwScore = 85;
           }
-          // 3. Približná zhoda pre jednotlivé slová (tolerancia na detskú výslovnosť a preklepy STT ako "kolopanie")
-          else {
+          // 3. Približná zhoda pre preklepy STT (napr. "kolopanie" -> "klopanie"), ale prísne strážená proti zámene "zebra" -> "zaba"
+          else if (!kw.includes(' ')) {
             for (const w of words) {
-              if (w.length < 3 || kw.length < 3) continue;
+              const minLen = Math.min(w.length, kw.length);
+              if (minLen < 4 || w[0] !== kw[0]) continue;
               const dist = levenshtein(w, kw);
-              const maxAllowed = Math.max(w.length, kw.length) >= 5 ? 2 : 1;
+              const maxAllowed = minLen >= 6 ? 2 : 1;
               if (dist <= maxAllowed) {
                 kwScore = Math.max(kwScore, 78 - dist * 10);
-              } else if (w.length >= 4 && kw.length >= 4 && w.slice(0, 4) === kw.slice(0, 4)) {
+              } else if (minLen >= 5 && w.slice(0, 4) === kw.slice(0, 4)) {
                 kwScore = Math.max(kwScore, 68);
               }
             }
@@ -124,6 +125,7 @@
     for (const raw of alternatives) {
       const clean = normalizeText(raw);
       if (!clean) continue;
+      const words = clean.split(' ').filter(Boolean);
 
       if (/\b(dalsie temy|dalsia strana|viac tem|ine temy|more topics|next topics|next page)\b/.test(clean)) {
         return { type: 'nextPage' };
@@ -141,19 +143,28 @@
         return { type: 'next' };
       }
 
-      for (const theme of themes) {
-        for (const kw of theme.voiceKeywords) {
-          if (clean.includes(kw)) {
-            return { type: 'theme', themeId: theme.id };
+      if (words.length <= 5) {
+        for (const theme of themes) {
+          for (const kw of theme.voiceKeywords) {
+            const normKw = normalizeText(kw);
+            if (!normKw) continue;
+            const hit = normKw.includes(' ')
+              ? clean.includes(normKw)
+              : words.some((w) => (normKw.length >= 5 ? w.startsWith(normKw) : w === normKw));
+            if (hit) {
+              return { type: 'theme', themeId: theme.id };
+            }
           }
         }
       }
 
-      if (/\b(ano|hej|jasne|chcem|prosim|dobre|yes|yeah|sure|ok|okay)\b/.test(clean)) {
-        return { type: 'yes' };
-      }
-      if (/\b(nie|nechcem|staci|koniec|domov|spat|no|nope|stop|home|back)\b/.test(clean)) {
-        return { type: 'no' };
+      if (words.length <= 4) {
+        if (/\b(ano|hej|jasne|chcem|prosim|dobre|yes|yeah|sure|ok|okay)\b/.test(clean)) {
+          return { type: 'yes' };
+        }
+        if (/\b(nie|nechcem|staci|koniec|domov|spat|no|nope|stop|home|back)\b/.test(clean)) {
+          return { type: 'no' };
+        }
       }
     }
     return null;
@@ -184,8 +195,10 @@
       this.voiceAudio = typeof Audio !== 'undefined' ? new Audio() : null;
       this.isAudioPlaying = false;
       this.voiceManifest = {};
+      this.voiceUrlOverrides = {};
       this.voiceManifestLoaded = false;
       this.hasLocalTtsApi = false;
+      this.hasLocalAiApi = false;
       const ua = navigator.userAgent || '';
       this.isAndroid = /Android/i.test(ua);
       this.isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -228,6 +241,7 @@
           if (ping.ok) {
             const info = await ping.json();
             this.hasLocalTtsApi = Boolean(info && info.localServer);
+            this.hasLocalAiApi = Boolean(info && info.aiConfigured);
           }
         } catch (_) { }
       }
@@ -394,6 +408,15 @@
       });
     }
 
+    registerVoiceCache(key, text, customAudioUrl = null) {
+      if (key && text && this.voiceManifest) {
+        this.voiceManifest[key] = String(text).trim();
+      }
+      if (key && customAudioUrl && this.voiceUrlOverrides) {
+        this.voiceUrlOverrides[key] = customAudioUrl;
+      }
+    }
+
     /**
      * Nahlas povie text a vráti Promise<boolean> (true = dohovoril prirodzene do konca, false = bol prerušený).
      * 1. Ak existuje predgenerovaný Cartesia MP3 hlas vo voices/ (alebo beží lokálny server s .env), prehrá čistý Cartesia hlas!
@@ -424,15 +447,16 @@
 
       const key = hashSpeechText(cleanText, this.language);
 
-      // A) Skúsime prehrať predgenerovaný Cartesia MP3 hlas z priečinka voices/
+      // A) Skúsime prehrať predgenerovaný Cartesia MP3 hlas z priečinka voices/ (alebo z Cloudflare Workera)
       // (Na file:// protokole fetch manifestu nefunguje kvôli CORS, ale <audio src="voices/..."> funguje priamo!)
+      const overrideUrl = this.voiceUrlOverrides && this.voiceUrlOverrides[key];
       const canTryDirectMp3 =
         window.location.protocol === 'file:' ||
         !this.voiceManifestLoaded ||
         Boolean(this.voiceManifest && this.voiceManifest[key]);
 
-      if (!this.userPickedVoice && canTryDirectMp3) {
-        const played = await this._playVoiceMp3(`voices/${key}.mp3`, mySeq);
+      if (!this.userPickedVoice && (overrideUrl || canTryDirectMp3)) {
+        const played = await this._playVoiceMp3(overrideUrl || `voices/${key}.mp3`, mySeq);
         if (played || mySeq !== this._speakSeq) return played;
       }
 

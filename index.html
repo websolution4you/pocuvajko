@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 
 <body>
@@ -377,6 +377,90 @@
         </div>
       </div>
     </section>
+
+    <!-- POHĽAD 5: Opýtaj sa Počúvajka (zvedavé otázky detí + múdre odpovede) -->
+    <section id="ask-view" class="ask-view hidden" aria-label="Opýtaj sa Počúvajka">
+      <div class="detail-header">
+        <button id="btn-back-from-ask" class="btn-back" type="button">
+          <span aria-hidden="true">⬅️</span>
+          <span>Späť na témy</span>
+        </button>
+        <h1 id="ask-main-heading" class="detail-title">👂✨ Opýtaj sa Počúvajka</h1>
+      </div>
+
+      <div class="ask-stage-card">
+        <div class="ask-mascot-wrap boy-avatar" id="ask-mascot" aria-hidden="true">
+          <svg class="pocuvajko-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <path class="ear-wave w1" d="M15 44 C7 52, 7 66, 15 74" fill="none" stroke="#FFBE0B" stroke-width="4.5"
+              stroke-linecap="round" />
+            <path class="ear-wave w2" d="M8 36 C-2 48, -2 70, 8 82" fill="none" stroke="#00F5D4" stroke-width="4"
+              stroke-linecap="round" />
+            <path class="ear-wave w3" d="M22 49 C16 54, 16 64, 22 69" fill="none" stroke="#FFFFFF" stroke-width="3"
+              stroke-linecap="round" opacity="0.85" />
+            <path d="M40 92 C42 78, 92 78, 94 94 L98 116 L34 116 Z" fill="#2EC4B6" />
+            <path d="M56 83 Q68 90 78 83" fill="none" stroke="#1B9AAA" stroke-width="3" stroke-linecap="round" />
+            <rect x="59" y="74" width="14" height="12" rx="5" fill="#F4B895" />
+            <g transform="rotate(-7 66 56)">
+              <path d="M40 54 C38 30, 54 22, 72 24 C88 25, 96 36, 93 54 Z" fill="#6B3E26" />
+              <path d="M42 54 C42 36, 54 28, 70 28 C86 28, 94 39, 93 56 C92 73, 81 83, 66 83 C51 83, 42 72, 42 54 Z"
+                fill="#FFDAB9" stroke="#E09F73" stroke-width="2.3" />
+              <path d="M41 51 C42 33, 55 25, 72 26 C86 27, 94 36, 94 49 C88 39, 78 36, 66 38 C53 39, 46 44, 41 51 Z"
+                fill="#6B3E26" />
+              <path d="M62 26 C59 16, 69 13, 73 21 C78 15, 84 19, 78 27" fill="#6B3E26" stroke="#6B3E26" stroke-width="2"
+                stroke-linejoin="round" />
+              <circle cx="62" cy="54" r="4" fill="#1E293B" />
+              <circle cx="81" cy="54" r="3.8" fill="#1E293B" />
+              <circle cx="60.8" cy="52.6" r="1.4" fill="#FFFFFF" />
+              <circle cx="79.8" cy="52.6" r="1.3" fill="#FFFFFF" />
+              <path d="M56 46 Q62 41 67 45" fill="none" stroke="#6B3E26" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M76 45 Q81 41 86 46" fill="none" stroke="#6B3E26" stroke-width="2.5" stroke-linecap="round" />
+              <ellipse cx="55" cy="63" rx="5" ry="3" fill="#FF758F" opacity="0.55" />
+              <ellipse cx="86" cy="62" rx="4.2" ry="2.8" fill="#FF758F" opacity="0.55" />
+              <path d="M72 53 Q76 58 71 61" fill="none" stroke="#D08758" stroke-width="2.3" stroke-linecap="round" />
+              <path d="M60 68 Q71 77 81 67" fill="none" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" />
+              <ellipse cx="42" cy="58" rx="7.5" ry="10" fill="#FFCCA8" stroke="#E09F73" stroke-width="2.3" />
+              <path d="M41 53 C38 56, 38 61, 42 63" fill="none" stroke="#D08758" stroke-width="2"
+                stroke-linecap="round" />
+            </g>
+            <path d="M42 106 L22 82 C19 78, 21 72, 26 70 L34 68 L48 92 Z" fill="#2EC4B6" stroke="#1B9AAA" stroke-width="2"
+              stroke-linejoin="round" />
+            <path d="M25 71 C21 63, 21 51, 27 45 C31 41, 37 42, 38 46 C39 49, 35 51, 33 54 C30 58, 31 64, 35 67 L33 72 Z"
+              fill="#FFCCA8" stroke="#E09F73" stroke-width="2.2" stroke-linejoin="round" />
+            <path d="M25 50 Q30 47 35 48" fill="none" stroke="#D08758" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M24 56 Q29 53 33 54" fill="none" stroke="#D08758" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M33 67 C37 65, 39 68, 36 71" fill="#FFCCA8" stroke="#E09F73" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h2 id="ask-stage-title" class="ask-stage-title">Opýtaj sa ma na čokoľvek!</h2>
+        <p id="ask-intro-text" class="ask-intro-text">
+          Kľudne sa ma opýtaj na všetko, čo ťa zaujíma! Napríklad prečo má zebra pásy, alebo prečo z nebíčka sneží.
+        </p>
+
+        <div id="ask-answer-card" class="ask-answer-card hidden" aria-live="polite">
+          <div id="ask-question-asked" class="ask-question-asked"></div>
+          <div id="ask-answer-title" class="story-kb-title"></div>
+          <p id="ask-answer-text" class="ask-answer-text"></p>
+        </div>
+
+        <div class="ask-actions">
+          <button id="btn-ask-mic" class="action-pill action-pill-accent" type="button">
+            <span aria-hidden="true">🎤</span> Opýtať sa hlasom
+          </button>
+          <button id="btn-ask-repeat" class="action-pill hidden" type="button">
+            <span aria-hidden="true">🔁</span> Zopakovať odpoveď
+          </button>
+        </div>
+      </div>
+
+      <div class="ask-suggestions-panel">
+        <h3 id="ask-suggestions-heading" class="ask-suggestions-heading">
+          💡 Skús sa opýtať napríklad (ťukni alebo povedz):
+        </h3>
+        <div id="ask-suggestions-grid" class="ask-suggestions-grid"></div>
+      </div>
+    </section>
   </main>
 
   <!-- Spodné obrovské hlasové tlačidlo + copyright (dostupné v celej aplikácii) -->
@@ -432,8 +516,8 @@
         <h3>Klávesové skratky (pre prácu bez pozerania)</h3>
         <ul class="shortcuts-list">
           <li><kbd>Medzerník</kbd> — Zapnúť / zastaviť počúvanie hlasu</li>
-          <li><kbd>1</kbd> – <kbd>4</kbd> — Vybrať tému na aktuálnej strane</li>
-          <li><kbd>←</kbd> / <kbd>→</kbd> — Prepínať strany tém (ak je ich viac ako 4)</li>
+          <li><kbd>1</kbd> – <kbd>6</kbd> — Vybrať tému na aktuálnej strane</li>
+          <li><kbd>←</kbd> / <kbd>→</kbd> — Prepínať strany tém (ak je ich viac ako 6)</li>
           <li><kbd>R</kbd> — Zopakovať posledný zvuk</li>
           <li><kbd>H</kbd> — Nápoveda v hádanke</li>
           <li><kbd>Esc</kbd> — Návrat na témy a zastavenie zvuku</li>
@@ -460,13 +544,13 @@
     </div>
   </aside>
 
-  <script defer src="data/sounds-data.js?v=19"></script>
-  <script defer src="js/i18n.js?v=19"></script>
-  <script defer src="js/rag-engine.js?v=19"></script>
-  <script defer src="js/stories-data.js?v=19"></script>
-  <script defer src="js/audio-engine.js?v=19"></script>
-  <script defer src="js/speech-engine.js?v=19"></script>
-  <script defer src="js/app.js?v=19"></script>
+  <script defer src="data/sounds-data.js?v=26"></script>
+  <script defer src="js/i18n.js?v=26"></script>
+  <script defer src="js/rag-engine.js?v=26"></script>
+  <script defer src="js/stories-data.js?v=26"></script>
+  <script defer src="js/audio-engine.js?v=26"></script>
+  <script defer src="js/speech-engine.js?v=26"></script>
+  <script defer src="js/app.js?v=26"></script>
 </body>
 
 </html>

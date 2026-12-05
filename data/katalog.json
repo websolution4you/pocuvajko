@@ -88,6 +88,24 @@
         "pat",
         "piata"
       ]
+    },
+    {
+      "id": "ask",
+      "isAsk": true,
+      "title": "Opýtaj sa Počúvajka",
+      "subtitle": "Spýtaj sa na čokoľvek, čo ťa zaujíma!",
+      "emoji": "👂",
+      "accent": "#10B981",
+      "bgGradient": "linear-gradient(135deg, #10B981 0%, #047857 100%)",
+      "intro": "Kľudne sa ma opýtaj na všetko, čo ťa zaujíma! Napríklad prečo má zebra pásy, alebo prečo z nebíčka sneží.",
+      "voiceKeywords": [
+        "opytaj",
+        "spytaj",
+        "otazk",
+        "poradna",
+        "sest",
+        "siesta"
+      ]
     }
   ],
   "sounds": [

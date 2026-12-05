@@ -1,0 +1,8 @@
+name = "pocuvajko-api"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Po vytvorení KV namespace v Cloudflare Dashboarde prípadne doplň ID pri použití Wrangler CLI:
+# [[kv_namespaces]]
+# binding = "POCUVAJKO_KV"
+# id = "SEM_DOPLN_KV_ID"

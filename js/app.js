@@ -7,7 +7,7 @@
   // Dynamický katalóg načítaný z data/katalog.json (so zálohou zo sounds-data.js)
   let THEMES = window.Pocuvajko.THEMES || [];
   let SOUNDS = window.Pocuvajko.SOUNDS || [];
-  const THEMES_PER_PAGE = 5;
+  const THEMES_PER_PAGE = 6;
 
   const audio = new AudioEngine();
   const speech = new SpeechEngine();
@@ -30,6 +30,10 @@
     storySubView: 'calendar', // 'calendar' | 'archive' | 'player'
     storySelectedDateLabel: null,
     currentDateKey: StoriesData ? StoriesData.toDateKey() : '',
+    lastAskQuestion: '',
+    lastAskTitle: '',
+    lastAskAnswer: '',
+    lastHoverAskTime: 0,
     actionId: 0
   };
 
@@ -129,6 +133,21 @@
     btnStoryMic: document.getElementById('btn-story-mic'),
     btnStoryRestart: document.getElementById('btn-story-restart'),
 
+    askView: document.getElementById('ask-view'),
+    btnBackFromAsk: document.getElementById('btn-back-from-ask'),
+    askMainHeading: document.getElementById('ask-main-heading'),
+    askMascot: document.getElementById('ask-mascot'),
+    askStageTitle: document.getElementById('ask-stage-title'),
+    askIntroText: document.getElementById('ask-intro-text'),
+    askAnswerCard: document.getElementById('ask-answer-card'),
+    askQuestionAsked: document.getElementById('ask-question-asked'),
+    askAnswerTitle: document.getElementById('ask-answer-title'),
+    askAnswerText: document.getElementById('ask-answer-text'),
+    btnAskMic: document.getElementById('btn-ask-mic'),
+    btnAskRepeat: document.getElementById('btn-ask-repeat'),
+    askSuggestionsHeading: document.getElementById('ask-suggestions-heading'),
+    askSuggestionsGrid: document.getElementById('ask-suggestions-grid'),
+
     btnMic: document.getElementById('btn-mic'),
     micIcon: document.getElementById('mic-icon'),
     micLabel: document.getElementById('mic-label'),
@@ -183,6 +202,7 @@
     await loadCatalog();
     if (RagEngine) {
       await RagEngine.loadFromFile();
+      if (RagEngine.detectLocalAiEndpoint) await RagEngine.detectLocalAiEndpoint();
     }
     applyLanguageUI();
     renderThemes();
@@ -277,6 +297,17 @@
     if (el.btnStoryMic) el.btnStoryMic.innerHTML = `<span aria-hidden="true">🎤</span> ${ui.storyMicBtn}`;
     if (el.btnStoryRestart) el.btnStoryRestart.innerHTML = `<span aria-hidden="true">🔄</span> ${ui.storyRestartBtn}`;
 
+    // Opýtaj sa Počúvajka
+    if (el.btnBackFromAsk) {
+      el.btnBackFromAsk.innerHTML = `<span aria-hidden="true">⬅️</span><span>${ui.backToThemes}</span>`;
+    }
+    if (el.askMainHeading) el.askMainHeading.textContent = ui.askMainHeading;
+    if (el.askStageTitle) el.askStageTitle.textContent = ui.askStageTitle;
+    if (el.askIntroText) el.askIntroText.textContent = ui.askIntroText;
+    if (el.btnAskMic) el.btnAskMic.innerHTML = `<span aria-hidden="true">🎤</span> ${ui.askMicBtn}`;
+    if (el.btnAskRepeat) el.btnAskRepeat.innerHTML = `<span aria-hidden="true">🔁</span> ${ui.askRepeatBtn}`;
+    if (el.askSuggestionsHeading) el.askSuggestionsHeading.textContent = ui.askSuggestionsHeading;
+
     setMicUI(speech.isListening);
 
     // Panel pre učiteľku
@@ -342,6 +373,8 @@
       if (state.storySubView === 'player' && state.storyId) {
         renderCurrentStoryNode(false);
       }
+    } else if (state.view === 'ask') {
+      renderAskSuggestions();
     }
 
     if (announce && state.started) {
@@ -356,6 +389,41 @@
   function getVisibleThemes() {
     const start = state.themePage * THEMES_PER_PAGE;
     return getThemes().slice(start, start + THEMES_PER_PAGE);
+  }
+
+  function getListeningPocuvajkoSvg() {
+    return `
+      <svg class="pocuvajko-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+        <path class="ear-wave w1" d="M15 44 C7 52, 7 66, 15 74" fill="none" stroke="#FFBE0B" stroke-width="4.5" stroke-linecap="round" />
+        <path class="ear-wave w2" d="M8 36 C-2 48, -2 70, 8 82" fill="none" stroke="#00F5D4" stroke-width="4" stroke-linecap="round" />
+        <path d="M40 92 C42 78, 92 78, 94 94 L98 116 L34 116 Z" fill="#2EC4B6" />
+        <path d="M56 83 Q68 90 78 83" fill="none" stroke="#1B9AAA" stroke-width="3" stroke-linecap="round" />
+        <rect x="59" y="74" width="14" height="12" rx="5" fill="#F4B895" />
+        <g transform="rotate(-7 66 56)">
+          <path d="M40 54 C38 30, 54 22, 72 24 C88 25, 96 36, 93 54 Z" fill="#6B3E26" />
+          <path d="M42 54 C42 36, 54 28, 70 28 C86 28, 94 39, 93 56 C92 73, 81 83, 66 83 C51 83, 42 72, 42 54 Z" fill="#FFDAB9" stroke="#E09F73" stroke-width="2.3" />
+          <path d="M41 51 C42 33, 55 25, 72 26 C86 27, 94 36, 94 49 C88 39, 78 36, 66 38 C53 39, 46 44, 41 51 Z" fill="#6B3E26" />
+          <path d="M62 26 C59 16, 69 13, 73 21 C78 15, 84 19, 78 27" fill="#6B3E26" stroke="#6B3E26" stroke-width="2" stroke-linejoin="round" />
+          <circle cx="62" cy="54" r="4" fill="#1E293B" />
+          <circle cx="81" cy="54" r="3.8" fill="#1E293B" />
+          <circle cx="60.8" cy="52.6" r="1.4" fill="#FFFFFF" />
+          <circle cx="79.8" cy="52.6" r="1.3" fill="#FFFFFF" />
+          <path d="M56 46 Q62 41 67 45" fill="none" stroke="#6B3E26" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M76 45 Q81 41 86 46" fill="none" stroke="#6B3E26" stroke-width="2.5" stroke-linecap="round" />
+          <ellipse cx="55" cy="63" rx="5" ry="3" fill="#FF758F" opacity="0.55" />
+          <ellipse cx="86" cy="62" rx="4.2" ry="2.8" fill="#FF758F" opacity="0.55" />
+          <path d="M72 53 Q76 58 71 61" fill="none" stroke="#D08758" stroke-width="2.3" stroke-linecap="round" />
+          <path d="M60 68 Q71 77 81 67" fill="none" stroke="#B91C1C" stroke-width="3" stroke-linecap="round" />
+          <ellipse cx="42" cy="58" rx="7.5" ry="10" fill="#FFCCA8" stroke="#E09F73" stroke-width="2.3" />
+          <path d="M41 53 C38 56, 38 61, 42 63" fill="none" stroke="#D08758" stroke-width="2" stroke-linecap="round" />
+        </g>
+        <path d="M42 106 L22 82 C19 78, 21 72, 26 70 L34 68 L48 92 Z" fill="#2EC4B6" stroke="#1B9AAA" stroke-width="2" stroke-linejoin="round" />
+        <path d="M25 71 C21 63, 21 51, 27 45 C31 41, 37 42, 38 46 C39 49, 35 51, 33 54 C30 58, 31 64, 35 67 L33 72 Z" fill="#FFCCA8" stroke="#E09F73" stroke-width="2.2" stroke-linejoin="round" />
+        <path d="M25 50 Q30 47 35 48" fill="none" stroke="#D08758" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M24 56 Q29 53 33 54" fill="none" stroke="#D08758" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M33 67 C37 65, 39 68, 36 71" fill="#FFCCA8" stroke="#E09F73" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    `;
   }
 
   function renderThemes() {
@@ -373,14 +441,49 @@
       btn.className = 'theme-tile';
       btn.style.background = theme.bgGradient || 'linear-gradient(135deg, #3a86ff 0%, #26547c 100%)';
       btn.dataset.themeId = theme.id;
-      btn.setAttribute('aria-label', ui.themeLabel(keyNum, theme.title, theme.subtitle || ''));
-      btn.innerHTML = `
-      <span class="theme-key-badge" aria-hidden="true">${keyNum}</span>
-      <span class="theme-emoji" aria-hidden="true">${theme.emoji || '🔊'}</span>
-      <span class="theme-title">${theme.title}</span>
-      <span class="theme-subtitle">${theme.subtitle || ''}</span>
-    `;
-      btn.addEventListener('click', () => openTheme(theme.id));
+
+      const isAskTile = Boolean(theme.isAsk || theme.id === 'ask');
+      btn.setAttribute('aria-label', ui.themeLabel(keyNum, theme.title, isAskTile ? ui.askTileHint : (theme.subtitle || '')));
+
+      if (isAskTile) {
+        btn.innerHTML = `
+          <span class="theme-key-badge" aria-hidden="true">${keyNum}</span>
+          <div class="theme-pocuvajko-avatar" aria-hidden="true">${getListeningPocuvajkoSvg()}</div>
+          <span class="theme-title">${theme.title}</span>
+          <span class="theme-subtitle">${theme.subtitle || ''}</span>
+          <span class="theme-hover-desc">${ui.askTileHint}</span>
+        `;
+        let hoverTimer = null;
+        btn.addEventListener('mouseenter', () => {
+          clearTimeout(hoverTimer);
+          hoverTimer = setTimeout(() => {
+            if (
+              state.started &&
+              state.view === 'themes' &&
+              !speech.isSpeaking() &&
+              !speech.isListening &&
+              Date.now() - state.lastHoverAskTime > 15000
+            ) {
+              state.lastHoverAskTime = Date.now();
+              say(theme.intro || ui.askIntroText);
+            }
+          }, 380);
+        });
+        btn.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
+        btn.addEventListener('click', () => {
+          clearTimeout(hoverTimer);
+          openTheme(theme.id);
+        });
+      } else {
+        btn.innerHTML = `
+          <span class="theme-key-badge" aria-hidden="true">${keyNum}</span>
+          <span class="theme-emoji" aria-hidden="true">${theme.emoji || '🔊'}</span>
+          <span class="theme-title">${theme.title}</span>
+          <span class="theme-subtitle">${theme.subtitle || ''}</span>
+        `;
+        btn.addEventListener('click', () => openTheme(theme.id));
+      }
+
       el.themesView.appendChild(btn);
     });
 
@@ -503,6 +606,7 @@
     el.detailView.classList.add('hidden');
     el.quizView.classList.add('hidden');
     if (el.storyView) el.storyView.classList.add('hidden');
+    if (el.askView) el.askView.classList.add('hidden');
 
     if (announce) {
       audio.playClick();
@@ -528,11 +632,16 @@
       return openStoryView(speakIntro, theme);
     }
 
+    if (theme.isAsk || themeId === 'ask') {
+      return openAskView(speakIntro, theme);
+    }
+
     if (theme.isQuiz || themeId === 'quiz') {
       state.view = 'quiz';
       el.themesWrapper.classList.add('hidden');
       el.detailView.classList.add('hidden');
       if (el.storyView) el.storyView.classList.add('hidden');
+      if (el.askView) el.askView.classList.add('hidden');
       el.quizView.classList.remove('hidden');
       el.quizStarsPill.classList.remove('hidden');
 
@@ -548,6 +657,7 @@
     el.themesWrapper.classList.add('hidden');
     el.quizView.classList.add('hidden');
     if (el.storyView) el.storyView.classList.add('hidden');
+    if (el.askView) el.askView.classList.add('hidden');
     el.detailView.classList.remove('hidden');
 
     el.activeThemeTitle.textContent = `${theme.emoji} ${theme.title}`;
@@ -800,6 +910,7 @@
     el.themesWrapper.classList.add('hidden');
     el.detailView.classList.add('hidden');
     el.quizView.classList.add('hidden');
+    if (el.askView) el.askView.classList.add('hidden');
     el.storyView.classList.remove('hidden');
 
     updateStoryTodayDateLabel();
@@ -1116,6 +1227,28 @@
       return;
     }
 
+    // 3b. Výnimočný AI fallback (OpenAI + Cartesia hlas) pre úplne novú detskú otázku v rozprávke
+    if (RagEngine && RagEngine.shouldAskRemoteAI && RagEngine.shouldAskRemoteAI(alternatives, state.lang, normalizeText)) {
+      audio.playClick();
+      setStatus(t().aiThinkingStatus);
+      const aiHit = await RagEngine.askRemote(alternatives, { lang: state.lang });
+      if (token !== state.actionId || state.view !== 'story') return;
+      if (aiHit && aiHit.answer) {
+        if (aiHit.voiceKey && speech.registerVoiceCache) {
+          speech.registerVoiceCache(aiHit.voiceKey, aiHit.answer, aiHit.voiceDataUrl || aiHit.voiceUrl || null);
+        }
+        el.storyKbText.textContent = aiHit.answer;
+        el.storyKbBox.classList.remove('hidden');
+        audio.playClick();
+        const ok = await say(aiHit.answer);
+        if (!ok || token !== state.actionId) return;
+        if (state.autoListen && speech.sttSupported && state.view === 'story') {
+          startVoiceListening(true);
+        }
+        return;
+      }
+    }
+
     // 4. Ak sme nerozumeli, pripomenieme možnosti v aktuálnej kapitole
     audio.playTryAgain();
     if (node.choices && node.choices.length) {
@@ -1128,6 +1261,121 @@
     } else {
       await say(node.question);
     }
+  }
+
+  // ==================== OPÝTAJ SA POČÚVAJKA (OTÁZKY A ODPOVEDE) ====================
+
+  function renderAskSuggestions() {
+    if (!el.askSuggestionsGrid) return;
+    const samples = t().askSamples || [];
+    el.askSuggestionsGrid.innerHTML = '';
+
+    samples.forEach((sample) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ask-suggestion-chip';
+      btn.innerHTML = `
+        <span class="ask-suggestion-emoji" aria-hidden="true">${sample.emoji || '💡'}</span>
+        <span>${sample.text}</span>
+      `;
+      btn.addEventListener('click', () => {
+        if (!state.started) startApp(false);
+        askPocuvajkoQuestion(sample.text);
+      });
+      el.askSuggestionsGrid.appendChild(btn);
+    });
+  }
+
+  async function openAskView(speakIntro = true, theme = null) {
+    const token = nextActionId();
+    state.view = 'ask';
+    hideGlobalKbAnswer();
+    el.themesWrapper.classList.add('hidden');
+    el.detailView.classList.add('hidden');
+    el.quizView.classList.add('hidden');
+    if (el.storyView) el.storyView.classList.add('hidden');
+    if (el.askView) el.askView.classList.remove('hidden');
+
+    if (el.askAnswerCard) el.askAnswerCard.classList.add('hidden');
+    if (el.btnAskRepeat) el.btnAskRepeat.classList.add('hidden');
+    renderAskSuggestions();
+
+    const introText = (theme && theme.intro) || t().askIntroText;
+    setStatus(introText);
+    if (speakIntro) {
+      const ok = await say(introText);
+      if (!ok || token !== state.actionId || state.view !== 'ask') return;
+      if (state.autoListen && speech.sttSupported) {
+        startVoiceListening(true);
+      }
+    }
+  }
+
+  async function askPocuvajkoQuestion(questionText, alternativesOverride = null) {
+    const token = nextActionId();
+    audio.stopAll();
+    speech.stopListening();
+    speech.stopSpeaking();
+    setMicUI(false);
+
+    const ui = t();
+    const cleanText = String(questionText || '').trim();
+    const alts = Array.isArray(alternativesOverride) && alternativesOverride.length
+      ? alternativesOverride
+      : (cleanText ? [cleanText] : []);
+    if (!alts.length) return;
+
+    let hit = RagEngine
+      ? RagEngine.query(alts, { lang: state.lang, normalizeFn: normalizeText })
+      : null;
+
+    if (!hit && RagEngine && RagEngine.remoteEndpoint) {
+      const hasContent = alts.some((raw) => {
+        const clean = normalizeText(raw);
+        if (!clean || clean.length < 6) return false;
+        const words = clean.split(' ').filter(Boolean);
+        return words.length >= 2 && RagEngine._tokenize(clean, state.lang).some((w) => w.length >= 3);
+      });
+      if (hasContent) {
+        audio.playClick();
+        setStatus(ui.aiThinkingStatus);
+        const aiHit = await RagEngine.askRemote(alts, { lang: state.lang });
+        if (token !== state.actionId || state.view !== 'ask') return;
+        if (aiHit && aiHit.answer) {
+          if (aiHit.voiceKey && speech.registerVoiceCache) {
+            speech.registerVoiceCache(aiHit.voiceKey, aiHit.answer, aiHit.voiceDataUrl || aiHit.voiceUrl || null);
+          }
+          hit = aiHit;
+        }
+      }
+    }
+
+    if (hit && hit.answer) {
+      state.lastAskQuestion = cleanText || alts[0];
+      state.lastAskTitle = hit.title || '';
+      state.lastAskAnswer = hit.answer;
+
+      if (el.askQuestionAsked) {
+        el.askQuestionAsked.textContent = ui.askQuestionPrefix(state.lastAskQuestion);
+      }
+      if (el.askAnswerTitle) {
+        el.askAnswerTitle.textContent = hit.title ? `💡 ${hit.title}` : ui.storyKbTitle;
+      }
+      if (el.askAnswerText) {
+        el.askAnswerText.textContent = hit.answer;
+      }
+      if (el.askAnswerCard) el.askAnswerCard.classList.remove('hidden');
+      if (el.btnAskRepeat) el.btnAskRepeat.classList.remove('hidden');
+
+      console.info(`[Počúvajko Ask] Zdroj odpovede: ${hit.source || 'local-kb'} (${hit.id || ''})`);
+      audio.playClick();
+      const ok = await say(hit.answer);
+      if (!ok || token !== state.actionId || state.view !== 'ask') return;
+      return;
+    }
+
+    audio.playTryAgain();
+    await say(ui.askDidNotUnderstandSpeech);
   }
 
   // ==================== HLASOVÉ ROZPOZNÁVANIE (STT) ====================
@@ -1224,37 +1472,58 @@
       return handleStoryVoiceInput(alternatives);
     }
 
-    // 1. Skontroluj hlasové povely (zopakuj, nápoveda, ďalšia, zmena témy)
-    const cmd = matchVoiceCommand(alternatives, locThemes);
+    // Ak sme v sekcii Opýtaj sa Počúvajka, všetko okrem "domov" / "zopakuj" spracujeme ako otázku!
+    if (state.view === 'ask') {
+      for (const raw of alternatives) {
+        const clean = normalizeText(raw);
+        if (/\b(domov|spat na temy|hlavna obrazovka|home|back to topics)\b/.test(clean)) {
+          return showHome(true);
+        }
+        if (/\b(zopakuj|este raz|znova|opakuj|repeat|again)\b/.test(clean)) {
+          return say(state.lastAskAnswer || t().askIntroText);
+        }
+      }
+      return askPocuvajkoQuestion(alternatives[0] || '', alternatives);
+    }
 
-    if (cmd) {
-      if (cmd.type === 'nextPage') {
-        showHome(false);
-        return changeThemePage(1);
-      }
-      if (cmd.type === 'prevPage') {
-        showHome(false);
-        return changeThemePage(-1);
-      }
-      if (cmd.type === 'repeat') {
-        if (state.view === 'quiz') return replayQuizSound();
-        if (state.view === 'story') return renderCurrentStoryNode(true);
-        if (state.activeSound) return playAndExplainSound(state.activeSound);
-      }
-      if (cmd.type === 'hint' && state.view === 'quiz') {
-        return giveQuizHint();
-      }
-      if (cmd.type === 'next' && state.view === 'quiz') {
-        return startNextRiddle();
-      }
-      if (cmd.type === 'yes' && state.view === 'quiz' && state.quizSolved) {
-        return startNextRiddle();
-      }
-      if (cmd.type === 'no') {
-        return showHome(true);
-      }
-      if (cmd.type === 'theme') {
-        return openTheme(cmd.themeId, true);
+    // 1. V hádanke alebo pri riešení otázky hádanky vyhodnotíme najskôr odpovede a povely
+    const isQuizView = state.view === 'quiz';
+    const isQuestion = !isQuizView && RagEngine && RagEngine.isQuestionIntent(alternatives, state.lang, normalizeText);
+    const activeSoundId = state.view === 'detail' && state.activeSound ? state.activeSound.id : null;
+
+    if (!isQuestion) {
+      // Skontroluj hlasové povely (zopakuj, nápoveda, ďalšia, zmena témy)
+      const cmd = matchVoiceCommand(alternatives, locThemes);
+
+      if (cmd) {
+        if (cmd.type === 'nextPage') {
+          showHome(false);
+          return changeThemePage(1);
+        }
+        if (cmd.type === 'prevPage') {
+          showHome(false);
+          return changeThemePage(-1);
+        }
+        if (cmd.type === 'repeat') {
+          if (state.view === 'quiz') return replayQuizSound();
+          if (state.view === 'story') return renderCurrentStoryNode(true);
+          if (state.activeSound) return playAndExplainSound(state.activeSound);
+        }
+        if (cmd.type === 'hint' && state.view === 'quiz') {
+          return giveQuizHint();
+        }
+        if (cmd.type === 'next' && state.view === 'quiz') {
+          return startNextRiddle();
+        }
+        if (cmd.type === 'yes' && state.view === 'quiz' && state.quizSolved) {
+          return startNextRiddle();
+        }
+        if (cmd.type === 'no') {
+          return showHome(true);
+        }
+        if (cmd.type === 'theme') {
+          return openTheme(cmd.themeId, true);
+        }
       }
     }
 
@@ -1270,21 +1539,14 @@
       return;
     }
 
-    // 1c. Ak sme v interaktívnej rozprávke, vyhodnotíme voľbu dieťaťa alebo otázku z Knowledge Base
-    if (state.view === 'story') {
-      return handleStoryVoiceInput(alternatives);
-    }
-
     // 2. Ak sme v hádanke, vyhodnoť odpoveď
     if (state.view === 'quiz' && state.quizCurrent && !state.quizSolved) {
       return handleQuizAnswer(alternatives);
     }
 
-    // 2b. Ak dieťa položilo zvedavú otázku ("Prečo...", "Ako...", "Odkiaľ..."), skúsime RAG Knowledge Base
-    const isQuestion = RagEngine && RagEngine.isQuestionIntent(alternatives, state.lang, normalizeText);
-    const activeSoundId = state.view === 'detail' && state.activeSound ? state.activeSound.id : null;
+    // 2b. Ak dieťa položilo zvedavú otázku ("Prečo...", "Ako...", "Odkiaľ..."), vyriešime ju PRED zvukmi!
     if (isQuestion && RagEngine) {
-      const ragHit = await RagEngine.queryAsync(alternatives, {
+      const ragHit = RagEngine.query(alternatives, {
         lang: state.lang,
         activeSoundId,
         normalizeFn: normalizeText
@@ -1292,6 +1554,24 @@
       if (ragHit) {
         await presentGlobalKbAnswer(ragHit);
         return;
+      }
+
+      if (RagEngine.shouldAskRemoteAI && RagEngine.shouldAskRemoteAI(alternatives, state.lang, normalizeText)) {
+        audio.playClick();
+        setStatus(t().aiThinkingStatus);
+        const activeSoundName = state.view === 'detail' && state.activeSound ? state.activeSound.name : null;
+        const aiHit = await RagEngine.askRemote(alternatives, {
+          lang: state.lang,
+          activeSoundId,
+          activeSoundName
+        });
+        if (aiHit && aiHit.answer) {
+          if (aiHit.voiceKey && speech.registerVoiceCache) {
+            speech.registerVoiceCache(aiHit.voiceKey, aiHit.answer, aiHit.voiceDataUrl || aiHit.voiceUrl || null);
+          }
+          await presentGlobalKbAnswer(aiHit);
+          return;
+        }
       }
     }
 
@@ -1307,9 +1587,9 @@
       return;
     }
 
-    // 3b. Záložný RAG pokus, aj keď otázka nezačínala opytovacím zámenom (napr. "bacily na rukách")
+    // 3b. Záložný lokálny KB pokus, aj keď otázka nezačínala opytovacím zámenom (napr. "bacily na rukách")
     if (RagEngine) {
-      const ragFallback = await RagEngine.queryAsync(alternatives, {
+      const ragFallback = RagEngine.query(alternatives, {
         lang: state.lang,
         activeSoundId,
         normalizeFn: normalizeText
@@ -1348,6 +1628,7 @@
         ? `💡 ${ragHit.title}`
         : t().storyKbTitle;
     }
+    console.info(`[Počúvajko KB] Zdroj odpovede: ${ragHit.source || 'local-kb'} (${ragHit.id || ''})`);
     if (el.globalKbText) el.globalKbText.textContent = ragHit.answer;
     if (el.globalKbBox) el.globalKbBox.classList.remove('hidden');
 
@@ -1359,8 +1640,10 @@
   async function say(text) {
     setStatus(text);
     el.statusMascot.classList.add('talking');
+    if (el.askMascot) el.askMascot.classList.add('talking');
     const completed = await speech.speak(text);
     el.statusMascot.classList.remove('talking');
+    if (el.askMascot) el.askMascot.classList.remove('talking');
     return completed;
   }
 
@@ -1381,6 +1664,7 @@
   function setMicUI(listening) {
     const ui = t();
     el.btnMic.classList.toggle('listening', listening);
+    if (el.askMascot) el.askMascot.classList.toggle('listening', listening);
     el.micIcon.textContent = listening ? '🔴' : '🎤';
     el.micLabel.textContent = listening ? ui.micListening : ui.micIdle;
   }
@@ -1433,6 +1717,13 @@
     el.btnBackThemes.addEventListener('click', () => showHome(true));
     el.btnBackFromQuiz.addEventListener('click', () => showHome(true));
     if (el.btnBackFromStory) el.btnBackFromStory.addEventListener('click', () => showHome(true));
+    if (el.btnBackFromAsk) el.btnBackFromAsk.addEventListener('click', () => showHome(true));
+    if (el.btnAskMic) el.btnAskMic.addEventListener('click', () => startVoiceListening());
+    if (el.btnAskRepeat) {
+      el.btnAskRepeat.addEventListener('click', () => {
+        if (state.lastAskAnswer) say(state.lastAskAnswer);
+      });
+    }
     el.btnPrevThemes.addEventListener('click', () => changeThemePage(-1));
     el.btnNextThemes.addEventListener('click', () => changeThemePage(1));
 
@@ -1537,7 +1828,7 @@
       if (e.code === 'Space') {
         e.preventDefault();
         startVoiceListening();
-      } else if (['1', '2', '3', '4', '5'].includes(e.key)) {
+      } else if (['1', '2', '3', '4', '5', '6'].includes(e.key)) {
         if (state.view === 'story') {
           const story = getActiveStoryObj();
           const node = story && story.nodes[state.storyNodeId];
@@ -1555,6 +1846,7 @@
       } else if (e.key.toLowerCase() === 'r') {
         if (state.view === 'quiz') replayQuizSound();
         else if (state.view === 'story') renderCurrentStoryNode(true);
+        else if (state.view === 'ask' && state.lastAskAnswer) say(state.lastAskAnswer);
         else if (state.activeSound) playAndExplainSound(state.activeSound);
       } else if (e.key.toLowerCase() === 'h' && state.view === 'quiz') {
         giveQuizHint();
