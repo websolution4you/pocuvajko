@@ -1021,7 +1021,7 @@
   function renderStoryArchive() {
     if (!el.storyArchiveGrid || !StoriesData) return;
     const ui = t();
-    const pastItems = StoriesData.getPastStoriesArchive(state.lang, 10);
+    const pastItems = StoriesData.getPastStoriesArchive(state.lang, 21);
     el.storyArchiveGrid.innerHTML = '';
 
     pastItems.forEach((item) => {

@@ -717,6 +717,505 @@
             question: 'Dobrú noc, kamarát! Povedz „ďalšia rozprávka“, ak chceš počuť iný príbeh, alebo „domov“.'
           }
         }
+      },
+
+      // ==================== 2. TÝŽDEŇ (7. 12. – 13. 12. 2026) ====================
+
+      // 8. PONDELOK (7. 12.)
+      {
+        id: 'macko_med',
+        dayIndex: 0,
+        availableFrom: '2026-12-07',
+        badge: 'Pondelok • Les a kamarátstvo',
+        emoji: '🐻',
+        image: 'images/stories/macko_med.svg',
+        title: 'O medveďovi Brumlíkovi a sladkom mede',
+        subtitle: 'Poučenie: O dobrotu sa delíme s kamarátmi a po sladkom si umyjeme zúbky.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: '1. kapitola',
+            emojis: '🐻🍯🌲',
+            segments: [
+              { soundBefore: 'macko', text: 'V hustom zelenom lese sa ráno zobudil dobrý medveď Brumlík a veľmi sa potešil teplému slniečku.' },
+              { soundBefore: 'kukulienka', text: 'Na konári práve zakukala jarná kukučka a pozdravila celý les.' }
+            ],
+            question: 'Kam sa má Brumlík vybrať hľadať sladké raňajky? K šumiacemu potôčiku, alebo na kvetinovú čistinku?',
+            choices: [
+              {
+                label: '🏞️ K šumiacemu potôčiku',
+                keywords: ['potok', 'potocik', 'voda', 'rieka', 'prva', 'jedna'],
+                reaction: 'Výborne, Brumlík sa vybral po machovej cestičke k čistému lesnému potôčiku!',
+                nextNode: 'potok'
+              },
+              {
+                label: '🌻 Na kvetinovú čistinku',
+                keywords: ['cistinka', 'luka', 'kvety', 'kvietky', 'druha', 'dva'],
+                reaction: 'Super, Brumlík vykročil na voňavú lesnú čistinku plnú farebných kvietkov!',
+                nextNode: 'potok'
+              }
+            ]
+          },
+          potok: {
+            chapter: '2. kapitola — Sladký poklad',
+            emojis: '🐝🏞️🍯',
+            segments: [
+              { soundBefore: 'potok', text: 'Pri potôčiku veselo žblnkala voda a Brumlík našiel plný džbánik voňavého medíku.' },
+              { soundBefore: 'vcielka', text: 'Okolo preletela usilovná včielka a priateľsky sa opýtala, či by jej Brumlík nedal trošku ochutnať.' }
+            ],
+            question: 'Čo urobí dobrý medveď Brumlík? Podelí sa so včielkou o medík, alebo si ho celý schová len pre seba?',
+            choices: [
+              {
+                label: '🤝 Podelí sa so včielkou',
+                keywords: ['podeli', 'deli', 'dat', 'vcielka', 'kamarat', 'prva', 'jedna'],
+                reaction: 'Krásne! Keď sa podelíme s kamarátom, radosť je hneď dvakrát väčšia!',
+                nextNode: 'zaver'
+              },
+              {
+                label: '🙈 Celý si ho schová',
+                keywords: ['schova', 'seba', 'neda', 'sam', 'druha', 'dva'],
+                reaction: 'Joj, samému by mu bolo smutno! Brumlík si spomenul, aké pekné je deliť sa, a hneď včielke ponúkol.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'Koniec a poučenie ⭐',
+            emojis: '🐻🚿✨',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'smiech', text: 'Obaja kamaráti sa veselo zasmiali a pochutnali si na sladkom medíku.' },
+              { soundBefore: 'sprcha', text: 'Potom si Brumlík umyl lepkavé labky aj zúbky čistou vodičkou. Poučenie: Keď sa podelíme s priateľmi a dbáme na čistotu, každý deň je sladký!' }
+            ],
+            question: 'Páčila sa ti rozprávka o Brumlíkovi? Povedz „ďalšia rozprávka“, alebo „domov“.'
+          }
+        }
+      },
+
+      // 9. UTOROK (8. 12. — DNES!)
+      {
+        id: 'kacka_rieka',
+        dayIndex: 1,
+        availableFrom: '2026-12-08',
+        badge: 'Utorok • Rodina a pomoc',
+        emoji: '🦆',
+        image: 'images/stories/kacka_rieka.svg',
+        title: 'O zvedavej kačičke a stratenom káčatku',
+        subtitle: 'Poučenie: Vždy držíme spolu s rodinou a pomáhame si.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: '1. kapitola',
+            emojis: '🦆🌊🌾',
+            segments: [
+              { soundBefore: 'kacka', text: 'Ráno pri rybníku zvolala mama kačička všetky svoje žlté káčatká na spoločné plávanie.' },
+              { soundBefore: 'potok', text: 'Voda v potôčiku príjemne šumela, lenže najmenšie káčatko Pipko sa zatúlalo za farebnou vážkou!' }
+            ],
+            question: 'Koho sa mama kačička opýta, či nevidel malé káčatko? Kučeravej kozičky na brehu, alebo ružového prasiatka?',
+            choices: [
+              {
+                label: '🐐 Kozičky na brehu',
+                keywords: ['koza', 'kozicka', 'breh', 'prva', 'jedna'],
+                reaction: 'Super, mama kačička zakývala na kozičku na zelenom brehu!',
+                nextNode: 'hladanie'
+              },
+              {
+                label: '🐷 Ružového prasiatka',
+                keywords: ['prasa', 'prasiatko', 'svinka', 'druha', 'dva'],
+                reaction: 'Výborne, mama kačička oslovila veselé prasiatko pri rákosí!',
+                nextNode: 'hladanie'
+              }
+            ]
+          },
+          hladanie: {
+            chapter: '2. kapitola — Spoločné hľadanie',
+            emojis: '🐐🐷🦆',
+            segments: [
+              { soundBefore: 'koza', text: 'Kozička z brehu veselo zamečala a ukázala smerom k vŕbe.' },
+              { soundBefore: 'prasiatko', text: 'Prasiatko v rákosí zbadalo žltú hlavičku malého káčatka Pipka!' }
+            ],
+            question: 'Čo má teraz Pipko sľúbiť mame kačičke? Že už bude vždy plávať blízko pri nej, alebo že znova odpláva samo?',
+            choices: [
+              {
+                label: '💛 Plávať blízko pri mame',
+                keywords: ['blizko', 'mama', 'mame', 'spolu', 'posluchat', 'prva', 'jedna'],
+                reaction: 'Presne tak! Pri mame a súrodencoch sme vždy v bezpečí.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '💨 Znova odplávať samo',
+                keywords: ['samo', 'odplavat', 'prec', 'druha', 'dva'],
+                reaction: 'Veru nie, samo v rákosí by sa znova stratilo! Pipko mame sľúbilo, že bude vždy držať spolu s rodinou.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'Koniec a poučenie ⭐',
+            emojis: '🦆👏💛',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'potlesk', text: 'Všetky zvieratká na brehu radostne zatlieskali, keď sa Pipko pritúlilo k mame.' },
+              { soundBefore: 'smiech', text: 'Spolu potom veselo doplávali až do hniezdočka. Poučenie: Keď držíme spolu s rodinou a pomáhame si, všetko dobre dopadne!' }
+            ],
+            question: 'Páčila sa ti rozprávka o kačičke? Povedz „ďalšia rozprávka“, alebo „domov“.'
+          }
+        }
+      },
+
+      // 10. STREDA (9. 12.)
+      {
+        id: 'bicykel_prilba',
+        dayIndex: 2,
+        availableFrom: '2026-12-09',
+        badge: 'Streda • Bezpečne na cestách',
+        emoji: '🚲',
+        image: 'images/stories/bicykel_prilba.svg',
+        title: 'O Kubkovi na novom bicykli',
+        subtitle: 'Poučenie: Na bicykel si vždy nasadíme prilbu a na ceste dávame pozor.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: '1. kapitola',
+            emojis: '🚲⛑️🌬️',
+            segments: [
+              { soundBefore: 'bicykel', text: 'Kubko dostal krásny nový bicykel s kovovým zvončekom a hneď si ho chcel vyskúšať.' },
+              { soundBefore: 'vietor', text: 'Vonku fúkal príjemný vetrík, no na stole ležala žltá cyklistická prilba.' }
+            ],
+            question: 'Čo si musí Kubko urobiť pred jazdou na bicykli? Nasadiť si pevnú prilbu na hlavu, alebo vyraziť bez prilby?',
+            choices: [
+              {
+                label: '⛑️ Nasadiť si prilbu',
+                keywords: ['prilba', 'prilbu', 'nasadit', 'hlava', 'bezpecie', 'prva', 'jedna'],
+                reaction: 'Skvelé rozhodnutie! Prilba vždy chráni našu hlavičku.',
+                nextNode: 'cesta'
+              },
+              {
+                label: '🧢 Ísť bez prilby',
+                keywords: ['bez', 'nechat', 'nejde', 'druha', 'dva'],
+                reaction: 'Pozor, bez prilby by si pri páde udrel hlavičku! Kubko si ju rýchlo nasadil a zapol remienok.',
+                nextNode: 'cesta'
+              }
+            ]
+          },
+          cesta: {
+            chapter: '2. kapitola — Na cyklotrase',
+            emojis: '🚲🚓🚗',
+            segments: [
+              { soundBefore: 'policia', text: 'Pri priechode stál pán policajt, ktorý pomáhal deťom bezpečne prejsť cez ulicu.' },
+              { soundBefore: 'auto', text: 'Všetky autíčka poslušne zastavili, keď pán policajt zdvihol ruku.' }
+            ],
+            question: 'Ako má Kubko prejsť cez priechod pre chodcov? Zosadnúť z bicykla a rozhliadnuť sa, alebo preletieť bez zastavenia?',
+            choices: [
+              {
+                label: '🚶 Zosadnúť a rozhliadnuť sa',
+                keywords: ['zosadnut', 'rozhliadnut', 'pozor', 'pomalicky', 'prva', 'jedna'],
+                reaction: 'Výborne! Cez priechod bicykel vždy tlačíme vedľa seba a pozeráme vľavo aj vpravo.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '💨 Preletieť rýchlo',
+                keywords: ['rychlo', 'preletiet', 'nezastavit', 'druha', 'dva'],
+                reaction: 'To by bolo nebezpečné! Kubko pekne zosadol, rozhliadol sa a prešiel bezpečne.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'Koniec a poučenie ⭐',
+            emojis: '🚲👏🏆',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'zvoncek', text: 'Kubko spokojne došiel domov ku kamarátom a veselo zazvonil pri bránke.' },
+              { soundBefore: 'potlesk', text: 'Pán policajt ho pochválil za vzornú jazdu. Poučenie: S prilbou na hlave a opatrnosťou na ceste je každý výlet bezpečný!' }
+            ],
+            question: 'Páčila sa ti rozprávka o Kubkovi? Povedz „ďalšia rozprávka“, alebo „domov“.'
+          }
+        }
+      },
+
+      // 11. ŠTVRTOK (10. 12.)
+      {
+        id: 'safari_slon',
+        dayIndex: 3,
+        availableFrom: '2026-12-10',
+        badge: 'Štvrtok • Zvieratká a príroda',
+        emoji: '🐘',
+        image: 'images/stories/safari_slon.svg',
+        title: 'O malom sloníkovi, ktorý hľadal vodu',
+        subtitle: 'Poučenie: Všetky zvieratká v prírode si pomáhajú a chránia vodu.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: '1. kapitola',
+            emojis: '🐘☀️🌴',
+            segments: [
+              { soundBefore: 'slon', text: 'V ďalekej slnečnej savane zatrúbil malý sloník Bimbo, lebo bol veľmi smädný.' },
+              { soundBefore: 'opica', text: 'Na vysokom strome zapišťala veselá opička a poradila mu, aby sa spolu vydali hľadať vodu.' }
+            ],
+            question: 'Kde môžu zvieratká nájsť čistú vodu? Pri veľkom jazere v údolí, alebo na suchej skale?',
+            choices: [
+              {
+                label: '🏞️ Pri veľkom jazere',
+                keywords: ['jazero', 'jazeru', 'voda', 'udolie', 'prva', 'jedna'],
+                reaction: 'Správne! Cestičkou popod stromy sa vybrali k veľkému jazeru.',
+                nextNode: 'lev'
+              },
+              {
+                label: '🪨 Na suchej skale',
+                keywords: ['skala', 'skale', 'sucha', 'druha', 'dva'],
+                reaction: 'Na suchej skale voda veru nie je! Bimbo s opičkou sa radšej pobrali dolu k jazeru.',
+                nextNode: 'lev'
+              }
+            ]
+          },
+          lev: {
+            chapter: '2. kapitola — Priateľstvo v savane',
+            emojis: '🦁🐦🐘',
+            segments: [
+              { soundBefore: 'lev', text: 'Pri ceste stretli silného leva, ktorý im ochotne ukázal najkratší chodník.' },
+              { soundBefore: 'kukulienka', text: 'Z oblohy im pritom spieval farebný vtáčik, ktorý zbadal prvé tmavé obláčiky.' }
+            ],
+            question: 'Ako má sloník poďakovať levovi a opičke za pomoc? Povedať im pekne ďakujem a napiť sa spolu, alebo odísť bez slova?',
+            choices: [
+              {
+                label: '💛 Povedať pekne ďakujem',
+                keywords: ['dakujem', 'podakovat', 'spolu', 'prva', 'jedna'],
+                reaction: 'Krásne! Slušné slovíčko ďakujem vždy vyčarí úsmev každému kamarátovi.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '🙈 Odísť bez slova',
+                keywords: ['odist', 'nic', 'nepovedat', 'druha', 'dva'],
+                reaction: 'To by kamarátov zarmútilo! Sloník im s úsmevom poďakoval a pozval ich k vode.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'Koniec a poučenie ⭐',
+            emojis: '🌧️🐘😂',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'dazd', text: 'Z obláčika spadol osviežujúci letný dáždik a naplnil celé jazierko čistou vodou.' },
+              { soundBefore: 'smiech', text: 'Všetky zvieratká sa radostne napili a zasmiali. Poučenie: Vodu si vždy vážime a dobrí kamaráti si navzájom pomáhajú!' }
+            ],
+            question: 'Páčila sa ti rozprávka o sloníkovi? Povedz „ďalšia rozprávka“, alebo „domov“.'
+          }
+        }
+      },
+
+      // 12. PIATOK (11. 12.)
+      {
+        id: 'hodiny_upratovanie',
+        dayIndex: 4,
+        availableFrom: '2026-12-11',
+        badge: 'Piatok • Poriadok a domov',
+        emoji: '🕰️',
+        image: 'images/stories/hodiny_upratovanie.svg',
+        title: 'O kukučkových hodinách a stratenom kľúčiku',
+        subtitle: 'Poučenie: Keď si izbičku pekne upraceme, každá vec má svoje miesto.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: '1. kapitola',
+            emojis: '🕰️🧹🏠',
+            segments: [
+              { soundBefore: 'hodiny', text: 'Staré kukučkové hodiny na stene zakukali, lebo stratili malý zlatý kľúčik na naťahovanie.' },
+              { soundBefore: 'vysavac', text: 'V izbičke bolo veľa rozhádzaných kociek a omrviniek, ktoré bolo treba upratať.' }
+            ],
+            question: 'Ako nájdeme stratený kľúčik v izbičke? Najprv pekne poupratujeme hračky na miesto, alebo ich rozhádžeme ešte viac?',
+            choices: [
+              {
+                label: '🧺 Pekne poupratovať',
+                keywords: ['upratat', 'poupratovat', 'upratovat', 'poriadok', 'prva', 'jedna'],
+                reaction: 'Výborne! Keď sa každá kocka vráti do krabice, izbička hneď zažiari.',
+                nextNode: 'hladanie'
+              },
+              {
+                label: '🤪 Rozhádzať ich viac',
+                keywords: ['rozhadzat', 'neporiadok', 'nie', 'druha', 'dva'],
+                reaction: 'V neporiadku by sa kľúčik skryl ešte hlbšie! Radšej sme pekne poskladali všetky hračky.',
+                nextNode: 'hladanie'
+              }
+            ]
+          },
+          hladanie: {
+            chapter: '2. kapitola — Prekvapenie za dverami',
+            emojis: '🚪🐱🗝️',
+            segments: [
+              { soundBefore: 'dvere', text: 'Zrazu niekto tichučko zaklopal na dvere izbičky.' },
+              { soundBefore: 'macka', text: 'Do dverí nakukla mačička Micka, ktorá našla ligotavý zlatý kľúčik pod uprataným koberčekom!' }
+            ],
+            question: 'Kam si uložíme zlatý kľúčik, aby sa už nikdy nestratil? Na stále miesto na poličku, alebo hocikam na zem?',
+            choices: [
+              {
+                label: '📌 Na stále miesto na poličku',
+                keywords: ['policku', 'miesto', 'ulozit', 'schovat', 'prva', 'jedna'],
+                reaction: 'Presne tak! Každá dôležitá vec má mať svoje stále miesto.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '🛋️ Hocikam na zem',
+                keywords: ['zem', 'hocikam', 'hodit', 'druha', 'dva'],
+                reaction: 'Na zemi by sme ho znova hľadali! Pekne sme ho zavesili na háčik pri hodinách.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'Koniec a poučenie ⭐',
+            emojis: '🎹🕰️👏',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'klavir', text: 'Hodiny znova veselo tikali a v čistej izbičke zahral klavír radostnú pesničku.' },
+              { soundBefore: 'potlesk', text: 'Všetci si za upratovanie zaslúžili veľký potlesk. Poučenie: V upratanej izbičke sa ľahšie hrá a nič sa v nej nestratí!' }
+            ],
+            question: 'Páčila sa ti rozprávka o hodinách? Povedz „ďalšia rozprávka“, alebo „domov“.'
+          }
+        }
+      },
+
+      // 13. SOBOTA (12. 12.)
+      {
+        id: 'delfin_more',
+        dayIndex: 5,
+        availableFrom: '2026-12-12',
+        badge: 'Sobota • More a odvaha',
+        emoji: '🐬',
+        image: 'images/stories/delfin_more.svg',
+        title: 'O odvážnom delfínovi a majáku',
+        subtitle: 'Poučenie: Pri mori aj v búrke zachováme pokoj a počúvame pomoc.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: '1. kapitola',
+            emojis: '🐬⛵🌊',
+            segments: [
+              { soundBefore: 'delfin', text: 'Nad modrými morskými vlnami vyskočil šikovný delfín Flip a veselo zapískal.' },
+              { soundBefore: 'lod', text: 'V diaľke však zbadal malú loďku, ktorej sa v hustej hmle pokazilo svetielko.' }
+            ],
+            question: 'Kam má delfín Flip naviesť stratenú loďku? K svietiacemu majáku na útese, alebo ďalej na šíre more?',
+            choices: [
+              {
+                label: '🗼 K svietiacemu majáku',
+                keywords: ['majak', 'majaku', 'svetlo', 'pristav', 'prva', 'jedna'],
+                reaction: 'Výborne! Silné svetlo majáka vždy ukazuje bezpečnú cestu do prístavu.',
+                nextNode: 'pomoc'
+              },
+              {
+                label: '🌊 Na šíre more',
+                keywords: ['sire', 'more', 'dalej', 'druha', 'dva'],
+                reaction: 'Tam by loďku zaniesli vlny ešte ďalej! Flip ju radšej nasmeroval k majáku.',
+                nextNode: 'pomoc'
+              }
+            ]
+          },
+          pomoc: {
+            chapter: '2. kapitola — Záchranári z oblohy',
+            emojis: '🌬️🚁⛵',
+            segments: [
+              { soundBefore: 'vietor', text: 'Silný morský vietor začal rozháňať hmlu nad hladinou.' },
+              { soundBefore: 'helikoptera', text: 'Z pobrežia priletel záchranársky vrtuľník, aby posvietil na cestu do prístavu.' }
+            ],
+            question: 'Čo majú urobiť námorníci na loďke, keď im vrtuľník a delfín pomáhajú? Pokojne počúvať pokyny, alebo robiť zmätok?',
+            choices: [
+              {
+                label: '🧭 Pokojne počúvať pokyny',
+                keywords: ['pokojne', 'pocuvat', 'pokyny', 'klud', 'prva', 'jedna'],
+                reaction: 'Presne tak! Keď zachováme pokoj, každá pomoc je rýchla a bezpečná.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '😱 Robiť zmätok',
+                keywords: ['zmatok', 'kricat', 'behat', 'druha', 'dva'],
+                reaction: 'Zmätok by nikomu nepomohol! Posádka sa zhlboka nadýchla a počúvala záchranárov.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'Koniec a poučenie ⭐',
+            emojis: '🎺🐬😂',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'trubka', text: 'V prístave zaznela slávnostná fanfára na privítanie bezpečne vrátenej loďky.' },
+              { soundBefore: 'smiech', text: 'Delfín Flip radostne vyskočil a všetci sa zasmiali. Poučenie: Odvaha a pokojná myseľ pomôžu prekonať každú prekážku!' }
+            ],
+            question: 'Páčila sa ti rozprávka o delfínovi? Povedz „ďalšia rozprávka“, alebo „domov“.'
+          }
+        }
+      },
+
+      // 14. NEDEĽA (13. 12.)
+      {
+        id: 'organ_zima',
+        dayIndex: 6,
+        availableFrom: '2026-12-13',
+        badge: 'Nedeľa • Zima a láskavosť',
+        emoji: '🎹',
+        image: 'images/stories/organ_zima.svg',
+        title: 'O zimnom zvonení a čarovnom organe',
+        subtitle: 'Poučenie: Hudba a láskavé slovo zahrejú srdiečko aj v najväčšej zime.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: '1. kapitola',
+            emojis: '❄️🦉🌬️',
+            segments: [
+              { soundBefore: 'vietor', text: 'Bol mrazivý zimný večer a z oblohy sa tichučko sypali jemné snehové vločky.' },
+              { soundBefore: 'sova', text: 'Na streche starého kostolíka zahúkala sovička, ktorá počúvala šumenie zimy.' }
+            ],
+            question: 'Kam sa majú zvieratká ísť zohriať v takejto zime? Do teplého úkrytu s priateľmi, alebo ostať na mraze?',
+            choices: [
+              {
+                label: '🏡 Do teplého úkrytu',
+                keywords: ['teplo', 'tepleho', 'ukryt', 'dnu', 'kostolik', 'prva', 'jedna'],
+                reaction: 'Správne! V teple a medzi kamarátmi je zima hneď príjemnejšia.',
+                nextNode: 'koncert'
+              },
+              {
+                label: '🥶 Ostať na mraze',
+                keywords: ['mraz', 'zima', 'vonku', 'ostat', 'druha', 'dva'],
+                reaction: 'Vonku by im bola veľká zima na labky! Rýchlo sa vybrali k teplým dverám.',
+                nextNode: 'koncert'
+              }
+            ]
+          },
+          koncert: {
+            chapter: '2. kapitola — Sviatočné tóny',
+            emojis: '🐺🚪🎹',
+            segments: [
+              { soundBefore: 'vlk', text: 'Z diaľky bolo počuť smutné zavýjanie osamelého lesného vĺčika.' },
+              { soundBefore: 'dvere', text: 'O chvíľu niekto slušne zaklopal na dvere — bol to vĺčik, ktorý chcel len teplé slovíčko!' }
+            ],
+            question: 'Ako privítame vĺčika pri dverách? Láskavo ho pozveme dnu do tepla, alebo pred ním zabuchneme dvere?',
+            choices: [
+              {
+                label: '💛 Láskavo ho pozvať dnu',
+                keywords: ['pozvat', 'dnu', 'laskavo', 'otvorit', 'vitaj', 'prva', 'jedna'],
+                reaction: 'Nádherné! Láskavosť dokáže roztopiť aj ten najchladnejší ľad.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '🚫 Zabuchnúť dvere',
+                keywords: ['zabuchnut', 'zavriet', 'nie', 'druha', 'dva'],
+                reaction: 'Veru nie, nikoho nenecháme v mraze samého! S úsmevom sme vĺčika pozvali k nám.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'Koniec a poučenie ⭐',
+            emojis: '🎹👏❄️',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'organ', text: 'Vtom sa rozozvučal mohutný slávnostný organ, ktorý naplnil celú sieň krásnou hudbou.' },
+              { soundBefore: 'potlesk', text: 'Všetci dojatí zatlieskali a v srdiečkach im bolo príjemne teplo. Poučenie: Hudba a láskavé srdce zahrejú aj v tej najväčšej zime!' }
+            ],
+            question: 'Páčila sa ti nedeľná rozprávka? Povedz „ďalšia rozprávka“, alebo „domov“.'
+          }
+        }
       }
     ],
 
@@ -1296,6 +1795,498 @@
               { text: 'Moral: A tidy room, warm shower, and clean teeth bring the sweetest dreams!' }
             ],
             question: 'Good night, friend! Say "next story" or "home".'
+          }
+        }
+      },
+
+      // ==================== WEEK 2 (Dec 7 – Dec 13, 2026) ====================
+
+      {
+        id: 'macko_med',
+        dayIndex: 0,
+        availableFrom: '2026-12-07',
+        badge: 'Monday • Forest & Sharing',
+        emoji: '🐻',
+        image: 'images/stories/macko_med.svg',
+        title: 'Brumlík the Bear and Sweet Honey',
+        subtitle: 'Moral: Sharing treats with friends makes every day sweeter.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: 'Chapter 1',
+            emojis: '🐻🍯🌲',
+            segments: [
+              { soundBefore: 'macko', text: 'Deep in the green forest, friendly bear Brumlík woke up to the warm morning sun.' },
+              { soundBefore: 'kukulienka', text: 'High on a branch, a cheerful cuckoo bird sang hello to the woods.' }
+            ],
+            question: 'Where should Brumlík look for a sweet breakfast? By the babbling stream, or on the flower meadow?',
+            choices: [
+              {
+                label: '🏞️ By the babbling stream',
+                keywords: ['stream', 'water', 'brook', 'one', 'first'],
+                reaction: 'Great! Brumlík walked along the mossy trail to the clear forest stream.',
+                nextNode: 'potok'
+              },
+              {
+                label: '🌻 On the flower meadow',
+                keywords: ['meadow', 'flower', 'flowers', 'two', 'second'],
+                reaction: 'Awesome! Brumlík stepped onto the sunny flower meadow.',
+                nextNode: 'potok'
+              }
+            ]
+          },
+          potok: {
+            chapter: 'Chapter 2 — A Sweet Treasure',
+            emojis: '🐝🏞️🍯',
+            segments: [
+              { soundBefore: 'potok', text: 'Water danced merrily over smooth stones, and Brumlík found a big jar of golden honey.' },
+              { soundBefore: 'vcielka', text: 'A busy bee flew over and politely asked if she could have a tiny taste.' }
+            ],
+            question: 'What should kind Brumlík do? Share the honey with the bee, or hide it all for himself?',
+            choices: [
+              {
+                label: '🤝 Share with the bee',
+                keywords: ['share', 'give', 'bee', 'kind', 'one', 'first'],
+                reaction: 'Wonderful! Sharing a treat with a friend brings twice the joy!',
+                nextNode: 'zaver'
+              },
+              {
+                label: '🙈 Hide it all',
+                keywords: ['hide', 'keep', 'alone', 'two', 'second'],
+                reaction: 'Eating alone feels lonely! Brumlík happily shared his honey with the little bee.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'The End ⭐',
+            emojis: '🐻🚿✨',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'smiech', text: 'Both friends laughed happily as they enjoyed the sweet honey.' },
+              { soundBefore: 'sprcha', text: 'Then Brumlík washed his sticky paws with clean water. Moral: Sharing with friends and keeping clean makes every day bright!' }
+            ],
+            question: 'Did you like Brumlík’s story? Say "next story" or "home".'
+          }
+        }
+      },
+
+      {
+        id: 'kacka_rieka',
+        dayIndex: 1,
+        availableFrom: '2026-12-08',
+        badge: 'Tuesday • Family & Helping',
+        emoji: '🦆',
+        image: 'images/stories/kacka_rieka.svg',
+        title: 'The Curious Duckling by the Pond',
+        subtitle: 'Moral: Stay close to your family and help each other.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: 'Chapter 1',
+            emojis: '🦆🌊🌾',
+            segments: [
+              { soundBefore: 'kacka', text: 'At the pond, mother duck called all her fluffy yellow ducklings for a morning swim.' },
+              { soundBefore: 'potok', text: 'The stream babbled gently, but tiny duckling Pipko wandered off chasing a dragonfly!' }
+            ],
+            question: 'Who should mother duck ask for help? The curly goat on the bank, or the pink piggy?',
+            choices: [
+              {
+                label: '🐐 The goat on the bank',
+                keywords: ['goat', 'bank', 'one', 'first'],
+                reaction: 'Great! Mother duck waved to the friendly goat on the green bank.',
+                nextNode: 'hladanie'
+              },
+              {
+                label: '🐷 The pink piggy',
+                keywords: ['pig', 'piggy', 'two', 'second'],
+                reaction: 'Awesome! Mother duck asked the cheerful piggy near the reeds.',
+                nextNode: 'hladanie'
+              }
+            ]
+          },
+          hladanie: {
+            chapter: 'Chapter 2 — Searching Together',
+            emojis: '🐐🐷🦆',
+            segments: [
+              { soundBefore: 'koza', text: 'The goat bleated cheerfully and pointed toward the willow tree.' },
+              { soundBefore: 'prasiatko', text: 'The piggy spotted a fluffy yellow head peeking out of the reeds!' }
+            ],
+            question: 'What should Pipko promise mother duck now? Always swim close to mom, or wander off alone again?',
+            choices: [
+              {
+                label: '💛 Swim close to mom',
+                keywords: ['close', 'mom', 'mother', 'together', 'stay', 'one', 'first'],
+                reaction: 'Yes! Staying close to family keeps us safe and happy.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '💨 Wander off alone',
+                keywords: ['alone', 'away', 'wander', 'two', 'second'],
+                reaction: 'Oh no, getting lost is scary! Pipko promised to always stay close to mom.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'The End ⭐',
+            emojis: '🦆👏💛',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'potlesk', text: 'All the animals on the bank clapped with joy as Pipko hugged mother duck.' },
+              { soundBefore: 'smiech', text: 'Together they swam happily back to their nest. Moral: Staying together and helping one another always brings us home!' }
+            ],
+            question: 'Did you enjoy the duckling’s story? Say "next story" or "home".'
+          }
+        }
+      },
+
+      {
+        id: 'bicykel_prilba',
+        dayIndex: 2,
+        availableFrom: '2026-12-09',
+        badge: 'Wednesday • Road Safety',
+        emoji: '🚲',
+        image: 'images/stories/bicykel_prilba.svg',
+        title: 'Kubko’s New Bicycle Ride',
+        subtitle: 'Moral: Always wear a helmet and be careful when crossing the street.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: 'Chapter 1',
+            emojis: '🚲⛑️🌬️',
+            segments: [
+              { soundBefore: 'bicykel', text: 'Kubko got a shiny new bicycle with a bright metal bell and could not wait to ride it.' },
+              { soundBefore: 'vietor', text: 'A gentle breeze blew outside, and a bright yellow helmet sat on the table.' }
+            ],
+            question: 'What must Kubko do before riding? Put on his sturdy helmet, or ride without a helmet?',
+            choices: [
+              {
+                label: '⛑️ Put on his helmet',
+                keywords: ['helmet', 'wear', 'head', 'safe', 'one', 'first'],
+                reaction: 'Smart choice! A helmet always protects our head.',
+                nextNode: 'cesta'
+              },
+              {
+                label: '🧢 Ride without a helmet',
+                keywords: ['without', 'no', 'leave', 'two', 'second'],
+                reaction: 'Wait, riding without a helmet is unsafe! Kubko quickly put it on and buckled the strap.',
+                nextNode: 'cesta'
+              }
+            ]
+          },
+          cesta: {
+            chapter: 'Chapter 2 — At the Crosswalk',
+            emojis: '🚲🚓🚗',
+            segments: [
+              { soundBefore: 'policia', text: 'At the crosswalk, a friendly police officer helped children cross safely.' },
+              { soundBefore: 'auto', text: 'All the cars stopped politely when the officer raised a hand.' }
+            ],
+            question: 'How should Kubko cross the street? Step off the bike and look both ways, or zoom straight across?',
+            choices: [
+              {
+                label: '🚶 Step off and look both ways',
+                keywords: ['step', 'look', 'walk', 'careful', 'one', 'first'],
+                reaction: 'Awesome! We always walk our bike across the crosswalk and look left and right.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '💨 Zoom straight across',
+                keywords: ['zoom', 'fast', 'straight', 'two', 'second'],
+                reaction: 'That would be risky! Kubko stepped off, looked both ways, and crossed safely.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'The End ⭐',
+            emojis: '🚲👏🏆',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'zvoncek', text: 'Kubko arrived at his friend’s gate and rang the bell cheerfully.' },
+              { soundBefore: 'potlesk', text: 'Everyone praised him for riding safely. Moral: With a helmet and careful eyes, every ride is fun and safe!' }
+            ],
+            question: 'Did you like Kubko’s ride? Say "next story" or "home".'
+          }
+        }
+      },
+
+      {
+        id: 'safari_slon',
+        dayIndex: 3,
+        availableFrom: '2026-12-10',
+        badge: 'Thursday • Animals & Nature',
+        emoji: '🐘',
+        image: 'images/stories/safari_slon.svg',
+        title: 'Little Elephant Looking for Water',
+        subtitle: 'Moral: Animals help each other and cherish clean water.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: 'Chapter 1',
+            emojis: '🐘☀️🌴',
+            segments: [
+              { soundBefore: 'slon', text: 'Across the sunny savanna, little elephant Bimbo trumpeted because he was very thirsty.' },
+              { soundBefore: 'opica', text: 'High in a tree, a playful monkey chattered and offered to help look for water.' }
+            ],
+            question: 'Where can they find fresh water? At the big lake in the valley, or on a dry rock?',
+            choices: [
+              {
+                label: '🏞️ At the big lake',
+                keywords: ['lake', 'water', 'valley', 'one', 'first'],
+                reaction: 'Right! They followed the shady path toward the big blue lake.',
+                nextNode: 'lev'
+              },
+              {
+                label: '🪨 On a dry rock',
+                keywords: ['rock', 'dry', 'stone', 'two', 'second'],
+                reaction: 'There is no water on a dry rock! Bimbo and the monkey headed down to the lake instead.',
+                nextNode: 'lev'
+              }
+            ]
+          },
+          lev: {
+            chapter: 'Chapter 2 — Savanna Friends',
+            emojis: '🦁🐦🐘',
+            segments: [
+              { soundBefore: 'lev', text: 'Along the way they met a kind lion who showed them the shortest trail.' },
+              { soundBefore: 'kukulienka', text: 'A forest bird sang overhead as dark rain clouds began to gather.' }
+            ],
+            question: 'How should Bimbo thank the lion and the monkey? Say thank you kindly, or walk away silently?',
+            choices: [
+              {
+                label: '💛 Say thank you kindly',
+                keywords: ['thank', 'thanks', 'kindly', 'together', 'one', 'first'],
+                reaction: 'Lovely! A kind thank you always brings a big smile.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '🙈 Walk away silently',
+                keywords: ['walk', 'silent', 'nothing', 'two', 'second'],
+                reaction: 'That would make friends sad! Bimbo smiled and thanked them warmly.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'The End ⭐',
+            emojis: '🌧️🐘😂',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'dazd', text: 'A refreshing summer rain fell from the clouds and filled the lake with cool water.' },
+              { soundBefore: 'smiech', text: 'All the animals drank happily and laughed together. Moral: Clean water is precious, and good friends always help each other!' }
+            ],
+            question: 'Did you enjoy Bimbo’s story? Say "next story" or "home".'
+          }
+        }
+      },
+
+      {
+        id: 'hodiny_upratovanie',
+        dayIndex: 4,
+        availableFrom: '2026-12-11',
+        badge: 'Friday • Tidying Up',
+        emoji: '🕰️',
+        image: 'images/stories/hodiny_upratovanie.svg',
+        title: 'The Cuckoo Clock and the Lost Key',
+        subtitle: 'Moral: When we tidy our room, everything has its proper place.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: 'Chapter 1',
+            emojis: '🕰️🧹🏠',
+            segments: [
+              { soundBefore: 'hodiny', text: 'The old cuckoo clock on the wall chimed softly because its tiny golden winding key was missing.' },
+              { soundBefore: 'vysavac', text: 'Blocks and crumbs were scattered across the rug, so it was time to tidy up.' }
+            ],
+            question: 'How can we find the lost key? Tidy up the toys neatly first, or make an even bigger mess?',
+            choices: [
+              {
+                label: '🧺 Tidy up neatly',
+                keywords: ['tidy', 'clean', 'toys', 'neat', 'one', 'first'],
+                reaction: 'Great! As every block went back into the box, the room began to shine.',
+                nextNode: 'hladanie'
+              },
+              {
+                label: '🤪 Make a bigger mess',
+                keywords: ['mess', 'throw', 'no', 'two', 'second'],
+                reaction: 'A bigger mess only hides things deeper! So we neatly put every toy away.',
+                nextNode: 'hladanie'
+              }
+            ]
+          },
+          hladanie: {
+            chapter: 'Chapter 2 — A Knock at the Door',
+            emojis: '🚪🐱🗝️',
+            segments: [
+              { soundBefore: 'dvere', text: 'Suddenly someone knocked politely on the bedroom door.' },
+              { soundBefore: 'macka', text: 'In walked kitty Micka, who spotted the shiny golden key right under the neat rug!' }
+            ],
+            question: 'Where should we keep the golden key now? On a special hook by the clock, or anywhere on the floor?',
+            choices: [
+              {
+                label: '📌 On a special hook',
+                keywords: ['hook', 'place', 'shelf', 'keep', 'one', 'first'],
+                reaction: 'Yes! Important things belong in their special spot.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '🛋️ Anywhere on the floor',
+                keywords: ['floor', 'anywhere', 'drop', 'two', 'second'],
+                reaction: 'On the floor it would get lost again! We hung it neatly right beside the clock.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'The End ⭐',
+            emojis: '🎹🕰️👏',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'klavir', text: 'The clock ticked happily again as a cheerful piano tune filled the tidy room.' },
+              { soundBefore: 'potlesk', text: 'Everyone cheered for a job well done. Moral: In a tidy room, nothing gets lost and playtime is even better!' }
+            ],
+            question: 'Did you like the clock’s story? Say "next story" or "home".'
+          }
+        }
+      },
+
+      {
+        id: 'delfin_more',
+        dayIndex: 5,
+        availableFrom: '2026-12-12',
+        badge: 'Saturday • Sea & Courage',
+        emoji: '🐬',
+        image: 'images/stories/delfin_more.svg',
+        title: 'Brave Dolphin Flip and the Lighthouse',
+        subtitle: 'Moral: Stay calm by the sea and listen to helpers.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: 'Chapter 1',
+            emojis: '🐬⛵🌊',
+            segments: [
+              { soundBefore: 'delfin', text: 'Brave dolphin Flip leaped high over the blue waves and whistled cheerfully.' },
+              { soundBefore: 'lod', text: 'Farther out, he spotted a little boat whose lantern had gone out in the fog.' }
+            ],
+            question: 'Where should Flip guide the boat? Toward the bright lighthouse, or out into the open sea?',
+            choices: [
+              {
+                label: '🗼 Toward the lighthouse',
+                keywords: ['lighthouse', 'light', 'harbor', 'one', 'first'],
+                reaction: 'Great choice! The lighthouse beam always shows the safe way home.',
+                nextNode: 'pomoc'
+              },
+              {
+                label: '🌊 Out to open sea',
+                keywords: ['open', 'sea', 'far', 'two', 'second'],
+                reaction: 'The open sea would carry them farther away! Flip guided them toward the lighthouse.',
+                nextNode: 'pomoc'
+              }
+            ]
+          },
+          pomoc: {
+            chapter: 'Chapter 2 — Rescue from the Sky',
+            emojis: '🌬️🚁⛵',
+            segments: [
+              { soundBefore: 'vietor', text: 'A strong sea wind began clearing the thick fog over the water.' },
+              { soundBefore: 'helikoptera', text: 'A rescue helicopter flew from the shore to shine a bright light toward the harbor.' }
+            ],
+            question: 'What should the sailors do while helpers guide them? Listen calmly to instructions, or panic?',
+            choices: [
+              {
+                label: '🧭 Listen calmly',
+                keywords: ['calm', 'calmly', 'listen', 'one', 'first'],
+                reaction: 'Exactly! Staying calm helps every rescue succeed safely.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '😱 Panic and shout',
+                keywords: ['panic', 'shout', 'mess', 'two', 'second'],
+                reaction: 'Panicking never helps! The crew took a deep breath and listened carefully.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'The End ⭐',
+            emojis: '🎺🐬😂',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'trubka', text: 'At the harbor, a joyful trumpet fanfare welcomed the boat safely home.' },
+              { soundBefore: 'smiech', text: 'Flip leaped with joy and everyone laughed. Moral: Courage and a calm heart help us overcome any storm!' }
+            ],
+            question: 'Did you enjoy Flip’s adventure? Say "next story" or "home".'
+          }
+        }
+      },
+
+      {
+        id: 'organ_zima',
+        dayIndex: 6,
+        availableFrom: '2026-12-13',
+        badge: 'Sunday • Winter & Kindness',
+        emoji: '🎹',
+        image: 'images/stories/organ_zima.svg',
+        title: 'Winter Snow and the Grand Pipe Organ',
+        subtitle: 'Moral: Music and a kind word warm our hearts even in winter.',
+        startNode: 'uvod',
+        nodes: {
+          uvod: {
+            chapter: 'Chapter 1',
+            emojis: '❄️🦉🌬️',
+            segments: [
+              { soundBefore: 'vietor', text: 'It was a frosty winter evening as soft snowflakes drifted gently from the sky.' },
+              { soundBefore: 'sova', text: 'On the roof of an old hall, a wise owl hooted softly in the quiet snow.' }
+            ],
+            question: 'Where should the forest animals go in the freezing cold? Inside a warm shelter together, or stay out in the frost?',
+            choices: [
+              {
+                label: '🏡 Inside a warm shelter',
+                keywords: ['warm', 'shelter', 'inside', 'one', 'first'],
+                reaction: 'Right! Winter feels cozy when we share a warm room with friends.',
+                nextNode: 'koncert'
+              },
+              {
+                label: '🥶 Stay out in the frost',
+                keywords: ['frost', 'cold', 'outside', 'stay', 'two', 'second'],
+                reaction: 'Their paws would freeze outside! They hurried toward the warm doorway.',
+                nextNode: 'koncert'
+              }
+            ]
+          },
+          koncert: {
+            chapter: 'Chapter 2 — A Winter Visitor',
+            emojis: '🐺🚪🎹',
+            segments: [
+              { soundBefore: 'vlk', text: 'In the distance, a lonely forest wolf howled softly in the snow.' },
+              { soundBefore: 'dvere', text: 'Soon there was a polite knock at the door — it was the wolf hoping for a warm greeting!' }
+            ],
+            question: 'How should we welcome the wolf? Invite him inside kindly, or slam the door shut?',
+            choices: [
+              {
+                label: '💛 Invite him inside kindly',
+                keywords: ['invite', 'inside', 'kind', 'welcome', 'open', 'one', 'first'],
+                reaction: 'Beautiful! Kindness can melt even the coldest winter ice.',
+                nextNode: 'zaver'
+              },
+              {
+                label: '🚫 Slam the door',
+                keywords: ['slam', 'shut', 'close', 'no', 'two', 'second'],
+                reaction: 'We never leave anyone out in the cold! Everyone smiled and welcomed the wolf inside.',
+                nextNode: 'zaver'
+              }
+            ]
+          },
+          zaver: {
+            chapter: 'The End ⭐',
+            emojis: '🎹👏❄️',
+            isEnd: true,
+            segments: [
+              { soundBefore: 'organ', text: 'Then a grand pipe organ began to play, filling the whole hall with warm, solemn music.' },
+              { soundBefore: 'potlesk', text: 'Everyone clapped warmly together. Moral: Music and a kind heart bring warmth even on the coldest winter night!' }
+            ],
+            question: 'Did you enjoy Sunday’s fairy tale? Say "next story" or "home".'
           }
         }
       }

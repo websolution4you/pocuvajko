@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="65%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="16" fill="url(#bg)"/>
+  <!-- Stars & Moon -->
+  <circle cx="52" cy="34" r="14" fill="#fef08a"/>
+  <circle cx="254" cy="32" r="2.5" fill="#ffffff"/>
+  <circle cx="282" cy="52" r="2" fill="#ffffff"/>
+  <circle cx="110" cy="26" r="2" fill="#ffffff"/>
+  <!-- Snowy ground -->
+  <path d="M0 136 Q90 124 180 138 T320 132 L320 180 L0 180 Z" fill="#f8fafc"/>
+  <!-- Organ pipes -->
+  <rect x="116" y="68" width="88" height="72" rx="6" fill="#78350f"/>
+  <rect x="124" y="44" width="10" height="58" rx="3" fill="#fde047"/>
+  <rect x="138" y="34" width="10" height="68" rx="3" fill="#facc15"/>
+  <rect x="155" y="26" width="10" height="76" rx="3" fill="#fde047"/>
+  <rect x="172" y="34" width="10" height="68" rx="3" fill="#facc15"/>
+  <rect x="186" y="44" width="10" height="58" rx="3" fill="#fde047"/>
+  <rect x="128" y="108" width="64" height="12" rx="2" fill="#ffffff"/>
+  <!-- Snowflakes -->
+  <circle cx="76" cy="86" r="3" fill="#e0f2fe"/>
+  <circle cx="242" cy="96" r="3.5" fill="#e0f2fe"/>
+  <circle cx="272" cy="78" r="2.5" fill="#e0f2fe"/>
+</svg>

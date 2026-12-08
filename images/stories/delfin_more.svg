@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="60%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="16" fill="url(#bg)"/>
+  <!-- Lighthouse -->
+  <polygon points="56,126 66,46 84,46 94,126" fill="#f8fafc"/>
+  <rect x="64" y="66" width="22" height="14" fill="#ef4444"/>
+  <rect x="61" y="92" width="28" height="14" fill="#ef4444"/>
+  <rect x="64" y="34" width="22" height="12" fill="#fde047"/>
+  <polygon points="60,34 75,20 90,34" fill="#ef4444"/>
+  <!-- Waves -->
+  <path d="M0 128 Q40 116 80 128 T160 128 T240 128 T320 128 L320 180 L0 180 Z" fill="#0ea5e9"/>
+  <path d="M0 144 Q45 134 90 144 T180 144 T270 144 T320 144 L320 180 L0 180 Z" fill="#0284c7"/>
+  <!-- Dolphin leaping -->
+  <path d="M160 132 Q185 82 232 104 Q246 112 248 124 Q228 118 208 118 Q186 118 160 132 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+  <polygon points="196,95 204,80 212,96" fill="#0284c7"/>
+  <circle cx="234" cy="110" r="2.2" fill="#0f172a"/>
+</svg>

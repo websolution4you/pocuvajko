@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="16" fill="url(#bg)"/>
+  <circle cx="56" cy="36" r="18" fill="#fde047"/>
+  <!-- Meadow banks -->
+  <path d="M0 105 Q95 92 180 108 T320 102 L320 180 L0 180 Z" fill="#22c55e"/>
+  <!-- Stream / Pond -->
+  <path d="M0 128 Q100 112 200 130 T320 124 L320 180 L0 180 Z" fill="#0ea5e9"/>
+  <path d="M40 146 Q85 140 130 146" stroke="#bae6fd" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M190 156 Q240 150 285 156" stroke="#bae6fd" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- Mother duck -->
+  <ellipse cx="132" cy="134" rx="26" ry="15" fill="#fef08a"/>
+  <circle cx="152" cy="116" r="12" fill="#22c55e"/>
+  <polygon points="163,115 176,119 163,122" fill="#f97316"/>
+  <circle cx="155" cy="113" r="2.3" fill="#0f172a"/>
+  <!-- Duckling -->
+  <ellipse cx="198" cy="140" rx="13" ry="9" fill="#fde047"/>
+  <circle cx="207" cy="130" r="7.5" fill="#fde047"/>
+  <polygon points="214,129 222,131 214,133" fill="#f97316"/>
+  <circle cx="209" cy="128" r="1.8" fill="#0f172a"/>
+  <!-- Reeds -->
+  <line x1="28" y1="128" x2="24" y2="88" stroke="#15803d" stroke-width="3"/>
+  <ellipse cx="24" cy="90" rx="4" ry="9" fill="#78350f"/>
+  <line x1="288" y1="128" x2="292" y2="90" stroke="#15803d" stroke-width="3"/>
+  <ellipse cx="292" cy="92" rx="4" ry="9" fill="#78350f"/>
+</svg>

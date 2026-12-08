@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="65%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="16" fill="url(#bg)"/>
+  <circle cx="272" cy="34" r="20" fill="#fde047"/>
+  <path d="M0 132 Q80 108 160 128 T320 126 L320 180 L0 180 Z" fill="#16a34a"/>
+  <path d="M0 148 Q120 132 220 150 T320 146 L320 180 L0 180 Z" fill="#15803d"/>
+  <!-- Stream -->
+  <path d="M235 180 Q255 152 295 140 L320 140 L320 180 Z" fill="#38bdf8" opacity="0.85"/>
+  <!-- Pine trees -->
+  <polygon points="44,128 66,64 88,128" fill="#14532d"/>
+  <polygon points="82,132 100,78 118,132" fill="#166534"/>
+  <!-- Bear Brumlik -->
+  <circle cx="145" cy="94" r="24" fill="#78350f"/>
+  <circle cx="127" cy="76" r="8" fill="#78350f"/>
+  <circle cx="163" cy="76" r="8" fill="#78350f"/>
+  <circle cx="127" cy="76" r="4" fill="#d97706"/>
+  <circle cx="163" cy="76" r="4" fill="#d97706"/>
+  <ellipse cx="145" cy="134" rx="28" ry="26" fill="#78350f"/>
+  <ellipse cx="145" cy="136" rx="16" ry="18" fill="#b45309"/>
+  <ellipse cx="145" cy="100" rx="11" ry="8" fill="#fde68a"/>
+  <circle cx="145" cy="97" r="3.5" fill="#1e293b"/>
+  <circle cx="137" cy="89" r="2.8" fill="#1e293b"/>
+  <circle cx="153" cy="89" r="2.8" fill="#1e293b"/>
+  <!-- Honey pot -->
+  <ellipse cx="195" cy="142" rx="18" ry="16" fill="#d97706"/>
+  <rect x="181" y="124" width="28" height="7" rx="3" fill="#f59e0b"/>
+  <path d="M184 131 Q190 140 195 131 Q201 139 206 131" fill="#fde047"/>
+  <!-- Bee -->
+  <ellipse cx="228" cy="86" rx="8" ry="5.5" fill="#facc15"/>
+  <ellipse cx="226" cy="80" rx="4" ry="5" fill="#e0f2fe" opacity="0.85"/>
+  <line x1="227" y1="81" x2="227" y2="91" stroke="#1e293b" stroke-width="2"/>
+  <line x1="231" y1="82" x2="231" y2="90" stroke="#1e293b" stroke-width="2"/>
+</svg>
