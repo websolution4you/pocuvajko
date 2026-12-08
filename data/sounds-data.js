@@ -724,7 +724,7 @@
       "haha",
       "chichi"
     ],
-    "audioFile": "freesound_community-aukward-smile-38707.mp3",
+    "audioFile": "freesound_community-kids-laugh-45357.mp3",
     "audioUrls": [],
     "synthType": "",
     "fact": "To bol veselý smiech! Keď máme dobrú náladu, hráme sa s kamarátmi alebo počujeme niečo vtipné, smejeme sa ha-ha-ha a hneď je okolo nás veselšie.",
