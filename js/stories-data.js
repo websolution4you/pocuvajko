@@ -2399,11 +2399,13 @@
     const items = [];
     for (let i = 1; i <= daysBack; i++) {
       const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+      const dateKey = toDateKey(d);
+      if (dateKey < '2026-11-30') break;
       const story = getStoryForDate(d, lang);
       if (!story || !isStoryUnlocked(story, now)) continue;
       items.push({
         date: d,
-        dateKey: toDateKey(d),
+        dateKey,
         dayName: d.toLocaleDateString(locale, { weekday: 'long' }),
         shortDate: `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}`,
         story
