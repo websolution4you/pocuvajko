@@ -251,8 +251,8 @@ async function askOpenAiForChild(question, lang = 'sk', activeSoundName = '', en
   }
 
   const targetLang = lang === 'en' ? 'en' : 'sk';
-  const preferredModel = env.OPENAI_MODEL || 'gpt-4o-mini';
-  const modelsToTry = [...new Set([preferredModel, 'gpt-4.1-mini'])];
+  const preferredModel = env.OPENAI_MODEL || 'gpt-4.1-mini';
+  const modelsToTry = [...new Set([preferredModel, 'gpt-4o-mini'])];
 
   const systemPrompt = targetLang === 'sk'
     ? 'Si Počúvajko, láskavý a múdry hlasový kamarát pre deti v škôlke (3 až 6 rokov), vrátane nevidiacich detí. Odpovedáš výhradne v čistej, prirodzenej slovenčine (bez čechizmov).\nPravidlá:\n1. Ak vstup nedáva zmysel (náhodný šum z mikrofónu, útržok slova) alebo je téma nevhodná pre malé deti (násilie, strašenie, politika, dospelé témy), vráť len JSON: {"isValidQuestion": false}.\n2. Ak ide o zvedavú detskú otázku, vráť JSON:\n{\n  "isValidQuestion": true,\n  "title": "Krátky názov témy (3 až 6 slov)",\n  "answer": "Láskavá, zrozumiteľná odpoveď pre 5-ročné dieťa v 1 až 2 krátkych vetách, MAXIMÁLNE 185 znakov! Bez emoji, bez odrážok, čísla píš slovom (napr. štyri).",\n  "questions": ["4 rôzne krátke formulácie tej istej otázky malými písmenami bez otáznika"],\n  "keywords": ["3 až 5 viacslovných kľúčových spojení presne k tejto otázke, napr. \'dlhy krk\', \'zirafa papa\' — nikdy nie samotné všeobecné jednoslovné podstatné meno"]\n}'
@@ -324,7 +324,7 @@ const server = http.createServer(async (req, res) => {
       localServer: true,
       cartesiaConfigured: hasCartesiaKey,
       aiConfigured: hasOpenAiKey,
-      aiModel: env.OPENAI_MODEL || 'gpt-4o-mini',
+      aiModel: env.OPENAI_MODEL || 'gpt-4.1-mini',
       voiceId: env.CARTESIA_VOICE_ID || 'f9ae9c27-89ed-4611-8e1f-73acb86e539c'
     });
   }
