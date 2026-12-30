@@ -1,5 +1,5 @@
 /**
- * Počúvajko — Doplnkové denné rozprávky (3. a 4. týždeň: 14. 12. – 27. 12. 2026)
+ * Počúvajko — Doplnkové denné rozprávky (3., 4. a 5. týždeň: 14. 12. 2026 – 3. 1. 2027)
  * Dvojjazyčné (SK + EN) s poučením a zvukmi pred vetami.
  */
 (() => {
@@ -517,6 +517,237 @@
         ]
       ],
       endQuestion: 'Páčila sa ti rozprávka o budíku Bimovi? Povedz „ďalšia rozprávka“, alebo „domov“.'
+    },
+    {
+      id: 'konik_zimny_sal',
+      day: 0,
+      date: '2026-12-28',
+      badge: 'Pondelok • Zimná pomoc',
+      emoji: '🐴🧣',
+      image: 'images/stories/farma.svg',
+      title: 'Koník Gaštanko a stratený šál',
+      subtitle: 'Poučenie: V zime sa teplo obliekame a kamarátovi radi pomôžeme hľadať stratenú vec.',
+      sounds: ['konik', 'vietor', 'smiech'],
+      texts: [
+        'V pondelok ráno vybehol malý koník Gaštanko na zasnežený dvor a veselo zaerdžal na svojich kamarátov.',
+        'Zrazu zafúkal studený zimný vietor a malému zajačikovi odfúkol jeho obľúbený červený šál až k drevenému plotu.',
+        'Gaštanko si všimol, že zajačikovi je bez šálu zima, a hneď sa ponúkol, že mu ho spolu pomôžu pohľadať.',
+        'Pozorne prezreli cestičku okolo maštale a pod zasneženou vetvičkou naozaj našli stratený šál úplne neporušený.',
+        'Zajačik si ho hneď obmotal okolo krku a obaja kamaráti sa rozosmiali od samej radosti. Poučenie: V chlade si chránime zdravie teplým oblečením a kamarátom vždy ochotne pomáhame!'
+      ],
+      questions: [
+        'Čo má koník Gaštanko urobiť, keď zajačikovi vietor odfúkne šál? Pomôcť mu ho nájsť, alebo sa iba smiať?',
+        'Ako sa máme obliecť, keď vonku fúka studený zimný vietor? Teplú čiapku a šál, alebo len ľahké tričko?'
+      ],
+      choices: [
+        [
+          ['🧣 Pomôcť ho nájsť', ['pomoct', 'najst', 'sal', 'prva', 'jedna'], 'Správne! Dobrý kamarát pomôže vždy, keď niekto niečo stratí.'],
+          ['😆 Iba sa smiať', ['smiat', 'nevsimat', 'druha', 'dva'], 'Smiať sa kamarátovi v núdzi sa nepatrí. Gaštanko radšej hneď pomohol hľadať šál.']
+        ],
+        [
+          ['🧤 Teplú čiapku a šál', ['ciapka', 'sal', 'teplo', 'prva', 'jedna'], 'Výborne! Teplá čiapka, rukavice a šál nás v zime krásne zohrejú.'],
+          ['👕 Ľahké tričko', ['tricko', 'lahke', 'druha', 'dva'], 'V tričku by sme v zime hneď prechladli! Zajačik si radšej poriadne uviazal teplý šál.']
+        ]
+      ],
+      endQuestion: 'Páčila sa ti rozprávka o koníkovi Gaštankovi? Povedz „ďalšia rozprávka“, alebo „domov“.'
+    },
+    {
+      id: 'ovecka_vlnena_ciapka',
+      day: 1,
+      date: '2026-12-29',
+      badge: 'Utorok • Štedrosť a delenie',
+      emoji: '🐑🧶',
+      image: 'images/stories/bobik.svg',
+      title: 'Ovečka Biela a hrejivé priateľstvo',
+      subtitle: 'Poučenie: Keď sa podelíme s kamarátom, radosť sa hneď zdvojnásobí.',
+      sounds: ['ovecka', 'pes', 'potlesk'],
+      texts: [
+        'Na slnečnom zimnom dvore sa ovečka Biela tešila zo svojho mäkučkého kožúška a dvoch košíkov teplých jabĺčok.',
+        'K plotu práve prikráčal psík Dunčo, ktorý celý deň strážil záhradku a mal už poriadne hladné bruško.',
+        'Ovečka Biela chvíľku rozmýšľala, či si má všetky jabĺčka nechať len pre seba, alebo sa s kamarátom rozdeliť.',
+        'S veľkým úsmevom mu podala polovicu košíka a navyše mu priniesla teplú deku, aby si mohol pohodlne oddýchnuť.',
+        'Všetky zvieratká na dvore im radostne zatlieskali za také krásne priateľstvo. Poučenie: Keď sa s láskou podelíme, máme v srdiečku oveľa väčšiu radosť!'
+      ],
+      questions: [
+        'Čo urobí ovečka Biela, keď vidí hladného psíka Dunča? Podelí sa s ním, alebo všetko schová len pre seba?',
+        'Ako sa cíti srdiečko, keď urobíme dobrý skutok pre kamaráta? Hreje ho radosť, alebo je mu smutno?'
+      ],
+      choices: [
+        [
+          ['🍎 Podeliť sa s ním', ['podelit', 'rozdelit', 'dat', 'prva', 'jedna'], 'Krásne! Delenie robí z obyčajného dňa ozajstný sviatok priateľstva.'],
+          ['🙈 Všetko schovať', ['schovat', 'seba', 'druha', 'dva'], 'Samému nikomu nechutí tak dobre ako s kamarátom! Ovečka sa s radosťou podelila.']
+        ],
+        [
+          ['💛 Hreje ho radosť', ['radost', 'dobre', 'hreje', 'prva', 'jedna'], 'Presne tak! Dobrý skutok vždy rozžiari srdiečko obom kamarátom.'],
+          ['😔 Je mu smutno', ['smutno', 'zle', 'druha', 'dva'], 'Naopak, z dobroty máme vždy krásny a veselý pocit!']
+        ]
+      ],
+      endQuestion: 'Páčila sa ti rozprávka o ovečke Bielej? Povedz „ďalšia rozprávka“, alebo „domov“.'
+    },
+    {
+      id: 'opicka_vesely_xylofon',
+      day: 2,
+      date: '2026-12-30',
+      badge: 'Streda • Pozorné počúvanie',
+      emoji: '🐒🎶',
+      image: 'images/stories/safari_slon.svg',
+      title: 'Opička Kiki a veselý xylofón',
+      subtitle: 'Poučenie: Keď pozorne počúvame a striedame sa, každá hra je oveľa zábavnejšia.',
+      sounds: ['opica', 'xylofon', 'smiech'],
+      texts: [
+        'Zvedavá opička Kiki našla v herničke farebný drevený xylofón a hneď chcela zahrať najrýchlejšiu pesničku na svete.',
+        'Spolu s kamarátom sloníkom však chceli hrať obaja naraz, až sa paličky o seba zamotali a tóny sa celkom pomiešali.',
+        'Kiki na chvíľku zastavila a navrhla skvelý nápad: najprv zahrá melódiu jeden kamarát a druhý bude pozorne počúvať.',
+        'Potom sa pekne prestriedali a z farebných doštičiek xylofónu zaznela nádherná, čistá melódia ako z rozprávky.',
+        'Obaja kamaráti sa veselo rozosmiali, lebo spolu vytvorili tú najkrajšiu pesničku. Poučenie: Keď sa pri hre striedame a počúvame jeden druhého, všetci si ju krásne užijú!'
+      ],
+      questions: [
+        'Ako majú opička Kiki a sloník hrať na jednom xylofóne? Pekne sa striedať, alebo si paličky vytrhávať?',
+        'Čo robí kamarát, kým druhý hrá svoju melódiu? Pozorne počúva, alebo mu do toho kričí?'
+      ],
+      choices: [
+        [
+          ['🔄 Pekne sa striedať', ['striedat', 'spolu', 'prva', 'jedna'], 'Výborne! Pri striedaní dostane priestor každý kamarát a hra je plná radosti.'],
+          ['✋ Vytrhávať si paličky', ['vytrhavat', 'hadat', 'druha', 'dva'], 'Vytrhávanie paličiek by hru len pokazilo. Kiki a sloník sa radšej pekne striedali.']
+        ],
+        [
+          ['👂 Pozorne počúva', ['pocuvat', 'pozorne', 'prva', 'jedna'], 'Správne! Pozorné počúvanie ukáže kamarátovi, že si vážime jeho hru.'],
+          ['📣 Kričí do hudby', ['kricat', 'rusit', 'druha', 'dva'], 'Krik by peknú melódiu prehlušil. Kamaráti sa radšej s úsmevom počúvali.']
+        ]
+      ],
+      endQuestion: 'Páčila sa ti rozprávka o opičke Kiki? Povedz „ďalšia rozprávka“, alebo „domov“.'
+    },
+    {
+      id: 'silvester_tichy_psik',
+      day: 3,
+      date: '2026-12-31',
+      badge: 'Štvrtok • Ohľaduplný Silvester',
+      emoji: '🐶🕰️',
+      image: 'images/stories/vecer.svg',
+      title: 'Silvestrovský večer a bojazlivý psík',
+      subtitle: 'Poučenie: Na Silvestra chránime zvieratká pred hlukom a oslavujeme bezpečne s rodinou.',
+      sounds: ['pes', 'hodiny', 'klavir'],
+      texts: [
+        'V posledný večer roka sa malý psík Ťapko schúlil pod stôl, pretože zvonku občas začul nepríjemné silvestrovské rany.',
+        'Jeho malá kamarátka Zuzka si všimla, že sa Ťapkovi trasú ušká, a hneď zavrela okná, aby bolo v izbičke tichšie.',
+        'Nástenné hodiny pokojne tikali k polnoci a Zuzka s rodičmi pripravili pre Ťapka mäkký pelech priamo vedľa seba.',
+        'Ocko sadol za klavír a zahral jemnú melódiu, pri ktorej psík zabudol na strach a spokojne položil hlávku na Zuzkino koleno.',
+        'Spoločne privítali nový rok s úsmevom, teplým čajom a bez zbytočného hluku. Poučenie: Ohľaduplná oslava chráni citlivé ušká zvieratiek aj všetkých okolo nás!'
+      ],
+      questions: [
+        'Ako pomôže Zuzka bojazlivému psíkovi na Silvestra? Zostane pri ňom v tichej izbe, alebo ho nechá vonku samého?',
+        'Aký je najkrajší spôsob oslavy pre celú rodinu aj zvieratká? Pokojne s hudbou a blízkymi, alebo s hlasnými petardami?'
+      ],
+      choices: [
+        [
+          ['🏠 V tichej izbe pri ňom', ['izba', 'ticho', 'zostat', 'prva', 'jedna'], 'Správne! Blízkosť a tiché bezpečné miesto psíka najlepšie upokoja.'],
+          ['❄️ Nechať ho vonku', ['vonku', 'sameho', 'druha', 'dva'], 'Vonku by sa psík veľmi bál a mohol by ujsť. Zuzka ho radšej láskavo prichýlila dnu.']
+        ],
+        [
+          ['🎹 Pokojne s blízkymi', ['pokojne', 'rodina', 'hudba', 'prva', 'jedna'], 'Výborne! Takúto láskavú oslavu si s radosťou užijú ľudia aj všetky zvieratká.'],
+          ['💥 S hlasnými petardami', ['petardy', 'hluk', 'druha', 'dva'], 'Hlasné petardy plašia zvieratká a sú nebezpečné. Rodinka radšej oslávila s peknou hudbou.']
+        ]
+      ],
+      endQuestion: 'Páčila sa ti silvestrovská rozprávka? Povedz „ďalšia rozprávka“, alebo „domov“.'
+    },
+    {
+      id: 'novorocne_prianie_kohutika',
+      day: 4,
+      date: '2027-01-01',
+      badge: 'Piatok • Nový rok a dobrota',
+      emoji: '🐓🎺',
+      image: 'images/stories/koncert.svg',
+      title: 'Novoročné ráno kohútika Zlatka',
+      subtitle: 'Poučenie: Každý nový deň a nový rok je príležitosť urobiť niekomu radosť milým slovom.',
+      sounds: ['kohut', 'trubka', 'potlesk'],
+      texts: [
+        'V prvé ráno nového roka vyletel kohútik Zlatko na drevený plot a veselým kikiríkaním zaželal celému dvoru šťastný nový rok.',
+        'Malá trúbka pridala slávnostnú fanfáru a všetky zvieratká sa zišli na dvore, aby si povedali svoje novoročné priania.',
+        'Kohútik Zlatko si zaumienil, že v novom roku nebude len hlasno budiť dvor, ale každý deň niekomu povie peknú pochvalu.',
+        'Hneď ráno pochválil sliepočku za usilovnosť a ovečku za dobrú náladu, a celý dvor sa razom rozžiaril úsmevmi.',
+        'Zvieratká mu za krásny nápad nadšene zatlieskali. Poučenie: Milé slovo a úprimné prianie dokážu urobiť každý deň v roku krajším!'
+      ],
+      questions: [
+        'Čo si zaumienil kohútik Zlatko v novom roku? Každý deň niekoho potešiť milým slovom, alebo sa na všetkých mračiť?',
+        'Ako môžeme dnes urobiť radosť niekomu doma? Pekne ho pochváliť a objať, alebo sa s ním nehovoriť?'
+      ],
+      choices: [
+        [
+          ['💛 Potešiť milým slovom', ['mile', 'slovo', 'potesit', 'prva', 'jedna'], 'Krásne! Milé slová sú ako malé slniečka, ktoré zahrejú každý deň.'],
+          ['😠 Mračiť sa na všetkých', ['mracit', 'hnev', 'druha', 'dva'], 'Mračenie nikomu radosť neurobí. Zlatko radšej rozdával úsmevy aj pekné priania.']
+        ],
+        [
+          ['🤗 Pochváliť a objať', ['pochvalit', 'objat', 'prva', 'jedna'], 'Výborne! Úprimná pochvala a objatie vyčaria úsmev na každej tvári.'],
+          ['🙊 Nehovoriť sa s ním', ['nehovorit', 'mlcat', 'druha', 'dva'], 'Rozprávať sa pekne a s láskou je oveľa krajšie!']
+        ]
+      ],
+      endQuestion: 'Páčila sa ti novoročná rozprávka? Povedz „ďalšia rozprávka“, alebo „domov“.'
+    },
+    {
+      id: 'vlcik_a_zimny_les',
+      day: 5,
+      date: '2027-01-02',
+      badge: 'Sobota • Ticho v prírode',
+      emoji: '🐺🦉',
+      image: 'images/stories/organ_zima.svg',
+      title: 'Vĺčik a tajomstvo zimného lesa',
+      subtitle: 'Poučenie: V lese sme iba tichí hostia, aby sme nevyplašili lesné zvieratká.',
+      sounds: ['vlk', 'sova', 'flauta'],
+      texts: [
+        'V sobotu sa malý Jakubko vybral s ockom na zimnú prechádzku do zasneženého lesa a pozorne počúval jeho zvuky.',
+        'V diaľke sa ozvalo tiché zavytie vĺčika a na vysokom smreku zahúkala múdra sova, ktorá strážila pokoj lesa.',
+        'Jakubko mal najskôr chuť nahlas zakričať do doliny, aby počul ozvenu, no ocko mu jemne priložil prst k perám.',
+        'Vysvetlil mu, že v lese bývajú zvieratká, ktoré v zime odpočívajú a šetria si sily, preto sa v prírode správame tichučko.',
+        'Keď kráčali potichu po chodníčku, les im zaspieval ako jemná flauta. Poučenie: V prírode sme ohľaduplní hostia — nekričíme a nenechávame po sebe neporiadok!'
+      ],
+      questions: [
+        'Ako sa máme správať na prechádzke v lese? Kráčať potichu a počúvať prírodu, alebo hlasno kričať?',
+        'Kam patria prázdne obaly z desiaty po výlete v lese? Odnesieme si ich domov do koša, alebo ich hodíme do snehu?'
+      ],
+      choices: [
+        [
+          ['🤫 Potichu počúvať', ['potichu', 'ticho', 'pocuvat', 'prva', 'jedna'], 'Správne! Keď sme v lese tichučko, môžeme počuť aj tie najkrajšie hlasy prírody.'],
+          ['📣 Hlasno kričať', ['kricat', 'hlasno', 'druha', 'dva'], 'Hlasný krik by lesné zvieratká vyplašil! Jakubko radšej pekne stíšil hlas.']
+        ],
+        [
+          ['🎒 Odniesť domov do koša', ['domov', 'kos', 'odniest', 'prva', 'jedna'], 'Výborne! Čistý les je najkrajší dar pre všetky zvieratká aj pre nás.'],
+          ['❄️ Hodiť do snehu', ['sneh', 'hodit', 'druha', 'dva'], 'Do prírody odpadky nikdy nepatria! Jakubko všetko poctivo odložil do ruksaku.']
+        ]
+      ],
+      endQuestion: 'Páčila sa ti rozprávka o zimnom lese? Povedz „ďalšia rozprávka“, alebo „domov“.'
+    },
+    {
+      id: 'nedelna_piesen_s_gitarou',
+      day: 6,
+      date: '2027-01-03',
+      badge: 'Nedeľa • Rodinná pohoda',
+      emoji: '🎸🏡',
+      image: 'images/stories/hodiny_upratovanie.svg',
+      title: 'Nedeľná pesnička za dverami',
+      subtitle: 'Poučenie: Spoločné spievanie, smiech a blízkosť rodiny zahrejú každé srdiečko.',
+      sounds: ['gitara', 'dvere', 'smiech'],
+      texts: [
+        'V nedeľu popoludní bolo vonku chladno, ale v obývačke malej Hanky už pekne zvonila drevená gitara.',
+        'Zrazu niekto veselo zaklopal na vchodové dvere — na návštevu prišli starí rodičia s voňavým jablkovým koláčom.',
+        'Hanka najprv chcela pozerať rozprávky na tablete, ale potom si uvedomila, aké vzácne je, keď je celá rodina spolu.',
+        'Odložila tablet na poličku, sadla si k starkým a spoločne si zaspievali obľúbenú veselú pesničku pri gitare.',
+        'Celým domom sa niesol srdečný smiech a každému bolo pri srdiečku krásne teplo. Poučenie: Spoločné chvíle s rodinou sú oveľa krajšie než akákoľvek obrazovka!'
+      ],
+      questions: [
+        'Čo vyberie Hanka, keď na návštevu prídu starí rodičia? Spoločnú pesničku s rodinou, alebo pozeranie do tabletu?',
+        'Ako môžeme privítať návštevu pri dverách? S úsmevom a pekným pozdravom, alebo zostať schovaný v izbe?'
+      ],
+      choices: [
+        [
+          ['🎸 Pesničku s rodinou', ['rodina', 'pesnicka', 'gitara', 'prva', 'jedna'], 'Krásne! Spoločný spev a rozhovory tvoria tie najkrajšie spomienky.'],
+          ['📱 Pozerať do tabletu', ['tablet', 'obrazovka', 'druha', 'dva'], 'Tablet počká, ale spoločný čas s rodinou je vzácny! Hanka radšej prišla spievať.']
+        ],
+        [
+          ['😊 S úsmevom a pozdravom', ['usmev', 'pozdrav', 'privitat', 'prva', 'jedna'], 'Výborne! Pekný pozdrav a úsmev hneď potešia každú návštevu.'],
+          ['🚪 Zostať schovaný', ['schovany', 'izba', 'druha', 'dva'], 'Starkí sa na Hanku veľmi tešili! S úsmevom ich išla pekne privítať.']
+        ]
+      ],
+      endQuestion: 'Páčila sa ti nedeľná rozprávka o pesničke? Povedz „ďalšia rozprávka“, alebo „domov“.'
     }
   ];
 
@@ -982,6 +1213,237 @@
         ]
       ],
       endQuestion: 'Did you enjoy Bim’s story? Say "next story" or "home".'
+    },
+    {
+      id: 'konik_zimny_sal',
+      day: 0,
+      date: '2026-12-28',
+      badge: 'Monday • Winter Help',
+      emoji: '🐴🧣',
+      image: 'images/stories/farma.svg',
+      title: 'Chestnut the Horse and the Lost Scarf',
+      subtitle: 'Moral: Dress warmly in winter and gladly help a friend find what they lost.',
+      sounds: ['konik', 'vietor', 'smiech'],
+      texts: [
+        'On Monday morning, little horse Chestnut trotted into the snowy yard and neighed cheerfully to his friends.',
+        'Suddenly a cold winter wind blew little Rabbit’s favorite red scarf all the way toward the wooden fence.',
+        'Chestnut saw that Rabbit was shivering without his scarf and immediately offered to help search for it together.',
+        'They checked the path around the barn and found the red scarf tucked safely beneath a snowy branch.',
+        'Rabbit wrapped it around his neck and both friends laughed with joy. Moral: Dress warmly in cold weather and always help friends in need!'
+      ],
+      questions: [
+        'What should Chestnut do when the wind blows away Rabbit’s scarf? Help him find it, or just laugh?',
+        'What should we wear when a cold winter wind blows? A warm hat and scarf, or just a light t-shirt?'
+      ],
+      choices: [
+        [
+          ['🧣 Help find it', ['help', 'find', 'scarf', 'one', 'first'], 'Right! A good friend always helps when someone loses something.'],
+          ['😆 Just laugh', ['laugh', 'ignore', 'two', 'second'], 'Laughing at a friend in trouble is unkind. Chestnut gladly helped search.']
+        ],
+        [
+          ['🧤 Warm hat and scarf', ['hat', 'scarf', 'warm', 'one', 'first'], 'Great! A warm hat, mittens, and scarf keep us cozy in winter.'],
+          ['👕 Light t-shirt', ['shirt', 'light', 'two', 'second'], 'We would catch a cold in just a t-shirt! Rabbit wrapped up warmly.']
+        ]
+      ],
+      endQuestion: 'Did you enjoy Chestnut’s story? Say "next story" or "home".'
+    },
+    {
+      id: 'ovecka_vlnena_ciapka',
+      day: 1,
+      date: '2026-12-29',
+      badge: 'Tuesday • Sharing & Kindness',
+      emoji: '🐑🧶',
+      image: 'images/stories/bobik.svg',
+      title: 'Fluffy Sheep and Warm Friendship',
+      subtitle: 'Moral: When we share with a friend, joy doubles right away.',
+      sounds: ['ovecka', 'pes', 'potlesk'],
+      texts: [
+        'In the sunny winter yard, little sheep Bella enjoyed her soft wool coat and two baskets of sweet apples.',
+        'Friendly dog Duncho walked up to the fence after guarding the garden all day with a very hungry tummy.',
+        'Bella wondered for a moment whether to keep all the apples or share them with her friend.',
+        'With a big smile, she shared half her basket and brought him a cozy blanket so he could rest comfortably.',
+        'All the farm animals clapped happily for such warm friendship. Moral: Sharing with love fills every heart with greater joy!'
+      ],
+      questions: [
+        'What should Bella do when she sees hungry Duncho? Share with him, or hide everything for herself?',
+        'How does our heart feel when we do something kind? Warm with joy, or sad?'
+      ],
+      choices: [
+        [
+          ['🍎 Share with him', ['share', 'give', 'one', 'first'], 'Wonderful! Sharing turns an ordinary day into a celebration of friendship.'],
+          ['🙈 Hide everything', ['hide', 'keep', 'two', 'second'], 'Treats always taste better with a friend! Bella happily shared.']
+        ],
+        [
+          ['💛 Warm with joy', ['joy', 'warm', 'good', 'one', 'first'], 'Exactly! Kindness lights up both friends’ hearts.'],
+          ['😔 Sad', ['sad', 'bad', 'two', 'second'], 'Actually, being kind always brings a bright, happy feeling!']
+        ]
+      ],
+      endQuestion: 'Did you enjoy Bella’s story? Say "next story" or "home".'
+    },
+    {
+      id: 'opicka_vesely_xylofon',
+      day: 2,
+      date: '2026-12-30',
+      badge: 'Wednesday • Taking Turns',
+      emoji: '🐒🎶',
+      image: 'images/stories/safari_slon.svg',
+      title: 'Kiki the Monkey and the Cheerful Xylophone',
+      subtitle: 'Moral: Listening carefully and taking turns makes every game more fun.',
+      sounds: ['opica', 'xylofon', 'smiech'],
+      texts: [
+        'Curious monkey Kiki found a colorful wooden xylophone in the playroom and wanted to play the fastest song ever.',
+        'Her friend Elephant wanted to play at the exact same time, so their mallets bumped and the notes got all jumbled.',
+        'Kiki paused and suggested a clever plan: first one friend plays a tune while the other listens carefully.',
+        'Then they took turns neatly, and a clear, joyful melody floated out of the colorful bars.',
+        'Both friends laughed together because they created the sweetest song. Moral: Taking turns and listening makes playtime fun for everyone!'
+      ],
+      questions: [
+        'How should Kiki and Elephant share one xylophone? Take turns neatly, or pull the mallets away?',
+        'What should one friend do while the other plays? Listen carefully, or shout over the music?'
+      ],
+      choices: [
+        [
+          ['🔄 Take turns neatly', ['turns', 'share', 'one', 'first'], 'Great! Taking turns gives every friend a happy chance to play.'],
+          ['✋ Pull mallets away', ['pull', 'grab', 'two', 'second'], 'Grabbing spoils the game. Kiki and Elephant happily took turns.']
+        ],
+        [
+          ['👂 Listen carefully', ['listen', 'careful', 'one', 'first'], 'Right! Listening shows our friend that we care about their song.'],
+          ['📣 Shout over music', ['shout', 'loud', 'two', 'second'], 'Shouting hides the pretty tune. The friends listened with smiles.']
+        ]
+      ],
+      endQuestion: 'Did you enjoy Kiki’s story? Say "next story" or "home".'
+    },
+    {
+      id: 'silvester_tichy_psik',
+      day: 3,
+      date: '2026-12-31',
+      badge: 'Thursday • Kind New Year’s Eve',
+      emoji: '🐶🕰️',
+      image: 'images/stories/vecer.svg',
+      title: 'New Year’s Eve and the Shy Puppy',
+      subtitle: 'Moral: Protect animals from loud bangs and celebrate safely with family.',
+      sounds: ['pes', 'hodiny', 'klavir'],
+      texts: [
+        'On the last evening of the year, little puppy Tapko curled under the table whenever loud bangs sounded outside.',
+        'His friend Zuzka noticed his trembling ears and gently closed the windows to keep the room quieter.',
+        'The wall clock ticked calmly toward midnight as Zuzka and her parents made Tapko a soft bed right beside them.',
+        'Dad sat at the piano and played a soothing tune so Tapko forgot his fear and rested his head on Zuzka’s lap.',
+        'Together they welcomed the New Year with warm tea, smiles, and gentle peace. Moral: Thoughtful celebrations keep animals and everyone safe!'
+      ],
+      questions: [
+        'How can Zuzka help her scared puppy on New Year’s Eve? Stay with him in a quiet room, or leave him outside?',
+        'What is the nicest way to celebrate with family and pets? Calmly with music and loved ones, or with loud firecrackers?'
+      ],
+      choices: [
+        [
+          ['🏠 Quiet room together', ['room', 'quiet', 'stay', 'one', 'first'], 'Right! A calm room and loving company soothe a scared pet best.'],
+          ['❄️ Leave him outside', ['outside', 'alone', 'two', 'second'], 'He would be very scared outside! Zuzka kept him safe indoors.']
+        ],
+        [
+          ['🎹 Calmly with family', ['calm', 'family', 'music', 'one', 'first'], 'Great! Peaceful celebrations are joyful for people and animals alike.'],
+          ['💥 Loud firecrackers', ['firecrackers', 'loud', 'two', 'second'], 'Loud bangs frighten animals. The family chose gentle music instead.']
+        ]
+      ],
+      endQuestion: 'Did you enjoy this New Year’s Eve story? Say "next story" or "home".'
+    },
+    {
+      id: 'novorocne_prianie_kohutika',
+      day: 4,
+      date: '2027-01-01',
+      badge: 'Friday • New Year & Kindness',
+      emoji: '🐓🎺',
+      image: 'images/stories/koncert.svg',
+      title: 'Goldie the Rooster’s New Year Morning',
+      subtitle: 'Moral: Every new day and new year is a chance to brighten someone’s day with kind words.',
+      sounds: ['kohut', 'trubka', 'potlesk'],
+      texts: [
+        'On the very first morning of the New Year, rooster Goldie hopped onto the fence and crowed a joyful Happy New Year.',
+        'A cheerful trumpet played a festive tune as all the yard animals gathered to share their New Year wishes.',
+        'Goldie promised himself that every single day this year he would share a sincere compliment with a friend.',
+        'Right away he praised Little Hen for her hard work and Bella the Sheep for her bright smile, lighting up the whole yard.',
+        'Every animal clapped with delight at his wonderful idea. Moral: Kind words and warm wishes make every day of the year brighter!'
+      ],
+      questions: [
+        'What did Goldie decide to do in the New Year? Cheer someone up with kind words each day, or frown at everyone?',
+        'How can we make someone at home smile today? Give a kind compliment and a hug, or refuse to talk?'
+      ],
+      choices: [
+        [
+          ['💛 Cheer with kind words', ['kind', 'words', 'cheer', 'one', 'first'], 'Lovely! Kind words are like little sunbeams that warm every day.'],
+          ['😠 Frown at everyone', ['frown', 'angry', 'two', 'second'], 'Frowning helps no one. Goldie shared smiles and warm wishes instead.']
+        ],
+        [
+          ['🤗 Compliment and hug', ['compliment', 'hug', 'one', 'first'], 'Awesome! A heartfelt compliment and hug brighten any face.'],
+          ['🙊 Refuse to talk', ['silent', 'refuse', 'two', 'second'], 'Speaking warmly with love is always much nicer!']
+        ]
+      ],
+      endQuestion: 'Did you enjoy the New Year story? Say "next story" or "home".'
+    },
+    {
+      id: 'vlcik_a_zimny_les',
+      day: 5,
+      date: '2027-01-02',
+      badge: 'Saturday • Peace in Nature',
+      emoji: '🐺🦉',
+      image: 'images/stories/organ_zima.svg',
+      title: 'Little Wolf and the Secret of the Winter Forest',
+      subtitle: 'Moral: In the forest we are quiet guests so we never frighten wild animals.',
+      sounds: ['vlk', 'sova', 'flauta'],
+      texts: [
+        'On Saturday, little Jacob walked with his dad into the snowy forest and listened closely to nature’s voices.',
+        'Far away a young wolf howled softly, and high in a spruce tree a wise owl hooted over the peaceful woods.',
+        'Jacob almost shouted into the valley to hear an echo, but Dad gently placed a finger to his lips.',
+        'He explained that forest animals rest in winter to save energy, so visitors walk gently and speak quietly.',
+        'As they strolled softly along the trail, the forest sang like a gentle flute. Moral: Be a respectful guest in nature — stay quiet and leave no litter!'
+      ],
+      questions: [
+        'How should we behave on a forest walk? Walk quietly and listen to nature, or shout loudly?',
+        'Where do empty snack wrappers belong after a hike? Take them home to the bin, or drop them in the snow?'
+      ],
+      choices: [
+        [
+          ['🤫 Walk quietly and listen', ['quiet', 'listen', 'one', 'first'], 'Right! When we stay quiet, we hear the most magical forest sounds.'],
+          ['📣 Shout loudly', ['shout', 'loud', 'two', 'second'], 'Shouting scares forest animals! Jacob lowered his voice gently.']
+        ],
+        [
+          ['🎒 Take home to the bin', ['home', 'bin', 'pack', 'one', 'first'], 'Great! A clean forest is the best gift for animals and people alike.'],
+          ['❄️ Drop in the snow', ['snow', 'drop', 'two', 'second'], 'Litter never belongs in nature! Jacob packed everything neatly in his backpack.']
+        ]
+      ],
+      endQuestion: 'Did you enjoy the winter forest story? Say "next story" or "home".'
+    },
+    {
+      id: 'nedelna_piesen_s_gitarou',
+      day: 6,
+      date: '2027-01-03',
+      badge: 'Sunday • Family Time',
+      emoji: '🎸🏡',
+      image: 'images/stories/hodiny_upratovanie.svg',
+      title: 'The Sunday Song Behind the Door',
+      subtitle: 'Moral: Singing, laughing, and spending time with family warms every heart.',
+      sounds: ['gitara', 'dvere', 'smiech'],
+      texts: [
+        'On Sunday afternoon it was chilly outside, but inside Hannah’s living room a wooden guitar already hummed softly.',
+        'Suddenly someone knocked cheerfully at the front door — Grandma and Grandpa arrived with warm apple pie.',
+        'At first Hannah thought about watching videos on a tablet, but then she realized how special family time is.',
+        'She put the tablet neatly on the shelf, sat beside her grandparents, and sang their favorite cheerful song with the guitar.',
+        'Warm laughter filled the whole home and everyone felt cozy inside. Moral: Real moments with family are far better than any screen!'
+      ],
+      questions: [
+        'What should Hannah choose when her grandparents visit? Sing together with family, or stare at a tablet?',
+        'How can we greet guests at the door? With a warm smile and hello, or hide in our room?'
+      ],
+      choices: [
+        [
+          ['🎸 Sing with family', ['family', 'sing', 'guitar', 'one', 'first'], 'Wonderful! Singing and chatting together create the sweetest memories.'],
+          ['📱 Stare at a tablet', ['tablet', 'screen', 'two', 'second'], 'A tablet can wait, but family time is precious! Hannah happily joined the song.']
+        ],
+        [
+          ['😊 Smile and say hello', ['smile', 'hello', 'greet', 'one', 'first'], 'Great! A cheerful greeting makes every visitor feel loved.'],
+          ['🚪 Hide in the room', ['hide', 'room', 'two', 'second'], 'Grandma and Grandpa were so excited to see her! Hannah greeted them with a big smile.']
+        ]
+      ],
+      endQuestion: 'Did you enjoy Sunday’s song story? Say "next story" or "home".'
     }
   ];
 
